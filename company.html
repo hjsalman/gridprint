@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridprint Company</title>
+<meta name="description" content="Gridprint's mission, product line, pricing hypotheses, roadmap, reference-data coverage and listening-station plan. Pre-revenue; looking for design partners.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=8">
+<style>
+.status-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.principles{grid-template-columns:1fr}}
+.principles .card h3{font:400 28px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:10px}
+.products{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.product{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,2fr) auto;gap:18px;align-items:start;padding:22px;border-bottom:1px solid var(--line);background:var(--paper)}
+.product:last-child{border-bottom:0}
+.product .n{font:500 12px var(--mono);color:var(--muted);padding-top:4px}
+.product h3{margin:0 0 4px}
+.product .who{font-size:13.5px;color:var(--muted)}
+.product p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:760px){.product{grid-template-columns:1fr;gap:8px}.product .n{padding:0}}
+.hyp td:nth-child(2){font-family:var(--mono);white-space:nowrap;color:var(--ink)}
+.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:960px){.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.roadmap{grid-template-columns:1fr}}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--paper);display:flex;flex-direction:column}
+.q .when{font:500 12px var(--mono);color:var(--accent-ink);letter-spacing:.05em;text-transform:uppercase}
+.q h3{font:400 26px/1.1 var(--serif);margin:8px 0 12px;letter-spacing:-.01em}
+.q ul{margin:0 0 14px;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+.q li{margin-bottom:6px}
+.q .exit{margin-top:auto;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.st{font:500 11.5px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;display:inline-block}
+.st.ready{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.st.provisional,.st.historical-sample{color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.st.no-open-archive,.st.restricted{color:var(--muted)}
+#coverage td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+.tier .price{font:400 40px/1 var(--serif);letter-spacing:-.02em;margin:10px 0 10px;display:block}
+.tier .meta{font:400 12.5px var(--mono);color:var(--muted);margin-top:14px;display:block}
+.contact-box{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:var(--paper-2)}
+.contact-box h2{max-width:18ch}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gridprint home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Gridprint
+    </a>
+    <ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="flicker.html">Flicker</a></li><li><a href="station.html">Station</a></li><li><a href="company.html" aria-current="page">Company</a></li></ul>
+    <a class="btn btn-ink" href="index.html#app">Try it</a>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <div class="wrap">
+    <div class="eyebrow">Company</div>
+    <h1>An honest clock for <em>recorded</em> evidence.</h1>
+    <p class="lede">Generative AI has made “is this recording real?” a daily question. Detectors ask whether a voice is synthetic. We answer a different question: when was this real recording made, and is it intact? We do it with a timestamp that lives in the recording itself rather than in its metadata: the power grid’s.</p>
+    <div class="status-line"><span class="tag">Pre-revenue</span><span class="tag">No customers yet</span><span class="tag">Seeking design partners</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">How we work</p>
+    <h2>Four rules we will not bend.</h2>
+    <div class="principles">
+      <div class="card"><h3>Refuse rather than guess.</h3><p>A wrong date could harm someone in court. Our thresholds are tuned for zero confident wrong answers, and the engine declines when it is unsure. On our tests so far it declines far more often than it errs.</p></div>
+      <div class="card"><h3>Publish the error rates.</h3><p>Every accuracy claim comes with its dataset, its conditions and a label saying whether it is synthetic, real, internal or independent. Failures are reported too. <a href="proof.html">See Proof.</a></p></div>
+      <div class="card"><h3>Evidence stays with you.</h3><p>The free app runs entirely in the browser; files are never uploaded. The planned API accepts an extracted frequency trace, not audio.</p></div>
+      <div class="card"><h3>No hum is not a fake.</h3><p>Many genuine recordings carry no grid hum. We will never market a missing hum as proof of manipulation, and every report says so.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <p class="kicker">Product line</p>
+    <h2>One engine, five ways to use it.</h2>
+    <p class="sub">Only the first exists today. The rest are plans, in the order we intend to build them.</p>
+    <div class="products">
+      <div class="product"><span class="n">01</span><div><h3>Gridprint Web</h3><div class="who">OSINT, journalists, the curious</div></div><p>Free in-browser analysis with a downloadable examination report. Files never leave the device.</p><span class="tag real">Live · GB, Oct 2026</span></div>
+      <div class="product"><span class="n">02</span><div><h3>Gridprint Pro</h3><div class="who">Forensic experts, litigation support, newsroom desks</div></div><p>Signed reports with engine and reference hashes, limitations, trace export for independent re-analysis, chain-of-custody fields, and the full GB archive back to 2020.</p><span class="tag">Planned Q1</span></div>
+      <div class="product"><span class="n">03</span><div><h3>Gridprint API</h3><div class="who">Detection vendors, platforms, claims systems</div></div><p>Submit an extracted frequency trace, not raw audio. Returns dating and continuity results, in batch or by webhook.</p><span class="tag">Planned Q2</span></div>
+      <div class="product"><span class="n">04</span><div><h3>Enterprise / on-prem</h3><div class="who">Police digital evidence units, accredited labs, insurers</div></div><p>Offline install, air-gapped reference updates, audit logs and a validation pack for labs’ ISO/IEC 17025 scopes.</p><span class="tag">Planned Q3</span></div>
+      <div class="product"><span class="n">05</span><div><h3>Station network</h3><div class="who">Internal first; later reference data</div></div><p>Low-cost, GPS-timed grid-frequency loggers hosted by partners, to build reference data where none is public, starting with the US.</p><span class="tag">Prototype Q2–Q3</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="kicker">Pricing hypotheses</p>
+    <h2>Prices we will test, not prices we charge.</h2>
+    <p class="sub">Nothing is for sale yet. These are starting hypotheses for design-partner conversations, with the public anchors we used.</p>
+    <div class="table-wrap"><table class="hyp">
+      <thead><tr><th>Offer</th><th>Hypothesis</th><th>Anchor</th></tr></thead>
+      <tbody>
+        <tr><td>Web</td><td>Free</td><td>Must beat free open-source ENF tools.</td></tr>
+        <tr><td>Pro report</td><td>$150–$400 each</td><td>Published human authentication fees reach <a href="https://www.creativeforensic.com/agreement.html">$3,500 per recording</a> or <a href="https://expertinstitute.com/expert-witness/audio-forensics">$175–$450 per hour</a>.</td></tr>
+        <tr><td>API</td><td>$0.50–$2.00 per minute</td><td>Synthetic-audio detection is listed at about $0.015–$0.035 per second (<a href="https://www.resemble.ai/pricing/">Resemble</a>); ENF is a complementary signal.</td></tr>
+        <tr><td>Enterprise / on-prem</td><td>$15k–$60k per site per year</td><td>Forensic suites are quote-only. To be validated.</td></tr>
+        <tr><td>Reference data licence</td><td>$5k–$25k per grid per year</td><td>No public benchmark found. To be validated.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="kicker">Roadmap · December 2026 – November 2027</p>
+    <h2>Twelve months, four gates.</h2>
+    <div class="roadmap">
+      <div class="q"><span class="when">Q1 · Dec–Feb</span><h3>Validate in public</h3><ul><li>Publish the real-world validation</li><li>Repeat it with a month-scale search and real edits</li><li>GB archive from 2020</li><li>Pro report v1</li></ul><div class="exit">Exit: public validation page; 3 design partners</div></div>
+      <div class="q"><span class="when">Q2 · Mar–May</span><h3>More grids</h3><ul><li>Continental Europe reference</li><li>Approach FNET/GridEye for US data</li><li>5 prototype listening stations</li><li>API beta</li></ul><div class="exit">Exit: 2+ grids live; 6 partners; first paid pilot</div></div>
+      <div class="q"><span class="when">Q3 · Jun–Aug</span><h3>US and video</h3><ul><li>US Eastern reference from stations and/or partners</li><li>Video flicker tested on real footage</li><li>On-prem build</li><li>Validation paper submitted with an academic partner</li></ul><div class="exit">Exit: 10 partners; paper submitted</div></div>
+      <div class="q"><span class="when">Q4 · Sep–Nov</span><h3>Decide</h3><ul><li>Validation pack for accredited labs</li><li>Detect cuts shorter than 15 s</li><li>First enterprise contract</li><li>Choose: reference-data infrastructure or niche forensic tool</li></ul><div class="exit">Exit: documented decision, made with evidence</div></div>
+    </div>
+    <p class="fine">ISO/IEC 17025 accreditation applies to laboratories, not software. Our route is to make Gridprint easy for accredited labs to validate within their own scope.</p>
+  </div>
+</section>
+
+<section id="coverage">
+  <div class="wrap">
+    <p class="kicker">Reference data</p>
+    <h2>The archive is the product.</h2>
+    <p class="sub">A recording can only be dated against frequency logged while it was made. Below is every source we have surveyed, loaded from our data registry. Packed files are not all wired into the web app yet: today it searches GB only.</p>
+    <div class="table-wrap"><table id="cov"><tbody><tr><td class="pending">pending</td></tr></tbody></table></div>
+    <p class="fine" id="cov-note">The United States is the headline gap: as far as our survey found, no open, continuous, per-second archive exists for any of the three interconnections, only short academic campaigns (KIT OSF).</p>
+  </div>
+</section>
+
+<section id="stations">
+  <div class="wrap">
+    <p class="kicker">The station network</p>
+    <h2>So we build the missing archive ourselves.</h2>
+    <p class="sub">A grid’s frequency is the same everywhere on it, so a handful of well-timed stations can log a whole interconnection. The founder’s background is embedded systems and sensors; this is where it matters. Prices are retail estimates, not quotes.</p>
+    <div class="tiers">
+      <div class="card tier"><span class="n">Tier 0</span><h3>Phone or laptop</h3><span class="price">$0</span><p>The <a href="station.html">live station page</a> listens to room hum through the microphone and logs one reading per second.</p><span class="meta">NTP time · noisy, intermittent · coverage and spot checks</span></div>
+      <div class="card tier"><span class="n">Tier 1</span><h3>Transformer + USB sound card</h3><span class="price">~$15–20</span><p>An isolated plug-in AC transformer feeds a sound card on a Raspberry Pi or old laptop. Clean waveform; mHz-level readings expected, untested.</p><span class="meta">NTP time · plus a host computer</span></div>
+      <div class="card tier"><span class="n">Tier 2</span><h3>Microcontroller + GPS</h3><span class="price">~$20–30</span><p>ESP32 or RP2040 with a GPS pulse-per-second clock, following the GPS-timed recorders KIT used for its open frequency database (<a href="https://arxiv.org/abs/2006.01771">Jumar et al.</a>). Reference-grade accuracy is expected, untested.</p><span class="meta">GPS PPS timing · uploads over Wi-Fi</span></div>
+    </div>
+    <div class="split" style="margin-top:36px">
+      <div><h3>First rollout</h3></div>
+      <div class="prose"><p>Two Tier 2 stations each on the US Eastern, Western and ERCOT grids: six stations, under $200 of hardware, for what would be the first open, continuous per-second US archive we know of (today there are only short academic campaigns, such as KIT’s on OSF). A grid window counts as ready only when two independent stations agree. Hosts are logged at grid or region level only, never street address. We intend to publish the archive under CC BY 4.0 after a delay.</p>
+      <p><a class="btn btn-ghost" href="mailto:hsalman@email.sc.edu?subject=Hosting%20a%20Gridprint%20station">Host a station</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Team</p>
+      <h2>Small, and saying so.</h2>
+    </div>
+    <div class="prose">
+      <p><b>Today:</b> the founder, with a background in embedded systems, sensors and computer vision, which map onto the station hardware, signal extraction and video flicker work. The engine, web app, live station and report builder are built.</p>
+      <p><b>First hire:</b> a forensic audio scientist to lead validation, ideally an experienced examiner with expert-witness experience. This is our biggest gap. Then a data engineer for reference ingestion and the API, and a go-to-market lead with forensics or insurance background.</p>
+      <p><b>Advisors we are seeking:</b> a media-forensics academic, a UK practitioner familiar with the Forensic Science Regulator’s Code, a US litigator experienced with Daubert, and a power-systems measurement expert.</p>
+      <p><b>Funding:</b> we plan to start with non-dilutive research grants and a pre-seed round, sized after the first design-partner conversations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="contact-box">
+      <p class="kicker">Design partners</p>
+      <h2>Help us find where it breaks.</h2>
+      <p class="sub">We are looking for ten design partners: newsroom verification and OSINT teams, independent forensic examiners, insurer fraud units, an academic validation partner and a detection-platform vendor. Partners get free use; we get real cases, including the ones that fail. We never ask anyone to upload evidence to us, and we name no partner without written consent.</p>
+      <div class="cta"><a class="btn btn-ink" href="mailto:hsalman@email.sc.edu?subject=Gridprint%20design%20partner">hsalman@email.sc.edu</a><a class="btn btn-ghost" href="proof.html">Read the evidence first</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
+      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live station</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="company.html">Company</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Gridprint</span><span>GB grid data: National Energy System Operator, System Frequency, NESO Open Data Licence.</span></div>
+  </div>
+</footer>
+
+<script type="module">
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LABEL = { ready: 'ready', provisional: 'provisional', 'historical-sample': 'historical sample', available: 'available, not packed', restricted: 'restricted', 'no-open-archive': 'no open archive' };
+const day = (s) => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? esc(s) : d.toISOString().slice(0, 10); };
+const host = (u) => { try { return new URL(String(u).split(/[\s(]/)[0]).hostname.replace(/^www\./, ''); } catch { return null; } };
+const reg = await fetch('registry.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const el = document.getElementById('cov');
+if (!reg || !Array.isArray(reg.grids)) el.innerHTML = '<tbody><tr><td class="pending">Registry pending</td></tr></tbody>';
+else {
+  el.innerHTML = `<thead><tr><th>Grid / source</th><th>Hz</th><th>Window</th><th>Status</th></tr></thead><tbody>${reg.grids.map(g => {
+    const h = host(g.source), win = g.start && g.end ? `${day(g.start)} → ${day(g.end)}` : '–';
+    return `<tr><td>${esc(g.name)}${h ? `<small><a href="${esc(String(g.source).split(/[\s(]/)[0])}" rel="noopener">${esc(h)}</a>${g.licence ? ' · ' + esc(String(g.licence).split(/[;(]/)[0].trim()) : ''}</small>` : ''}</td><td class="num">${g.nominalHz ?? '–'}</td><td class="num">${win}</td><td><span class="st ${esc(g.status)}" title="${esc((reg.statusLegend || {})[g.status] || '')}">${esc(LABEL[g.status] || g.status)}</span></td></tr>`;
+  }).join('')}</tbody>`;
+  const legend = Object.entries(reg.statusLegend || {}).map(([k, v]) => `<b>${esc(LABEL[k] || k)}</b>: ${esc(v)}`).join('; ');
+  if (legend) document.getElementById('cov-note').insertAdjacentHTML('beforeend', `<br><br>Status: ${legend}. Registry updated ${esc(reg.updated || '')}.`);
+}
+</script>
+</body>
+</html>

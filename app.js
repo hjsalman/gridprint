@@ -1,12 +1,17 @@
 // Gridprint web app: UI, decoding and charts. Heavy maths runs in worker.js.
+import { buildReport, sha256Hex } from './report.js?v=8';
+import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=8';
 const $ = (s, r = document) => r.querySelector(s);
-const worker = new Worker('worker.js?v=6', { type: 'module' });
+const worker = new Worker('worker.js?v=8', { type: 'module' });
 let REF = null, busy = false, lastSampleUrl = null;
+// What the current result was computed from, for the examination report.
+let SOURCE = null, LAST = null, reportUrl = null, refHashP = null;
+const REF_FILE = 'data/gb-2026-10.bin';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const fmtUTC = (t) => new Date(t * 1000).toLocaleString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const fmtUK = (t) => new Date(t * 1000).toLocaleString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
-const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const mmss = (s) => { const r = Math.round(s); return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; };
 const dur = (s) => s >= 60 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.round(s)} s`;
 
 // ---------- canvas helpers ----------
@@ -62,37 +67,50 @@ function stage(name, label) {
 }
 
 // ---------- input ----------
+const MAX_BYTES = 400 * 1024 * 1024;
+// Decode through an OfflineAudioContext at a low rate so the browser resamples for us:
+// a 30-minute file then needs ~60 MB instead of ~700 MB (important on iPhone).
 async function decodeFile(file) {
-  const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+  if (file.size > MAX_BYTES) throw new Error(`This file is ${(file.size / 1048576).toFixed(0)} MB. Please use a file under 400 MB, or trim it to the part you want to check (5–30 minutes is ideal).`);
   const buf = await file.arrayBuffer();
-  const audio = await new Promise((res, rej) => { const p = ac.decodeAudioData(buf, res, rej); if (p && p.catch) p.catch(rej); });
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  let audio = null;
+  for (const rate of [8000, 16000, 22050]) {
+    if (!OAC) break;
+    try { const ctx = new OAC(1, 1, rate); audio = await new Promise((res, rej) => { const p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.catch) p.catch(rej); }); break; } catch (e) { audio = null; }
+  }
+  if (!audio) {
+    const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+    audio = await new Promise((res, rej) => { const p = ac.decodeAudioData(buf, res, rej); if (p && p.catch) p.catch(rej); });
+    ac.close && ac.close();
+  }
   const fs = audio.sampleRate, n = audio.length, ch = audio.numberOfChannels;
   const D = Math.max(1, Math.floor(fs / 8000)), out = new Float32Array(Math.floor(n / D));
   const chans = []; for (let c = 0; c < ch; c++) chans.push(audio.getChannelData(c));
   for (let i = 0; i < out.length; i++) { let s = 0; for (let c = 0; c < ch; c++) for (let j = i * D, e = j + D; j < e; j++) s += chans[c][j]; out[i] = s / (D * ch); }
-  ac.close && ac.close();
-  return { samples: out, fs: fs / D, seconds: n / fs };
+  return { samples: out, fs: fs / D, seconds: n / fs, channels: ch, sourceRate: fs };
 }
 
 async function handleFile(file) {
   if (busy || !file) return;
   busy = true; clearResult(); resetStages(); stage('decode', `Reading “${file.name}”`);
   try {
-    const { samples, fs, seconds } = await decodeFile(file);
-    if (seconds < 45) throw new Error(`This file is ${Math.round(seconds)} s long. Gridprint needs at least 1 minute, ideally 5 minutes or more.`);
+    const { samples, fs, seconds, channels, sourceRate } = await decodeFile(file);
+    if (seconds < 60) throw new Error(`This file is ${Math.round(seconds)} s long. Gridprint needs at least 1 minute, ideally 5 minutes or more.`);
     if (seconds > 1800) throw new Error('Please use a recording shorter than 30 minutes.');
     $('#player').hidden = true;
+    SOURCE = { kind: 'file', file, name: file.name, size: file.size, fs, channels, sourceRate, seconds: samples.length / fs };
     worker.postMessage({ type: 'analyze', samples, fs, meta: { label: file.name } }, [samples.buffer]);
   } catch (e) { fail(e.message || 'Could not read this file. Try an MP3, M4A, WAV or MP4.'); }
 }
 
 function runSample(kind) {
-  if (busy) return; busy = true; clearResult(); resetStages();
+  if (busy) return; busy = true; clearResult(); resetStages(); SOURCE = null;
   worker.postMessage({ type: 'sample', kind, seed: (Math.random() * 1e9) | 0 });
 }
 
 function fail(msg) { busy = false; $('#stages').hidden = true; const r = $('#result'); r.hidden = false; r.innerHTML = `<div class="verdict weak"><div class="v-kicker">Couldn’t analyse</div><p class="v-body">${msg}</p></div>`; }
-function clearResult() { const r = $('#result'); r.hidden = true; r.innerHTML = ''; }
+function clearResult() { const r = $('#result'); r.hidden = true; r.innerHTML = ''; LAST = null; if (reportUrl) { URL.revokeObjectURL(reportUrl); reportUrl = null; } }
 
 // ---------- WAV for sample playback ----------
 function wav(samples, fs) {
@@ -110,13 +128,14 @@ function render(d) {
   const r = $('#result'); r.hidden = false;
   const res = d.res, v = d.verdict, truth = d.meta && d.meta.truth;
   if (!res.ok) {
-    r.innerHTML = `<div class="verdict weak"><div class="v-kicker">No hum found</div><h3 class="v-time">This recording doesn’t carry a usable mains hum.</h3><p class="v-body">That happens with battery-powered recorders far from mains wiring, heavy noise suppression, or very short clips. Try a longer recording made indoors near powered equipment.</p></div>`;
+    r.innerHTML = `<div class="verdict weak"><div class="v-kicker">No hum found</div><h3 class="v-time">This recording doesn’t carry a usable mains hum.</h3><p class="v-body">That happens with battery-powered recorders far from mains wiring, heavy noise suppression, or very short clips. Try a longer recording made indoors near powered equipment. This result is not evidence that the file was edited.</p></div>${reportBar()}`;
+    LAST = d; wireReport();
     return;
   }
   const level = v.level, start = d.startEpoch, len = res.length;
   const head = level === 'match' ? 'Recorded' : level === 'likely' ? 'Probably recorded' : 'No confident match';
   const when = level === 'weak'
-    ? `<h3 class="v-time">Not recorded in Great Britain during October 2026</h3><p class="v-body">The hum doesn’t line up with any moment in the database. The best candidate scored ${(res.agreement * 100).toFixed(0)}% agreement, no better than chance (rivals score ${(res.runnerUp * 100).toFixed(0)}%). Gridprint won’t guess.</p>`
+    ? `<h3 class="v-time">No reliable match in the GB October 2026 record</h3><p class="v-body">${res.conflict ? 'Different parts of this file point to different moments, so Gridprint can’t say when the recording starts. That can mean it was spliced together from separate recordings. ' : ''}The best candidate scored ${(res.agreement * 100).toFixed(0)}% agreement, not clearly ahead of the nearest rival (${(res.runnerUp * 100).toFixed(0)}%). Possible reasons: the hum is too faint, the recording was made at another time, or on another grid. This is not evidence against a claimed time. Gridprint won’t guess.</p>`
     : `<h3 class="v-time">${fmtUTC(start)} <span class="tz">UTC</span></h3><p class="v-sub">${fmtUK(start)} in the UK · ±10 seconds</p>`;
   let truthHtml = '';
   if (truth) {
@@ -147,10 +166,12 @@ function render(d) {
       <div><b>${dur(len)}</b><span>of hum analysed, ${res.usable} s locked</span></div>
       <div><b>${res.clockPpm >= 0 ? '+' : ''}${res.clockPpm.toFixed(0)} ppm</b><span>recorder clock error, measured from the hum</span></div>
     </div>
+    ${reportBar()}
     <figure class="chart"><figcaption><b>The fingerprint.</b> Hum frequency in the recording <i class="k a"></i> against the grid at the matched moment <i class="k g"></i>.</figcaption><canvas id="c-track"></canvas><div class="axis"><span>0:00</span><span>${mmss(len)}</span></div></figure>
     <figure class="chart"><figcaption><b>The search.</b> The 300 best-fitting moments of October 2026, out of 2.6 million, scored by the share of seconds that agree. ${level === 'weak' ? 'No moment stands out.' : 'One moment stands out.'}</figcaption><canvas id="c-land"></canvas><div class="axis"><span>1 Oct</span><span>16 Oct</span><span>31 Oct</span></div></figure>
     ${res.timeline && res.timeline.length ? `<figure class="chart"><figcaption><b>Continuity.</b> Each minute of the file, placed on the grid clock. A straight line means untouched; a step means time is missing.</figcaption><canvas id="c-tl"></canvas><div class="axis"><span>0:00</span><span>${mmss(len)}</span></div></figure>` : ''}
     <figure class="chart"><figcaption><b>The hum itself.</b> A zoomed spectrogram, ±${(d.span * 1000).toFixed(0)} mHz around 50 Hz, with harmonic strength.</figcaption><canvas id="c-spec"></canvas><div class="harm">${harm}</div></figure>`;
+  LAST = d; wireReport();
   requestAnimationFrame(() => { drawTrack(d); drawLand(d); drawTimeline(d); drawSpec(d); });
   if (level !== 'weak' && REF) { heroFocus = (start - REF.start) / REF.count; drawHero(1); }
   r.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -222,7 +243,7 @@ function drawSpec(d) {
   const { g, w, h } = canvas(el), rows = d.spectrum, B = rows[0].length;
   let mx = 0; rows.forEach(r => r.forEach(v => mx = Math.max(mx, v)));
   const img = g.createImageData(rows.length, B);
-  const ink = [17, 17, 17], acc = hex(css('--accent')), bg = hex(css('--paper'));
+  const ink = hex(css('--ink')), acc = hex(css('--accent')), bg = hex(css('--paper'));
   rows.forEach((r, x) => {
     let rm = 0; r.forEach(v => rm = Math.max(rm, v));
     for (let y = 0; y < B; y++) {
@@ -238,15 +259,18 @@ function drawSpec(d) {
 function hex(c) { c = c.replace('#', ''); if (c.length === 3) c = [...c].map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }
 
 // ---------- worker wiring ----------
+worker.onerror = () => { busy = false; const st = $('#status'); if (st) st.textContent = 'This browser can’t run the analysis engine. It needs Safari 15+, Chrome 80+ or Firefox 114+.'; };
 worker.onmessage = (e) => {
   const d = e.data;
   if (d.type === 'ready') { REF = d; drawHero(0); animateHero(); $('#status').textContent = `Database ready · Great Britain grid · ${REF.count.toLocaleString()} seconds of October 2026`; }
   else if (d.type === 'stage') stage(d.stage, d.label);
   else if (d.type === 'sample') {
     if (lastSampleUrl) URL.revokeObjectURL(lastSampleUrl);
-    lastSampleUrl = URL.createObjectURL(wav(d.samples, d.fs));
+    const blob = wav(d.samples, d.fs);
+    lastSampleUrl = URL.createObjectURL(blob);
     const p = $('#player'); p.hidden = false;
-    p.innerHTML = `<span>${d.label}</span><audio controls preload="none" src="${lastSampleUrl}"></audio><a href="${lastSampleUrl}" download="gridprint-sample.wav">Download WAV</a>`;
+    SOURCE = { kind: 'sample', blob, name: `gridprint-sample-${(d.truth && d.truth.kind) || 'demo'}.wav`, fs: d.fs, channels: 1, bits: 16, seconds: d.samples.length / d.fs, label: d.label };
+    p.innerHTML = `<span>${d.label}</span><audio controls preload="none" src="${lastSampleUrl}"></audio><a href="${lastSampleUrl}" download="${SOURCE.name}">Download WAV</a>`;
   } else if (d.type === 'result') render(d);
   else if (d.type === 'error') fail(d.message);
 };
@@ -262,15 +286,58 @@ input.addEventListener('change', () => handleFile(input.files[0]));
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => handleFile(e.dataTransfer.files[0]));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawHero(1); }, 150); });
-fetch('bench.json').then(r => r.ok ? r.json() : null).then(b => b && fillBench(b)).catch(() => {});
-
-function fillBench(b) {
-  const el = $('#bench-table'); if (!el) return;
-  const rows = Object.entries(b.summary.dating).map(([k, v]) => `<tr><td>${k.replace('s ', ' s · ').replace('dB', ' dB')}</td><td>${v.correct}/${v.n}</td><td>${v.wrongClaims}</td></tr>`).join('');
-  el.innerHTML = `<thead><tr><th>Clip length · hum level</th><th>Dated to ±10 s</th><th>Wrong answers</th></tr></thead><tbody>${rows}</tbody>`;
-  const t = b.summary.datingTotal, imp = b.summary.impostor, cuts = b.summary.cuts;
-  $('#b-total').textContent = `${t.correct}/${t.n}`;
-  $('#b-wrong').textContent = `${t.wrongClaims + imp.falseMatches + imp.falseLikely}`;
-  $('#b-imp').textContent = `${imp.n - imp.falseMatches - imp.falseLikely}/${imp.n}`;
-  $('#b-cuts').textContent = `${cuts.detected}/${cuts.n}`;
+// ---------- examination report (site/report.js) ----------
+function reportBar() {
+  return `<div class="report-bar"><button class="btn btn-ink" id="dl-report" type="button">Download report</button><p id="dl-note">A printable examination report: verdict, statistics, figures, limitations and the SHA-256 of your file and of the grid reference. Built on this device; print it to PDF from your browser.</p></div>`;
 }
+function wireReport() { const b = $('#dl-report'); if (b) b.addEventListener('click', downloadReport); }
+const refHash = () => refHashP || (refHashP = fetch(REF_FILE).then(r => { if (!r.ok) throw new Error('reference not available'); return r.arrayBuffer(); }).then(sha256Hex).catch(e => { refHashP = null; throw e; }));
+
+async function downloadReport() {
+  const btn = $('#dl-report'), note = $('#dl-note'), d = LAST, src = SOURCE;
+  if (!btn || !d) return;
+  if (!src) { note.textContent = 'The source of this result is no longer available. Run the analysis again.'; return; }
+  btn.disabled = true; btn.textContent = 'Building report…';
+  try {
+    const bytes = src.kind === 'file' ? await src.file.arrayBuffer() : await src.blob.arrayBuffer();
+    const [fileHash, rh] = await Promise.all([sha256Hex(bytes), refHash()]);
+    const result = d.res.ok ? { ...d.res, q: d.track, grid: d.grid, gridAligned: d.gridAligned || undefined, t0: d.t0 } : { ...d.res, t0: d.t0 };
+    const html = buildReport({
+      fileName: src.name, fileSize: bytes.byteLength, sha256: fileHash, result, verdict: d.verdict, engineVersion: ENGINE_VERSION,
+      reference: { grid: 'GB', start: d.refStart ?? (REF && REF.start), count: d.refCount ?? (REF && REF.count), sha256: rh, bin: REF_FILE },
+      params: { win: windowFor(src.seconds), nominal: 50, harmonics: d.harmonics, fs: src.fs, channels: src.channels, bits: src.bits,
+        durationSeconds: src.seconds, maxBias: 0.0025, tol: 0.003, decim: 4,
+        decoder: src.kind === 'file' ? `browser decodeAudioData, ${src.sourceRate} Hz, channels averaged, block-averaged to ${src.fs} Hz` : 'synthetic sample generated in the browser (engine synthesize)',
+        source: src.kind === 'sample' ? `SYNTHETIC sample: ${src.label}` : 'user file' },
+      generatedAt: new Date().toISOString(),
+    });
+    if (reportUrl) URL.revokeObjectURL(reportUrl);
+    reportUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a');
+    a.href = reportUrl; a.download = `gridprint-report-${fileHash.slice(0, 8)}.html`; a.className = 'btn btn-ghost'; a.textContent = 'Save report again';
+    document.body.appendChild(a); a.click(); a.remove();
+    note.innerHTML = `Report built: <span class="mono">${fileHash.slice(0, 16)}…</span> · <a href="${reportUrl}" target="_blank" rel="noopener">open it</a> · <a href="${reportUrl}" download="gridprint-report-${fileHash.slice(0, 8)}.html">save again</a>`;
+  } catch (e) {
+    note.textContent = 'Could not build the report: ' + (e && e.message || e);
+  } finally { btn.disabled = false; btn.textContent = 'Download report'; }
+}
+
+// ---------- evidence summary (numbers come from the benchmark result files) ----------
+const getJSON = (u) => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const setNum = (id, text) => { const el = $('#' + id); if (!el) return; el.textContent = text; el.classList.remove('pending'); };
+const setPending = (ids) => ids.forEach(id => { const el = $('#' + id); if (el) { el.textContent = 'pending'; el.classList.add('pending'); } });
+getJSON('bench.json').then(b => {
+  const s = b && b.summary;
+  if (!s || !s.datingTotal || !s.impostor) return setPending(['b-total', 'b-wrong', 'b-imp']);
+  const t = s.datingTotal, imp = s.impostor;
+  setNum('b-total', `${t.correct}/${t.n}`);
+  setNum('b-wrong', `${t.wrongClaims + imp.falseMatches + imp.falseLikely}`);
+  setNum('b-imp', `${imp.n - imp.falseMatches - imp.falseLikely}/${imp.n}`);
+});
+getJSON('whu.json').then(w => {
+  const s = w && w.summary;
+  if (!s || s.recordings === undefined) return setPending(['w-dated', 'w-wrong', 'w-h0']);
+  setNum('w-dated', `${s.datedCorrectly}/${s.recordings}`);
+  setNum('w-wrong', `${s.confidentWrong}`);
+  setNum('w-h0', `${s.noHumWronglyDated}/${s.noHumRecordings}`);
+});

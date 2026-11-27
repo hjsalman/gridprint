@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridprint Flicker</title>
+<meta name="description" content="Research preview: dating video from the mains flicker of lights, recorded row by row by rolling-shutter cameras. Synthetic results only; not yet tested on real footage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=8">
+<style>
+.banner{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--warn-bg);font-size:15px;color:var(--ink);margin-top:8px;max-width:820px}
+.banner b{color:var(--accent-ink)}
+.svg-label{font:500 15px var(--sans);fill:var(--ink-2)}
+.svg-mono{font:400 13px var(--mono);fill:var(--muted)}
+#try{background:var(--paper-2)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+@media (max-width:640px){.panel{padding:18px}}
+.drop{border:1.5px dashed color-mix(in srgb,var(--ink) 24%,transparent);border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;transition:.15s;outline:none}
+.drop:hover,.drop:focus-visible,.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.drop strong{display:block;font-size:19px;font-weight:600;margin-bottom:6px}
+.drop span{color:var(--muted);font-size:14.5px}
+.or{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.or p{margin:0;color:var(--muted);font-size:14px;flex:1 1 280px}
+.progress{margin-top:18px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#fl-status{font:400 13px var(--mono);color:var(--muted);margin-top:10px;min-height:1.4em}
+#fl-result{display:grid;gap:16px;margin-top:18px}
+.verdict{border-radius:var(--r);padding:26px;background:var(--paper);border:1px solid var(--line)}
+.verdict.match{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.v-kicker{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.verdict.match .v-kicker{color:var(--ok)}
+.verdict.likely .v-kicker{color:var(--accent-ink)}
+.v-time{font:400 clamp(26px,4.2vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:10px 0 6px}
+.v-time .tz{font:500 .38em var(--mono);color:var(--muted);vertical-align:middle;letter-spacing:.04em}
+.verdict p{color:var(--ink-2);margin:0}
+.truth{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:14.5px;background:var(--paper-2)}
+.truth span{font-weight:700;margin-right:6px}
+.truth.ok span{color:var(--ok)} .truth.bad span{color:var(--accent-ink)}
+.warns{margin:14px 0 0;padding:12px 14px 12px 32px;border-radius:12px;background:var(--warn-bg);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats b{display:block;font:500 22px var(--mono);letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:19px}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-top:10px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.plan{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.plan li{counter-increment:p;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 54px;position:relative;color:var(--ink-2);font-size:15.5px}
+.plan li::before{content:counter(p);position:absolute;left:18px;top:15px;font:500 13px var(--mono);color:var(--accent-ink)}
+.plan b{color:var(--ink)}
+.refs{font-size:14.5px;color:var(--ink-2);padding-left:22px}
+.refs li{margin-bottom:8px;word-break:break-word}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gridprint home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Gridprint
+    </a>
+    <ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="flicker.html" aria-current="page">Flicker</a></li><li><a href="station.html">Station</a></li><li><a href="company.html">Company</a></li></ul>
+    <a class="btn btn-ink" href="#try">Try it</a>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <div class="wrap">
+    <div class="eyebrow"><span class="tag preview">Research preview</span> Video dating from light flicker</div>
+    <h1>The lights <em>flicker</em> in time with the grid.</h1>
+    <p class="lede">Mains-powered lights pulse at twice the grid frequency, 100 times a second in Great Britain. A phone camera reads its sensor one row at a time, so every frame quietly records that pulse. The same grid fingerprint we find in audio is there in video.</p>
+    <div class="banner"><span>⚠</span><span><b>Experimental.</b> Every accuracy number on this page comes from simulated video driven by real grid data. Nothing here has been tested on real camera footage yet, so none of it describes field accuracy.</span></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>A rolling shutter turns rows into time.</h2>
+    <div class="split">
+      <div class="prose">
+        <p>At 30 frames per second a camera cannot sample a 100 Hz flicker directly. But most phone sensors use a <b>rolling shutter</b>: the rows of each frame are read one after another over a read-out time that is a large part of the frame period. It varies by sensor and mode and we have not measured it on real phones, so the engine estimates it blind, searching 15–100% of the frame period. Row <i>r</i> of frame <i>n</i> sees the light at</p>
+        <p class="mono" style="color:var(--ink)">t = tₙ + (r + ½)/R · Tᵣ</p>
+        <p>so the row index becomes a fast clock, at tens of kHz. The flicker appears as faint horizontal bands that drift from frame to frame. Between frames there is an idle gap with no samples.</p>
+        <p>This was shown by Su, Hajj-Ahmad, Garg and Wu (<a href="https://www.mast.umd.edu/files/paper_ENF/conf_paper11_ICIP14.pdf">ICIP 2014</a>). Vatansever, Dirik and Memon analysed how the idle gap weakens the signal (<a href="https://arxiv.org/abs/1903.09889">IEEE TIFS 2019</a>). Our contribution is connecting it to a blind month-long search against real grid data, in the browser.</p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 520 300" aria-label="Rows of two frames sampling a 100 Hz flicker waveform at successive times, with an idle gap between frames">
+          <text x="20" y="22" class="svg-mono">light intensity, 100 Hz flicker</text>
+          <path id="flk-wave" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+          <g id="flk-samples"></g>
+          <line x1="20" x2="500" y1="150" y2="150" stroke="var(--line)"/>
+          <text x="20" y="172" class="svg-mono">time →</text>
+          <g id="flk-frames"></g>
+        </svg>
+        <figcaption><b>Schematic.</b> Each frame’s rows (bars) are read over the read-out time and sample the flicker at successive instants (dots). The idle gap between frames is missed. Stitching rows from thousands of frames rebuilds the flicker, and its frequency follows the grid.</figcaption>
+      </figure>
+    </div>
+    <ol class="pipeline plan" style="margin-top:36px">
+      <li><b>Row means.</b> Average the brightness of each row of each frame, with the frame’s timestamp.</li>
+      <li><b>Remove the scene.</b> Smooth each row over time and subtract it. Moving objects and exposure changes go into the smooth part; the flicker, which lands at 10 Hz in the frame-rate domain at 30 fps, survives.</li>
+      <li><b>Rebuild the signal.</b> Place every row at its read-out time on a 600 Hz grid, leaving the idle gaps at zero.</li>
+      <li><b>Estimate read-out time blind.</b> Try read-out times from 15% to 100% of the frame period, in both directions, and keep the one that gives the sharpest 100 Hz line.</li>
+      <li><b>Track and date.</b> Run the audio engine at 100 Hz with 16 s windows, halve the deviation, and search the month with a 2 mHz tolerance. A match whose fit error exceeds 2 mHz is downgraded to weak.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="block-head" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><p class="kicker" style="margin:0">Synthetic benchmark</p><span class="tag synthetic">Synthetic</span></div>
+    <h2>What the simulation shows.</h2>
+    <p class="sub">Simulated rolling-shutter row means: 30 or 29.97 fps, 720 or 1080 rows, exposure 1/4000 to 1/150 s, flicker depth 0.5–3%, moving objects, camera shake, auto-exposure steps, noise, clock error and dropped frames. The flicker phase follows the real NESO grid for October 2026, and the whole month is searched blind. Numbers load from <code>video.json</code>.</p>
+    <div class="tiles">
+      <div><b id="v-dated" class="pending">…</b><span>flickering clips dated to ±10 s</span></div>
+      <div><b id="v-wrong" class="pending">…</b><span>wrong claims</span></div>
+      <div><b id="v-noflk" class="pending">…</b><span>flicker-free clips given a date</span></div>
+      <div><b id="v-imp" class="pending">…</b><span>out-of-database clips falsely matched</span></div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="table-wrap"><table id="v-table"><tbody><tr><td class="pending">pending</td></tr></tbody></table></div>
+      <div class="table-wrap"><table id="v-table2"><tbody><tr><td class="pending">pending</td></tr></tbody></table></div>
+    </div>
+    <p class="fine">Synthetic line contrast is far higher than real footage will give. Treat these numbers as evidence that the pipeline is correct, not as field accuracy. With only a handful of flicker-free clips, the false-match rate on real video is not measured.</p>
+    <p class="fine">The zero false dates depend on a fit gate: one flicker-free 120 s clip reached sigma 11 at a wrong offset, and the engine’s base verdict would have accepted it. The 2 mHz RMS fit gate stopped it (its fit was 26.7 mHz). That gate was set on a separate synthetic calibration set, not on real footage.</p>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><p class="kicker" style="margin:0">Try it</p><span class="tag preview">Research preview</span></div>
+    <h2>Date a video against the grid.</h2>
+    <p class="sub">Decoding and analysis run in your browser; the video never leaves your device. The reference is the GB grid for October 2026, so only footage filmed in Great Britain that month, indoors under mains lighting, can match. Expect most real clips to return “no reliable match” today.</p>
+    <div class="panel">
+      <div class="drop" id="fl-drop" tabindex="0" role="button" aria-label="Choose a video file">
+        <strong>Drop a video</strong>
+        <span>MP4 or MOV · 30 fps · 2 minutes or longer, ideally 5+ · up to 10 minutes are read · indoors, mains lighting, no stabilisation</span>
+      </div>
+      <input type="file" id="fl-file" accept="video/*" hidden>
+      <div class="or">
+        <button class="btn btn-ghost" id="fl-demo" type="button">Run a synthetic demo</button>
+        <p>Builds a simulated 5-minute clip from a hidden second of the real October grid, then dates it. Labelled synthetic; it shows the pipeline, not real-world accuracy.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="fl-bar"></i></div>
+      <div id="fl-status">Ready.</div>
+    </div>
+    <div id="fl-result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <p class="kicker">Limits</p>
+    <h2>Why real video is harder.</h2>
+    <div class="grid-2">
+      <div class="prose"><ul>
+        <li><b>Anti-banding exposure.</b> Phones in 50 Hz countries often choose exposures of 1/100 s to hide banding, which removes the flicker completely. Daylight and LEDs on DC drivers have none.</li>
+        <li><b>Frame rate.</b> At 25 or 50 fps under a 50 Hz grid (or 30/60 fps under 60 Hz), the bands barely move between frames and are removed with the scene. The engine warns when this happens.</li>
+        <li><b>Compression.</b> We expect lossy video codecs to weaken or flatten 0.5–2% brightness ripples, especially in dark or flat areas, but we have not measured how much. This is not modelled; extra noise stands in for it.</li>
+      </ul></div>
+      <div class="prose"><ul>
+        <li><b>Stabilisation and editing.</b> Electronic stabilisation, cropping and re-timing break the link between rows and time.</li>
+        <li><b>The browser.</b> It hands us tone-mapped 8-bit frames, canvas downscaling may skip pixels, and decoding runs at playback speed. Only desktop Chromium has been smoke-tested; iPhone Safari has not.</li>
+        <li><b>Short clips.</b> Under about 2 minutes, dating often stays weak even with a perfect track.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Validation plan</p>
+      <h2>What must happen before any claim.</h2>
+    </div>
+    <ol class="plan">
+      <li><b>Controlled captures.</b> Several phones, front and rear cameras, under incandescent, fluorescent and LED lamps, with locked exposures and a synced clock in frame, during a period the reference covers.</li>
+      <li><b>Read-out ground truth.</b> Film an LED strobed at a known frequency and compare with the blind estimate.</li>
+      <li><b>Uncontrolled footage.</b> Handheld, auto exposure, stabilisation on, then re-encoded by messaging apps, plus hundreds of flicker-free clips to measure the false-match rate.</li>
+      <li><b>Public datasets</b> where a matching grid reference exists, and iPhone Safari testing.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Sources</p>
+    <ol class="refs">
+      <li>Su, H., Hajj-Ahmad, A., Garg, R., Wu, M. (2014). Exploiting rolling shutter for ENF signal extraction from video. <i>IEEE ICIP</i>. <a href="https://www.mast.umd.edu/files/paper_ENF/conf_paper11_ICIP14.pdf">PDF</a>, doi:10.1109/ICIP.2014.7026086</li>
+      <li>Vatansever, S., Dirik, A. E., Memon, N. (2019). Analysis of rolling shutter effect on ENF-based video forensics. <i>IEEE TIFS</i>. <a href="https://arxiv.org/abs/1903.09889">arXiv:1903.09889</a></li>
+      <li>Hajj-Ahmad, A., Berkovich, A., Wu, M. (2016). Exploiting power signatures for camera forensics. <i>IEEE Signal Processing Letters</i>. <a href="https://par.nsf.gov/servlets/purl/10254058">NSF PAR</a></li>
+      <li>requestVideoFrameCallback browser support: <a href="https://caniuse.com/mdn-api_htmlvideoelement_requestvideoframecallback">caniuse</a>, <a href="https://web.dev/articles/requestvideoframecallback-rvfc">web.dev</a></li>
+      <li>Grid reference: National Energy System Operator, <a href="https://www.neso.energy/data-portal/system-frequency-data">System Frequency data</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
+      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live station</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="company.html">Company</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Gridprint</span><span>GB grid data: National Energy System Operator, System Frequency, NESO Open Data Licence.</span></div>
+  </div>
+</footer>
+
+<script type="module">
+import { videoToRows } from './flicker.js?v=8';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- schematic: rows sampling the flicker ----------
+{
+  const W = 480, x0 = 20, wave = (t) => 85 - 45 * Math.sin(2 * Math.PI * t * 100);
+  const T = 0.064, X = (t) => x0 + t / T * W;
+  let d = ''; for (let i = 0; i <= 600; i++) { const t = i / 600 * T; d += `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${wave(t).toFixed(1)}`; }
+  $('#flk-wave').setAttribute('d', d);
+  const Tf = 1 / 30, Tr = 0.6 * Tf; let dots = '', fr = '';
+  for (let f = 0; f < 2; f++) {
+    const t0 = 0.004 + f * Tf;
+    fr += `<rect x="${X(t0)}" y="190" width="${X(t0 + Tr) - X(t0)}" height="70" rx="6" fill="var(--paper-2)" stroke="var(--line)"/>`;
+    for (let r = 0; r < 10; r++) { const t = t0 + (r + 0.5) / 10 * Tr, y = 196 + r * 6.2; fr += `<rect x="${X(t) - 2}" y="${y}" width="4" height="4" rx="1" fill="var(--ink)"/>`; dots += `<line x1="${X(t)}" x2="${X(t)}" y1="${wave(t)}" y2="150" stroke="var(--accent)" stroke-width=".8" opacity=".35"/><circle cx="${X(t)}" cy="${wave(t)}" r="3.4" fill="var(--accent)"/>`; }
+    fr += `<text x="${(X(t0) + X(t0 + Tr)) / 2}" y="282" text-anchor="middle" class="svg-mono">frame ${f + 1} rows</text>`;
+    if (f === 0) fr += `<text x="${(X(t0 + Tr) + X(t0 + Tf)) / 2}" y="230" text-anchor="middle" class="svg-mono">idle gap</text>`;
+  }
+  $('#flk-samples').innerHTML = dots; $('#flk-frames').innerHTML = fr;
+}
+
+// ---------- synthetic benchmark numbers from video.json ----------
+const set = (id, t) => { const el = document.getElementById(id); el.textContent = t; el.classList.remove('pending'); };
+const pend = (...ids) => ids.forEach(id => { const el = document.getElementById(id); el.textContent = 'pending'; el.classList.add('pending'); });
+fetch('video.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+  const s = j && j.summary;
+  if (!s || !s.dated) return pend('v-dated', 'v-wrong', 'v-noflk', 'v-imp');
+  set('v-dated', `${s.dated.correct}/${s.dated.n}`);
+  set('v-wrong', String(s.dated.wrongClaims));
+  set('v-noflk', `${s.noFlicker.claimed}/${s.noFlicker.n}`);
+  set('v-imp', `${s.impostor.falseMatch + s.impostor.falseLikely}/${s.impostor.n}`);
+  const row = (k, v) => `<tr><td>${esc(k)}</td><td class="num">${v.correct}/${v.n}</td><td class="num">${v.wrongClaims}</td></tr>`;
+  $('#v-table').innerHTML = `<thead><tr><th>Trial set</th><th class="num">Dated</th><th class="num">Wrong</th></tr></thead><tbody>${
+    Object.entries(s.byDuration).map(([k, v]) => row(`${k.replace('s', ' s')} clips`, v)).join('')}${
+    Object.entries(s.byDepth).map(([k, v]) => row(`Flicker depth ${k}`, v)).join('')}${
+    s.antiBanding ? row('Exposure exactly 1/100 s', s.antiBanding) : ''}${
+    Object.entries(s.stress || {}).map(([k, v]) => row(`Stress: ${k.replace('DN', 'levels')}`, v)).join('')}</tbody>`;
+  const ro = s.readoutAbsErrorMs || {}, te = s.timingErrorSeconds || {};
+  const kv = (k, v) => `<tr><td>${esc(k)}</td><td class="num">${esc(v)}</td></tr>`;
+  $('#v-table2').innerHTML = `<thead><tr><th>Measurement</th><th class="num">Value</th></tr></thead><tbody>${
+    kv('Timing error of correct dates, median / max', `${te.median ?? '–'} / ${te.max ?? '–'} s`)}${
+    kv('Read-out estimate error, median', `${ro.median !== undefined ? ro.median.toFixed(2) : '–'} ms`)}${
+    kv('Read-out estimate error, max', `${ro.max !== undefined ? ro.max.toFixed(2) : '–'} ms`)}${
+    kv('Read-out direction wrong', `${ro.wrongDirection ?? '–'}`)}${
+    kv('False “edited” flags', `${s.falseEditsOnCleanFiles ?? '–'}`)}${
+    kv('Trials', `${(j.trials || []).length}`)}</tbody>`;
+});
+
+// ---------- analysis worker (module worker built from a blob so it can import the engine) ----------
+const BASE = new URL('./', location.href).href;
+const WORKER_SRC = `
+import * as E from '${BASE}enf.js?v=8';
+import { videoENF, analyzeVideo, videoVerdict } from '${BASE}video.js?v=8';
+let REF = null; const PC = {};
+const post = (type, d = {}) => self.postMessage({ type, ...d });
+async function ref() { if (!REF) { post('status', { text: 'Loading 2,678,400 seconds of GB grid data…' }); const r = await fetch('${BASE}data/gb-2026-10.bin'); if (!r.ok) throw new Error('grid reference not available'); REF = E.parseReference(await r.arrayBuffer()); } return REF; }
+function matcher(w) { if (!PC[w]) { const rs = E.smoothReference(REF.hz, w); PC[w] = { rs, P: E.prepareMatcher(rs, 4) }; } return PC[w]; }
+async function analyze(input, truth) {
+  await ref();
+  post('status', { text: 'Removing the scene and estimating read-out time…', p: 0.55 });
+  const ext = videoENF(input);
+  post('status', { text: 'Searching every second of October 2026…', p: 0.75 });
+  const { rs, P } = matcher(ext.win);
+  const res = analyzeVideo(P, ext), v = videoVerdict(res);
+  const out = { verdict: v, flicker: ext.flicker, track: ext.freq, truth, win: ext.win,
+    res: { ok: res.ok, agreement: res.agreement, runnerUp: res.runnerUp, sigma: res.sigma, rmseMilliHz: res.rmseMilliHz, usable: res.usable, length: res.length, clockPpm: res.clockPpm, segments: res.segments } };
+  if (res.ok) { out.startEpoch = REF.start + res.startIndex; out.grid = rs.slice(res.k, res.k + res.q.length); out.q = res.q; }
+  post('result', out);
+}
+const sinc = (x) => Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
+// SYNTHETIC demo clip, the same simulation as bench/video.mjs (simplified scene).
+function demo(seed) {
+  const R = E.rng(seed), g = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(2 * Math.PI * R());
+  const dur = 300, fps = 30, rows = 720, k = Math.floor(3600 + R() * (REF.count - dur - 7200));
+  const o = { readoutFrac: 0.4 + R() * 0.45, flip: R() < 0.3, exposure: 1 / (500 + R() * 1500), depth: 0.01, noise: 0.4, clockPpm: (R() - 0.5) * 60, jitter: 1e-4, drop: 0.005 };
+  const N = REF.count, Pc = new Float64Array(N + 1);
+  for (let s = 0; s < N; s++) Pc[s + 1] = Pc[s] + 4 * Math.PI * (REF.nominal + 0.5 * (REF.hz[s] + REF.hz[Math.min(N - 1, s + 1)]));
+  const phase = (t) => { const s = Math.floor(t), fr = t - s, h0 = REF.hz[s], h1 = REF.hz[Math.min(N - 1, s + 1)]; return Pc[s] + 4 * Math.PI * (REF.nominal * fr + h0 * fr + (h1 - h0) * fr * fr / 2); };
+  const Tf = (1 / fps) * (1 + o.clockPpm * 1e-6), Tr = o.readoutFrac * Tf, a1 = sinc(2 * REF.nominal * o.exposure), a2 = sinc(4 * REF.nominal * o.exposure), th2 = R() * 6.283;
+  const base = new Float64Array(rows).fill(90 + R() * 50);
+  for (let q = 0; q < 6; q++) { const c = R() * rows, w = 20 + R() * 180, a = (R() - 0.5) * 100; for (let r = 0; r < rows; r++) base[r] += a * Math.exp(-0.5 * ((r - c) / w) ** 2); }
+  for (let r = 0; r < rows; r++) base[r] = Math.max(12, Math.min(235, base[r] + 4 * g()));
+  const ob = { c: R() * rows, v: 0, w: 40 + R() * 80, a: (R() - 0.3) * 35 };
+  let shift = 0, sv = 0, gain = 1, gT = 1, next = 0;
+  const F = dur * fps, data = [], times = [];
+  for (let n = 0; n < F; n++) {
+    sv = 0.9 * sv + 0.2 * g(); shift = 0.995 * shift + sv; ob.v = 0.97 * ob.v + 0.5 * g(); ob.c += ob.v; if (ob.c < -ob.w) ob.c = rows + ob.w; if (ob.c > rows + ob.w) ob.c = -ob.w;
+    if (n >= next) { gT = 1 + (R() - 0.5) * 0.12; next = n + Math.floor(fps * (5 + R() * 25)); } gain += (gT - gain) * 0.08;
+    const tc = n * Tf + o.jitter * g(); if (R() < o.drop) continue;
+    const out = new Float32Array(rows);
+    for (let r = 0; r < rows; r++) {
+      const p = r + shift, i0 = Math.floor(p), f = p - i0, A = base[Math.max(0, Math.min(rows - 1, i0))], B = base[Math.max(0, Math.min(rows - 1, i0 + 1))];
+      const lum = Math.max(2, A + (B - A) * f + ob.a * Math.exp(-0.5 * ((r - ob.c) / ob.w) ** 2)) * gain;
+      const rr = o.flip ? rows - 1 - r : r, t = k + tc + (r + 0.5) / rows * Tr + o.exposure / 2, ph = phase(t);
+      out[rr] = Math.min(255, lum * (1 + o.depth * (a1 * Math.cos(ph) + 0.3 * a2 * Math.cos(2 * ph + th2))) + o.noise * g());
+    }
+    data.push(out); times.push(n / fps);
+    if (n % 900 === 0) post('status', { text: 'Simulating frames ' + n + ' / ' + F + ' (synthetic)…', p: 0.1 + 0.4 * n / F });
+  }
+  return { input: { rows: data, times }, truth: { startEpoch: REF.start + k, readoutMs: (o.flip ? -1 : 1) * Tr * 1000, exposure: o.exposure } };
+}
+self.onmessage = async (e) => {
+  const d = e.data;
+  try {
+    if (d.type === 'demo') { await ref(); const v = demo(d.seed); await analyze(v.input, v.truth); }
+    else if (d.type === 'analyze') await analyze({ rows: d.rows, cols: d.cols, times: d.times }, null);
+  } catch (err) { post('error', { message: String(err && err.message || err) }); }
+};`;
+let worker = null, busy = false;
+function getWorker() {
+  if (worker) return worker;
+  const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' }));
+  worker = new Worker(url, { type: 'module' });
+  worker.onmessage = (e) => { const d = e.data; if (d.type === 'status') status(d.text, d.p); else if (d.type === 'result') render(d); else if (d.type === 'error') fail(d.message); };
+  worker.onerror = (e) => fail('The analysis worker could not start in this browser (' + (e.message || 'module workers unsupported') + ').');
+  return worker;
+}
+const status = (t, p) => { $('#fl-status').textContent = t; if (p !== undefined) $('#fl-bar').style.width = `${Math.round(p * 100)}%`; };
+function fail(msg) { busy = false; status('Stopped.', 0); $('#fl-result').innerHTML = `<div class="verdict"><div class="v-kicker">Couldn’t analyse</div><p>${esc(msg)}</p></div>`; }
+
+const fmtUTC = (t) => new Date(t * 1000).toLocaleString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const fmtUK = (t) => new Date(t * 1000).toLocaleString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+
+function render(d) {
+  busy = false; status('Done.', 1);
+  const v = d.verdict, r = d.res, fl = d.flicker || {}, lvl = v.level, asserted = lvl === 'match' || lvl === 'likely';
+  const head = lvl === 'match' ? 'Recorded (experimental)' : lvl === 'likely' ? 'Probably recorded (experimental)' : lvl === 'none' ? 'No usable flicker' : 'No reliable match';
+  let body = asserted
+    ? `<h3 class="v-time">${fmtUTC(d.startEpoch)} <span class="tz">UTC</span></h3><p>${fmtUK(d.startEpoch)} in the UK · ±10 seconds · research preview, not validated on real footage</p>`
+    : `<h3 class="v-time">No time asserted.</h3><p>${lvl === 'none' ? 'Too little stable flicker was found to compare with the grid.' : `The flicker track does not line up with one moment of October 2026 clearly enough${v.gated ? ' (the fit to the grid was too loose, so a candidate was rejected)' : ''}. That is the expected answer for most clips: no mains-lit flicker, anti-banding exposure, or footage from outside the reference.`} This is not evidence that the video was edited.</p>`;
+  if (d.truth) {
+    const ok = asserted && Math.abs(d.startEpoch - d.truth.startEpoch) <= 10;
+    body += `<div class="truth ${ok ? 'ok' : 'bad'}"><span>${ok ? 'Correct' : 'Missed'}</span> Synthetic clip, actually simulated at ${fmtUTC(d.truth.startEpoch)} UTC with read-out ${d.truth.readoutMs.toFixed(1)} ms (estimated ${(fl.readout * 1000).toFixed(1)} ms). The engine never saw the answer.</div>`;
+  }
+  if (fl.warnings && fl.warnings.length) body += `<ul class="warns">${fl.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`;
+  const st = (b, s) => `<div><b>${b}</b><span>${s}</span></div>`;
+  let html = `<div class="verdict ${lvl}"><div class="v-kicker">${head}</div>${body}</div>
+  <div class="stats">${st(r.ok ? `${(r.agreement * 100).toFixed(0)}%` : '–', r.ok ? `of seconds agree (best rival ${(r.runnerUp * 100).toFixed(0)}%)` : 'agreement')}${st(r.ok ? `${r.sigma.toFixed(1)}σ` : '–', 'separation from rival moments')}${st(r.ok ? `${r.rmseMilliHz.toFixed(2)} mHz` : '–', 'fit error (gate: 2 mHz)')}${st(`${(Math.abs(fl.readout || 0) * 1000).toFixed(1)} ms`, `read-out estimate, ${fl.axis || 'rows'}, ${fl.readout < 0 ? 'bottom-up' : 'top-down'}`)}${st(`${(fl.fps || 0).toFixed(2)}`, 'frames per second')}${st(`${fl.frames || 0}`, 'frames analysed')}${st(`${(fl.contrast || 0).toFixed(0)}`, '100 Hz line contrast (under 6 means no clear flicker)')}${st(`${d.win} s`, 'analysis window')}</div>`;
+  if (d.q && d.grid) html += `<figure class="fig"><div id="fl-chart"></div><div class="legend"><span><i style="background:var(--accent)"></i>Flicker track from the video</span><span><i style="background:var(--ink)"></i>Grid at the ${asserted ? 'matched' : 'best, unasserted'} moment</span></div><figcaption><b>The fingerprint.</b> Grid frequency deviation recovered from the light flicker, against the grid record.</figcaption></figure>`;
+  $('#fl-result').innerHTML = html;
+  if (d.q && d.grid) chart($('#fl-chart'), d.q, d.grid, (r.clockPpm || 0) * 50e-6);
+}
+function chart(el, q, gr, bias) {
+  const W = 640, H = 200, n = q.length; let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) for (const v of [q[i] - bias, gr[i]]) if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const pad = Math.max(0.004, (hi - lo) * 0.12); lo -= pad; hi += pad;
+  const X = (i) => 46 + i / (n - 1) * (W - 52), Y = (v) => 8 + (hi - v) / (hi - lo) * (H - 30);
+  const path = (a, off = 0) => { let d = ''; for (let i = 0; i < n; i++) if (Number.isFinite(a[i])) d += `${d ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(a[i] - off).toFixed(1)}`; return d; };
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flicker track against grid frequency">
+    <line x1="46" x2="${W}" y1="${Y(hi - pad)}" y2="${Y(hi - pad)}" stroke="var(--line)"/><line x1="46" x2="${W}" y1="${Y(lo + pad)}" y2="${Y(lo + pad)}" stroke="var(--line)"/>
+    <text x="40" y="${Y(hi - pad) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${((hi - pad) * 1000).toFixed(0)}</text>
+    <text x="40" y="${Y(lo + pad) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${((lo + pad) * 1000).toFixed(0)}</text>
+    <path d="${path(gr)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <path d="${path(q, bias)}" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="46" y="${H - 4}" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">0:00</text>
+    <text x="${W}" y="${H - 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')} · mHz from 50 Hz</text></svg>`;
+}
+
+// ---------- events ----------
+async function handle(file) {
+  if (busy || !file) return; busy = true; $('#fl-result').innerHTML = '';
+  try {
+    status('Decoding video frames in your browser (runs at playback speed)…', 0.02);
+    const v = await videoToRows(file, (p) => status(`Decoding frames: ${p.frames} read (${p.method === 'rvfc' ? 'frame callback' : 'seeking'})…`, 0.5 * p.fraction));
+    if (v.duration < 60) throw new Error(`Only ${Math.round(v.duration)} s of video was decoded. Use a clip of 2 minutes or more.`);
+    status(`Decoded ${v.times.length} frames at ${v.fps.toFixed(2)} fps. Analysing…`, 0.5);
+    const buf = [...v.rows, ...v.cols].map(a => a.buffer);
+    getWorker().postMessage({ type: 'analyze', rows: v.rows, cols: v.cols, times: v.times }, buf);
+  } catch (e) { fail(e.message || String(e)); }
+}
+$('#fl-demo').addEventListener('click', () => { if (busy) return; busy = true; $('#fl-result').innerHTML = ''; status('Starting the synthetic demo…', 0.02); getWorker().postMessage({ type: 'demo', seed: (Math.random() * 1e9) | 0 }); });
+const drop = $('#fl-drop'), input = $('#fl-file');
+drop.addEventListener('click', () => input.click());
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+input.addEventListener('change', () => handle(input.files[0]));
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>

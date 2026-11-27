@@ -1,5 +1,5 @@
 // Runs the Gridprint engine off the main thread.
-import * as E from './enf.js?v=6';
+import * as E from './enf.js?v=8';
 
 let REF = null, OTHER = null, READY = false;
 const PC = {};
@@ -31,16 +31,6 @@ function overview(hz, bins) {
   return out;
 }
 
-function landscape(P, res, bins = 700) {
-  // agreement is only computed for candidates; for the picture we show the coarse error curve
-  const q = res.q, D = P.decim;
-  const m = new Float64Array(q.length).fill(1);
-  const qd = E.blockMean(q, m, D);
-  const { err } = E.rmseAll(P, qd.v, qd.w);
-  const out = new Float32Array(bins), per = err.length / bins;
-  for (let b = 0; b < bins; b++) { let mn = Infinity; for (let i = Math.floor(b * per); i < Math.floor((b + 1) * per); i++) if (err[i] < mn) mn = err[i]; out[b] = mn; }
-  return out;
-}
 
 async function analyze(samples, fs, meta) {
   await init();

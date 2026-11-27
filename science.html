@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridprint Science</title>
+<meta name="description" content="How electric network frequency (ENF) analysis works, and exactly how Gridprint extracts, matches and judges the grid hum in a recording.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=8">
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toc a{font:500 13px var(--mono);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.toc a:hover{border-color:var(--ink);color:var(--ink)}
+.fig-text{font-family:var(--sans)}
+.svg-label{font:500 15px var(--sans);fill:var(--ink-2)}
+.svg-mono{font:400 13px var(--mono);fill:var(--muted)}
+.pipeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p}
+@media (max-width:860px){.pipeline{grid-template-columns:1fr}}
+.pipeline li{border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;counter-increment:p}
+.pipeline li::before{content:counter(p,decimal-leading-zero);font:500 12px var(--mono);color:var(--accent-ink);display:block;margin-bottom:10px}
+.pipeline h3{margin-bottom:6px}
+.pipeline p{margin:0;color:var(--ink-2);font-size:15px}
+.pipeline code{font-size:12.5px}
+.eq{font:400 16px/1.8 var(--mono);background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;color:var(--ink);margin:0 0 18px;white-space:nowrap}
+.figs{display:grid;gap:18px;margin-top:8px}
+.verdicts td:first-child{font-weight:600;white-space:nowrap}
+.refs{font-size:14.5px;color:var(--ink-2);padding-left:22px;max-width:90ch}
+.refs li{margin-bottom:8px;word-break:break-word}
+#live-trace{min-height:120px}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gridprint home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Gridprint
+    </a>
+    <ul><li><a href="science.html" aria-current="page">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="flicker.html">Flicker</a></li><li><a href="station.html">Station</a></li><li><a href="company.html">Company</a></li></ul>
+    <a class="btn btn-ink" href="index.html#app">Try it</a>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <div class="wrap">
+    <div class="eyebrow">The science · engine 0.2.0</div>
+    <h1>The grid keeps <em>time</em> by accident.</h1>
+    <p class="lede">Electric network frequency (ENF) analysis is a forensic technique with about twenty years of literature behind it. This page explains the physics, then exactly what Gridprint does with it, how it decides, and where it fails. It is a readable version of our methods document, <code>docs/methodology.md</code>.</p>
+    <nav class="toc" aria-label="On this page"><a href="#physics">The physics</a><a href="#hum">The hum</a><a href="#pipeline">The pipeline</a><a href="#match">Matching</a><a href="#decide">Deciding</a><a href="#cuts">Cuts</a><a href="#limits">Limits</a><a href="#refs">References</a></nav>
+  </div>
+</header>
+
+<section id="physics">
+  <div class="wrap">
+    <p class="kicker">1 · The physics</p>
+    <h2>One grid, one frequency, every second.</h2>
+    <div class="split">
+      <div class="prose">
+        <p>An AC grid runs at a nominal 50 Hz (60 Hz in the Americas and parts of Asia). The real frequency wanders around it as generation and demand fall in and out of balance. In GB, the system operator must keep it within a statutory limit of ±0.5 Hz (<a href="https://www.neso.energy/data-portal/system-frequency-data">NESO</a>); our October 2026 data ranged from −0.259 to +0.272 Hz, so it did briefly leave that band. The physics is simple: more demand slows the generators, more generation speeds them up.</p>
+        <p>All generators on a synchronous grid turn in step, so the deviation is the same everywhere on that grid at a given instant, apart from sub-second transients. Grid operators log it. Great Britain’s operator, <a href="https://www.neso.energy/data-portal/system-frequency-data">NESO</a>, publishes one reading per second.</p>
+        <p>The deviation never repeats in a useful way. A few minutes of it form a pattern that, in practice, occurs once in a month. That is the clock.</p>
+      </div>
+      <figure class="fig">
+        <div id="live-trace" role="img" aria-label="Two hours of real GB grid frequency"></div>
+        <figcaption><b>Real data, two hours.</b> GB grid frequency, one reading per second, from NESO for <span id="live-when">September 2026</span>. Vertical axis in millihertz from 50 Hz.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="hum">
+  <div class="wrap">
+    <p class="kicker">2 · The hum</p>
+    <h2>How the grid gets into a recording.</h2>
+    <div class="split">
+      <div class="prose">
+        <p>A recorder near mains-powered equipment (its own charger, wiring, transformers, lights) can pick up a faint hum at the grid frequency and its harmonics: 50, 100, 150 and 200 Hz in GB. It can be far too quiet to notice. Our synthetic tests put it 25–35 dB below the speech or music; real levels vary widely and we have not surveyed them.</p>
+        <p>Phones and voice codecs often cut the low end, removing most of the 50 Hz fundamental. (Our benchmark imitates this with a gentler first-order 100 Hz high-pass, so it is optimistic.) The harmonics usually survive, which is why Gridprint listens to all four.</p>
+        <p>The recorder’s own clock is never perfect. An error of ε parts per million shifts every measured frequency by f₀·ε, which is 0.5 mHz per 10 ppm at 50 Hz. Gridprint fits this as a constant offset, up to ±50 ppm.</p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 520 260" aria-label="Spectrum of a recording, showing hum lines at 50, 100, 150 and 200 Hz under speech">
+          <defs><linearGradient id="spf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ink)" stop-opacity=".18"/><stop offset="1" stop-color="var(--ink)" stop-opacity=".03"/></linearGradient></defs>
+          <rect x="20" y="20" width="58" height="200" fill="var(--paper-2)"/>
+          <text x="49" y="40" text-anchor="middle" class="svg-mono">phone</text><text x="49" y="56" text-anchor="middle" class="svg-mono">high-pass</text>
+          <path d="M20 220 L20 200 C 80 196, 110 150, 160 120 S 260 70, 300 96 S 400 150, 500 170 L500 220 Z" fill="url(#spf)"/>
+          <path d="M20 200 C 80 196, 110 150, 160 120 S 260 70, 300 96 S 400 150, 500 170" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <g stroke="var(--accent)" stroke-width="3" stroke-linecap="round">
+            <line x1="70" x2="70" y1="220" y2="150" opacity=".45"/>
+            <line x1="170" x2="170" y1="220" y2="70"/>
+            <line x1="270" x2="270" y1="220" y2="56"/>
+            <line x1="370" x2="370" y1="220" y2="98"/>
+          </g>
+          <line x1="20" x2="500" y1="220" y2="220" stroke="var(--line)"/>
+          <g class="svg-mono" text-anchor="middle"><text x="70" y="244">50</text><text x="170" y="244">100</text><text x="270" y="244">150</text><text x="370" y="244">200 Hz</text></g>
+          <text x="440" y="150" class="svg-label" text-anchor="middle">speech</text>
+        </svg>
+        <figcaption><b>Schematic.</b> Hum lines <span style="color:var(--accent-ink)">(orange)</span> sit under the speech spectrum (grey). A phone’s high-pass filter weakens the 50 Hz line, but the harmonics carry the same timing information.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <p class="kicker">3 · The pipeline</p>
+    <h2>From a file to a frequency track.</h2>
+    <p class="sub">The extraction step is <code>extractENF</code> in <code>engine/enf.js</code>. It is deterministic JavaScript with no dependencies, so the same file gives the same answer in any browser and in Node.</p>
+    <p class="eq">x(t) = Σₕ aₕ cos(h·φ(t) + θₕ) + speech + noise,&nbsp;&nbsp; φ(t) = 2π ∫ f(τ)(1 + ε) dτ</p>
+    <ol class="pipeline">
+      <li><h3>Demodulate each harmonic</h3><p>Each of h·50 Hz (h = 1…4) is shifted to 0 Hz and decimated with a comb filter whose nulls fall on every multiple of 25 Hz, so neighbouring harmonics cancel. Sidelobes are about −39 dB.</p></li>
+      <li><h3>Scan the frequency</h3><p>Once per second, a Hann-windowed periodogram is computed on a 2 mHz grid over ±300 mHz. The window is 24 s for clips under 150 s, 32 s under 240 s, and 48 s otherwise.</p></li>
+      <li><h3>Weight the harmonics</h3><p>Each harmonic counts in proportion to how tonal it is, so harmonics that carry hum dominate and noisy ones fade out.</p></li>
+      <li><h3>Track with Viterbi</h3><p>Dynamic programming finds the most likely path, limited to ±12 mHz per second, because grid frequency physically changes slowly. A parabolic fit refines each second.</p></li>
+      <li><h3>Mask the unlocked seconds</h3><p>A second counts as locked if it lies within 3 mHz of the track’s 7-second running median. Fewer than 15 locked seconds, and the engine refuses to analyse.</p></li>
+      <li><h3>Smooth the reference to match</h3><p>The grid record is smoothed with the same effective window, so recording and grid are compared at the same bandwidth.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="match">
+  <div class="wrap">
+    <p class="kicker">4 · Matching</p>
+    <h2>Every second of the month is a suspect.</h2>
+    <div class="split">
+      <div class="prose">
+        <p><b>Exhaustive search.</b> Track and reference are averaged over 4 s blocks. For every possible start in the month, the RMS difference is computed after removing the best-fitting clock offset. FFT cross-correlation makes this fast. Nothing is sampled or skipped.</p>
+        <p><b>Re-scoring.</b> The 300 best offsets, at least 30 s apart, are re-scored second by second by <i>agreement</i>: the share of seconds where the hum lies within ±3 mHz of the grid. A minority of corrupted seconds lowers agreement but cannot dominate it.</p>
+        <p><b>Fine alignment.</b> Within ±10 s of the winner, the alignment with the highest correlation is chosen.</p>
+        <p><b>Separation, σ.</b> How far the winner’s agreement stands above the 50 strongest rivals, in their standard deviations. It is an empirical score, not a probability, and we never present it as one.</p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 520 300" aria-label="A short fingerprint slid along a month of grid data; one offset scores far above all others">
+          <text x="20" y="26" class="svg-mono">grid reference · 2,678,400 s</text>
+          <path id="refpath" d="" fill="none" stroke="var(--ink)" stroke-width="1.3" opacity=".75"/>
+          <rect x="300" y="40" width="64" height="76" fill="var(--accent)" opacity=".1" rx="4"/>
+          <path id="fppath" d="" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+          <text x="332" y="134" text-anchor="middle" class="svg-mono" fill="var(--accent-ink)">recording</text>
+          <text x="20" y="168" class="svg-mono">agreement at each offset</text>
+          <g id="bars"></g>
+          <line x1="20" x2="500" y1="280" y2="280" stroke="var(--line)"/>
+        </svg>
+        <figcaption><b>Schematic.</b> The recording’s fingerprint (orange) is tested against every offset. At the true moment agreement is high; elsewhere it stays low. Two numbers matter: the winner’s score, and how far it stands above the best rival.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="decide">
+  <div class="wrap">
+    <p class="kicker">5 · Deciding</p>
+    <h2>Refuse rather than guess.</h2>
+    <p class="sub">The thresholds were set on our synthetic benchmark to give zero confident wrong dates, then checked, without retuning, on real recordings. They are deliberately conservative. See <a href="proof.html">Proof</a> for the measured rates.</p>
+    <div class="table-wrap"><table class="verdicts">
+      <thead><tr><th>Verdict</th><th>Rule</th><th>What the report says</th></tr></thead>
+      <tbody>
+        <tr><td>Match</td><td class="mono">σ ≥ 8 and margin ≥ 0.15</td><td>Recording time established.</td></tr>
+        <tr><td>Likely</td><td class="mono">σ ≥ 5 and margin ≥ 0.08</td><td>Recording time probable; corroborate with other evidence.</td></tr>
+        <tr><td>Weak</td><td>otherwise, with a frequency track</td><td>No time asserted. The best candidate is shown for reference only.</td></tr>
+        <tr><td>None</td><td class="mono">&lt; 15 locked seconds</td><td>No determination possible.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Margin is agreement minus the best rival more than 30 s away. In practice a recording with no hum usually comes back Weak, not None: the tracker can follow noise smoothly enough to pass the lock test, so it is the separation statistics, not the count of locked seconds, that prevent a false date.</p>
+  </div>
+</section>
+
+<section id="cuts">
+  <div class="wrap">
+    <p class="kicker">6 · Continuity</p>
+    <h2>A cut is a step in time.</h2>
+    <div class="split">
+      <div class="prose">
+        <p>For files with at least 150 s of track, 60 s chunks are taken every 20 s, and each chunk is aligned on its own within ±30 minutes of the overall match.</p>
+        <p>A chunk is reliable if its agreement is at least 0.45 and beats its best rival by 0.2. Reliable chunks whose offsets differ by less than 15 s form one segment. Two or more segments mean an edit; the cut is placed at the second where switching from one alignment to the other fits best.</p>
+        <p>A positive jump means real time is missing. A negative jump means earlier material appears later. Cuts are only reported when the date itself is Match or Likely. Cuts shorter than about 15 s are not reported, and <b>finding no cut is not proof that a file is intact.</b></p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 520 260" aria-label="Each minute of an edited file placed on the grid clock: a flat line, then a step up where time was removed">
+          <line x1="40" x2="500" y1="200" y2="200" stroke="var(--line)"/>
+          <line x1="40" x2="40" y1="30" y2="200" stroke="var(--line)"/>
+          <line x1="40" x2="500" y1="170" y2="170" stroke="var(--muted)" stroke-dasharray="4 5"/>
+          <g fill="var(--ink)"><circle cx="70" cy="170" r="5"/><circle cx="105" cy="169" r="5"/><circle cx="140" cy="171" r="5"/><circle cx="175" cy="170" r="5"/><circle cx="210" cy="170" r="5"/><circle cx="245" cy="171" r="5"/></g>
+          <g fill="var(--accent)"><circle cx="315" cy="70" r="5"/><circle cx="350" cy="71" r="5"/><circle cx="385" cy="69" r="5"/><circle cx="420" cy="70" r="5"/><circle cx="455" cy="70" r="5"/></g>
+          <circle cx="280" cy="198" r="3" fill="var(--line)"/>
+          <line x1="280" x2="280" y1="40" y2="200" stroke="var(--accent)" stroke-width="2"/>
+          <text x="288" y="52" class="svg-label">cut</text>
+          <path d="M470 168 L470 74" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker></defs>
+          <text x="478" y="126" class="svg-mono">gap</text>
+          <text x="40" y="226" class="svg-mono">position in file →</text>
+          <text x="40" y="22" class="svg-mono">offset on grid clock</text>
+        </svg>
+        <figcaption><b>Schematic.</b> Each dot is one minute of the file placed on the grid clock. An untouched file is a flat line. A step means the file jumps to a later moment of the grid: the height of the step is how much time was removed.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <p class="kicker">7 · Limits and error sources</p>
+    <h2>Where it can go wrong.</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Source</th><th>Effect</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Weak hum under speech or music</td><td>Noisy track, fewer locked seconds</td><td>Harmonic weighting, Viterbi tracking, lock mask; declines below threshold</td></tr>
+        <tr><td>Recorder clock error</td><td>Constant frequency offset</td><td>Offset fitted (±50 ppm); correlation-based fine alignment</td></tr>
+        <tr><td>Phone or codec high-pass</td><td>Fundamental removed</td><td>Harmonics at 100–200 Hz carry the estimate</td></tr>
+        <tr><td>Short clips</td><td>Too little grid variation to be unique</td><td>Verdict declines; under about 2 minutes is rarely dated</td></tr>
+        <tr><td>Similar grid behaviour at other times</td><td>Rival candidates</td><td>Margin and σ thresholds against the 50 strongest rivals</td></tr>
+        <tr><td>Window smoothing</td><td>Timing resolution of a few seconds; cut position approximate</td><td>Reported tolerance ±10 s</td></tr>
+        <tr><td>Gaps in the reference</td><td>Missing seconds held at the last value</td><td>Reference hash recorded in every report</td></tr>
+        <tr><td>Fans and motors near 50–200 Hz</td><td>Spurious track</td><td>Tonality weighting, Viterbi; declines when nothing matches</td></tr>
+        <tr><td>Variable speed (tape, bad resampling)</td><td>Frequency scaling beyond the offset model</td><td>Not modelled beyond ±50 ppm</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid-2" style="margin-top:28px">
+      <div class="prose">
+        <h3>What a match does not tell you</h3>
+        <ul>
+          <li><b>Where.</b> A whole grid shares one frequency. A match is a time on that grid, not a place.</li>
+          <li><b>Provenance of the speech.</b> ENF can be removed, or forged from published grid data, by a capable adversary. A re-recorded playback carries the hum of the re-recording. Detecting forged ENF is outside this method’s scope.</li>
+          <li><b>Anything outside the reference.</b> A recording from another month or another grid gives “no reliable match”. That is a limit of the data, not evidence about the recording.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>How to use the result</h3>
+        <ul>
+          <li>σ is not a probability. No likelihood ratio is computed.</li>
+          <li>Quote error rates with their test conditions (<a href="proof.html">Proof</a>), as courts applying <a href="https://www.law.cornell.edu/rules/fre/rule_702">FRE 702</a>-type tests will ask.</li>
+          <li>The report is automated output. Examiners should follow their laboratory’s procedures, for example the <a href="https://enfsi.eu/documents/best-practice-manuals/">ENFSI best-practice manuals</a>, including critical listening and structural analysis, which Gridprint does not do.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="wrap">
+    <p class="kicker">References</p>
+    <h2>Further reading.</h2>
+    <ol class="refs">
+      <li>Grigoras, C. (2005). Digital audio recording analysis: the Electric Network Frequency (ENF) Criterion. <i>Int. J. Speech, Language and the Law</i> 12(1). <a href="https://doi.org/10.1558/sll.2005.12.1.63">doi:10.1558/sll.2005.12.1.63</a></li>
+      <li>Grigoras, C. (2007). Applications of ENF criterion in forensic audio, video, computer and telecommunication analysis. <i>Forensic Science International</i> 167. <a href="https://doi.org/10.1016/j.forsciint.2006.06.033">doi:10.1016/j.forsciint.2006.06.033</a></li>
+      <li>Kajstura, M., Trawinska, A., Hebenstreit, J. (2005). Application of the ENF criterion: a case of a digital recording. <i>Forensic Science International</i> 155. <a href="https://doi.org/10.1016/j.forsciint.2004.11.015">doi:10.1016/j.forsciint.2004.11.015</a></li>
+      <li>Huijbregtse, M., Geradts, Z. (2009). Using the ENF criterion for determining the time of recording of short digital audio recordings. <i>IWCF 2009</i>. <a href="https://doi.org/10.1007/978-3-642-03521-0_11">doi:10.1007/978-3-642-03521-0_11</a></li>
+      <li>Rodríguez, D. P. N., Apolinário, J. A., Biscainho, L. W. P. (2010). Audio authenticity: detecting ENF discontinuity with high precision phase analysis. <i>IEEE TIFS</i> 5(3). <a href="https://doi.org/10.1109/TIFS.2010.2051270">doi:10.1109/TIFS.2010.2051270</a></li>
+      <li>Ojowu, O., Karlsson, J., Li, J., Liu, Y. (2012). ENF extraction from digital recordings using adaptive techniques and frequency tracking. <i>IEEE TIFS</i> 7(4). <a href="https://doi.org/10.1109/TIFS.2012.2197391">doi:10.1109/TIFS.2012.2197391</a></li>
+      <li>Bykhovsky, D., Cohen, A. (2013). ENF maximum-likelihood estimation via a multitone harmonic model. <i>IEEE TIFS</i> 8(5). <a href="https://doi.org/10.1109/TIFS.2013.2253462">doi:10.1109/TIFS.2013.2253462</a></li>
+      <li>Garg, R., Varna, A. L., Hajj-Ahmad, A., Wu, M. (2013). “Seeing” ENF: power-signature-based timestamp for digital multimedia via optical sensing. <i>IEEE TIFS</i> 8(9). <a href="https://doi.org/10.1109/TIFS.2013.2272217">doi:10.1109/TIFS.2013.2272217</a></li>
+      <li>Hua, G., Liao, H., Wang, Q., Zhang, H., Ye, D. (2021). Detection of electric network frequency in audio recordings: from theory to practical detectors. <i>IEEE TIFS</i> 16. <a href="https://doi.org/10.1109/TIFS.2020.3009579">doi:10.1109/TIFS.2020.3009579</a>; <a href="https://github.com/ghua-ac/ENF-WHU-Dataset">ENF-WHU dataset</a></li>
+      <li>Viterbi, A. J. (1967). Error bounds for convolutional codes and an asymptotically optimum decoding algorithm. <i>IEEE Trans. Information Theory</i> 13(2). <a href="https://doi.org/10.1109/TIT.1967.1054010">doi:10.1109/TIT.1967.1054010</a></li>
+      <li>National Energy System Operator. System frequency data (1-second). <a href="https://www.neso.energy/data-portal/system-frequency-data">neso.energy</a></li>
+      <li>Federal Rules of Evidence, Rule 702. <a href="https://www.law.cornell.edu/rules/fre/rule_702">law.cornell.edu</a></li>
+      <li>ENFSI best practice manuals (Forensic Speech and Audio Analysis). <a href="https://enfsi.eu/documents/best-practice-manuals/">enfsi.eu</a></li>
+    </ol>
+    <p class="fine">The complete methods document, with reproducibility details, is <code>docs/methodology.md</code> in the Gridprint repository. Ask us for a copy: <a href="mailto:hsalman@email.sc.edu?subject=Gridprint%20methodology">hsalman@email.sc.edu</a>.</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
+      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live station</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="company.html">Company</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Gridprint</span><span>GB grid data: National Energy System Operator, System Frequency, NESO Open Data Licence.</span></div>
+  </div>
+</footer>
+
+<script type="module">
+import { parseReference } from './enf.js?v=8';
+// Schematic of the matching figure: a pseudo-random reference with the fingerprint cut from it.
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const N = 240, ref = []; let v = 0; for (let i = 0; i < N; i++) { v = 0.92 * v + (rnd() - 0.5) * 0.9; ref.push(v); }
+const X = (i) => 20 + i / (N - 1) * 480, Y = (x) => 78 - x * 16;
+document.getElementById('refpath').setAttribute('d', ref.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x).toFixed(1)}`).join(' '));
+const a = Math.round((300 - 20) / 480 * (N - 1)), b = Math.round((364 - 20) / 480 * (N - 1));
+document.getElementById('fppath').setAttribute('d', ref.slice(a, b + 1).map((x, j) => `${j ? 'L' : 'M'}${X(a + j).toFixed(1)} ${(Y(x) - 1).toFixed(1)}`).join(' '));
+let bars = ''; for (let i = 0; i < 60; i++) { const x = 20 + i * 8, hit = Math.abs(x - 332) < 5, h = hit ? 92 : 12 + rnd() * 30; bars += `<rect x="${x}" y="${280 - h}" width="4" height="${h}" rx="2" fill="${hit ? 'var(--accent)' : 'var(--ink)'}" opacity="${hit ? 1 : 0.28}"/>`; }
+document.getElementById('bars').innerHTML = bars;
+
+// Live figure: two hours of real NESO data shipped with the site.
+try {
+  const R = parseReference(await (await fetch('data/gb-2026-09-slice.bin')).arrayBuffer());
+  const hz = R.hz, n = hz.length, W = 520, H = 220, ml = 44, mt = 10, mb = 26;
+  let lo = Infinity, hi = -Infinity; for (const x of hz) { if (x < lo) lo = x; if (x > hi) hi = x; }
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const Xs = (i) => ml + i / (n - 1) * (W - ml - 6), Ys = (x) => mt + (hi - x) / (hi - lo) * (H - mt - mb);
+  const step = Math.max(1, Math.floor(n / 900)); let d = '';
+  for (let i = 0; i < n; i += step) d += `${i ? 'L' : 'M'}${Xs(i).toFixed(1)} ${Ys(hz[i]).toFixed(1)}`;
+  let g = '';
+  const t0 = Math.ceil(lo * 20) / 20; for (let t = t0; t <= hi; t += 0.05) g += `<line x1="${ml}" x2="${W}" y1="${Ys(t)}" y2="${Ys(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Ys(t) + 4}" text-anchor="end" class="svg-mono" font-size="12">${Math.abs(t) < 1e-6 ? 0 : (t > 0 ? "+" : "") + Math.round(t * 1000)}</text>`;
+  const fmt = (e) => new Date(e * 1000).toISOString().slice(11, 16);
+  g += `<text x="${ml}" y="${H - 6}" class="svg-mono" font-size="12">${fmt(R.start)} UTC</text><text x="${W - 6}" y="${H - 6}" text-anchor="end" class="svg-mono" font-size="12">${fmt(R.start + n)} UTC</text>`;
+  document.getElementById('live-trace').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  document.getElementById('live-when').textContent = new Date(R.start * 1000).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+} catch (e) { document.getElementById('live-trace').innerHTML = '<p class="fine">The sample grid data could not be loaded.</p>'; }
+</script>
+</body>
+</html>
