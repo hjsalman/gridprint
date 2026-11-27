@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridprint Investor Deck</title>
+<meta name="description" content="Gridprint pre-seed deck: dating recordings that carry electricity-grid hum, typically to within a few seconds. Pre-revenue; synthetic results labelled as synthetic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --paper-2:#f6f5f2; --ink:#111111; --ink-2:#3b3b3b; --muted:#76736d; --line:#e7e4de;
+  --accent:#ff4d1a; --accent-ink:#c2340a; --ok:#137a3f; --ok-bg:#eaf6ef; --warn-bg:#fff1ec;
+  --serif:"Instrument Serif", Georgia, serif; --sans:Inter, system-ui, -apple-system, Segoe UI, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --r:18px; --s:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0e0e0d;--paper-2:#171715;--ink:#f3f1ec;--ink-2:#cfccc5;--muted:#93908a;--line:#2a2926;--accent:#ff6a3d;--accent-ink:#ff8a63;--ok:#5fd393;--ok-bg:#12261a;--warn-bg:#2a160f}}
+:root[data-theme="dark"]{--paper:#0e0e0d;--paper-2:#171715;--ink:#f3f1ec;--ink-2:#cfccc5;--muted:#93908a;--line:#2a2926;--accent:#ff6a3d;--accent-ink:#ff8a63;--ok:#5fd393;--ok-bg:#12261a;--warn-bg:#2a160f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper-2);color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+
+/* stage: every slide is a fixed 1600x900 canvas, scaled to fit */
+.frame{position:fixed;inset:0;display:none}
+.frame.active{display:block}
+.slide{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center;background:var(--paper);overflow:hidden;padding:70px 96px 54px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 20px 60px rgba(0,0,0,.08)}
+body.stack{overflow-y:auto;overflow-x:hidden;padding:12px 0 72px}
+body.stack .frame{position:relative;display:block;inset:auto;height:calc(900px * var(--s));width:calc(1600px * var(--s));margin:0 auto 12px}
+body.stack .slide{left:0;top:0;transform:scale(var(--s));transform-origin:top left}
+
+/* type */
+.kicker{font:500 20px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.kicker .n{color:var(--muted)}
+h1{font:400 150px/.94 var(--serif);letter-spacing:-.025em;margin:0}
+h2{font:400 66px/1.0 var(--serif);letter-spacing:-.02em;margin:0 0 22px;max-width:26ch}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+h3{font:600 26px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 10px}
+p{margin:0 0 14px}
+.lede{font-size:28px;line-height:1.4;color:var(--ink-2);max-width:56ch}
+.body{font-size:22px;color:var(--ink-2)}
+.small{font-size:17px;color:var(--muted)}
+ul.pts{margin:0;padding:0;list-style:none;font-size:23px;color:var(--ink-2)}
+ul.pts li{position:relative;padding-left:28px;margin:0 0 14px;line-height:1.4}
+ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--accent)}
+ul.pts b{color:var(--ink);font-weight:600}
+.grow{flex:1;min-height:0}
+.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font:400 14px/1.5 var(--mono);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.foot .sp{margin-left:auto}
+.tag{display:inline-block;font:500 15px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--warn-bg);color:var(--accent-ink);vertical-align:middle}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.dense ul.pts{font-size:20px}.dense ul.pts li{margin-bottom:10px}.dense table{font-size:17px}.dense .card p{font-size:18px}
+.tag.grey{background:var(--paper-2);color:var(--muted)}
+
+/* layout helpers */
+.cols{display:grid;gap:30px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.c21{grid-template-columns:1.25fr 1fr}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;background:var(--paper)}
+.card.tint{background:var(--paper-2);border-color:transparent}
+.card p{font-size:20px;color:var(--ink-2);margin:0}
+.card .n{font:500 16px var(--mono);color:var(--muted);margin-bottom:10px}
+.big{font:400 92px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.big small{font:400 40px var(--serif);color:var(--muted)}
+.big.acc{color:var(--accent)}
+.stat .lbl{font-size:19px;color:var(--ink-2);margin-top:8px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th{text-align:left;font:500 14px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0 14px 12px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.35}
+td b{color:var(--ink)}
+td.num{font-family:var(--mono);white-space:nowrap;color:var(--ink)}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--muted)}
+
+/* title slide */
+.s-title{justify-content:space-between}
+.brandrow{display:flex;align-items:center;gap:16px;font:600 30px var(--sans);letter-spacing:-.01em}
+.brandrow svg{width:46px;height:46px}
+.wave{position:absolute;right:-40px;bottom:120px;width:900px;height:300px;opacity:.9}
+
+/* product mock */
+.mock{border:1px solid var(--line);border-radius:22px;background:var(--paper-2);padding:26px;display:flex;flex-direction:column;gap:16px}
+.mock .bar{display:flex;gap:8px}.mock .bar i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.mock .verdict{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:18px 22px;font:600 24px var(--sans)}
+.mock .verdict span{display:block;font:500 30px var(--mono);color:var(--ink);margin-top:6px}
+.mock .row{display:flex;gap:12px}.mock .row div{flex:1;background:var(--paper);border-radius:12px;padding:12px 14px;font:500 15px var(--mono);color:var(--muted)}
+.mock .row b{display:block;font:500 22px var(--mono);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 21px var(--sans);padding:14px 24px;border-radius:999px;text-decoration:none;background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:f}
+.flow .card{position:relative}
+.flow svg{width:100%;height:110px;display:block;margin:4px 0 14px}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:16px}
+.bars .r{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:16px;font:500 18px var(--mono);color:var(--ink-2)}
+.bars .t{height:26px;border-radius:6px;background:var(--paper-2);overflow:hidden}
+.bars .f{height:100%;background:var(--accent);border-radius:6px}
+.bars .v{text-align:right;color:var(--ink)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.road .card{padding:24px 24px}
+.road .q{font:500 18px var(--mono);color:var(--accent-ink);margin-bottom:10px}
+.road ul{margin:0;padding-left:20px;font-size:18px;color:var(--ink-2);line-height:1.4}
+.road li{margin-bottom:8px}
+.road .exit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px;color:var(--muted)}
+
+/* chrome */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:10;pointer-events:none}
+.hud button{pointer-events:auto;border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;font:500 14px var(--mono);padding:8px 14px;cursor:pointer}
+.hud .count{pointer-events:auto;font:500 14px var(--mono);color:var(--muted);background:var(--paper);padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);min-width:72px;text-align:center}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:11;transition:width .25s}
+body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
+.hud.hide{opacity:0;transition:opacity .4s}
+
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body.stack{padding:0}
+  .frame,body.stack .frame{position:relative;display:block!important;inset:auto;width:1600px;height:900px;margin:0;break-after:page;page-break-after:always}
+  .slide,body.stack .slide{position:relative;left:0;top:0;transform:none;box-shadow:none}
+  .hud,.prog{display:none}
+  .bars .f{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main id="deck">
+
+<!-- 1. Title -->
+<section class="frame" aria-label="Title"><div class="slide s-title">
+  <div class="brandrow">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Gridprint
+  </div>
+  <div style="position:relative;z-index:1">
+    <p class="kicker">Pre-seed · November 2026</p>
+    <h1>Every recording<br>carries the <em>time</em><br>it was made.</h1>
+    <p class="lede" style="margin-top:34px">Gridprint dates recordings that carry grid hum, typically to within a few seconds, and finds hidden cuts.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 900 300" aria-hidden="true"><path d="M0 150 C60 60,120 60,180 150 S300 240,360 150 S480 60,540 150 S660 240,720 150 S840 60,900 150" fill="none" stroke="var(--line)" stroke-width="3"/><path d="M640 20v260" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="foot"><span>hsalman@email.sc.edu</span><span>Pre-revenue. No customers or design partners signed.</span><span class="sp">Synthetic results are labelled synthetic.</span></div>
+</div></section>
+
+<!-- 2. Problem -->
+<section class="frame" aria-label="Problem"><div class="slide">
+  <p class="kicker"><span class="n">02</span> Problem</p>
+  <h2>Recordings can no longer be taken <em>at face value.</em></h2>
+  <div class="cols c2 grow" style="align-items:start;margin-top:10px">
+    <ul class="pts">
+      <li><b>Manipulated media is rising.</b> Allianz UK reported a 300% rise in doctored images, video and documents in claims between 2021–22 and 2022–23.</li>
+      <li><b>Regulation now expects authenticity tooling.</b> EU AI Act Article 50 transparency duties for deepfakes have applied since 2 August 2026.</li>
+      <li><b>Courts are raising the bar.</b> Since December 2023, FRE 702 requires the proponent to show an expert method is reliable by a preponderance of the evidence; in England and Wales the Forensic Science Regulator's Code has been statutory since October 2023.</li>
+    </ul>
+    <div class="card tint">
+      <h3>Money flows to one question</h3>
+      <p style="margin-bottom:18px">Detectors answer <b>"is this voice synthetic?"</b></p>
+      <table>
+        <tr><td><b>Pindrop</b></td><td class="num">$100M debt, 2024</td></tr>
+        <tr><td><b>Reality Defender</b></td><td class="num">$33M Series A</td></tr>
+        <tr><td><b>GetReal Security</b></td><td class="num">$17.5M Series A</td></tr>
+      </table>
+      <p style="margin-top:20px">Few products answer the other one: <b>when was this real recording made, and is it intact?</b> Today that takes a human expert; one published fee is $3,500 per recording.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <a href="https://www.expressandstar.com/news/uk-news/2024/05/02/insurers-warn-about-fake-and-manipulated-images-being-used-in-claims/">Allianz via PA, 2024</a>
+    <a href="https://www.orrick.com/en/Insights/2026/08/EU-AI-Act-Transparency-Obligations-for-AI-Generated-Content-Article-50">Orrick, AI Act Art. 50</a>
+    <a href="https://judicature.duke.edu/articles/the-2023-amendment-to-federal-rule-of-evidence-702-the-inside-story/">Duke Judicature, FRE 702</a>
+    <a href="https://www.gov.uk/government/publications/statutory-code-of-practice-for-forensic-science-activities">FSR Code</a>
+    <a href="https://techcrunch.com/2024/07/17/deepfake-detecting-firm-pindrop-lands-100m-loan-to-grow-its-offerings">TechCrunch</a>
+    <a href="https://www.helpnetsecurity.com/2024/10/23/reality-defender-fundraising-33-million/">Help Net Security</a>
+    <a href="https://www.securityweek.com/getreal-security-raises-17-5-million-to-tackle-gen-ai-threats/">SecurityWeek</a>
+    <a href="https://www.creativeforensic.com/agreement.html">Creative Forensic Services</a>
+  </div>
+</div></section>
+
+<!-- 3. Insight -->
+<section class="frame" aria-label="Insight"><div class="slide">
+  <p class="kicker"><span class="n">03</span> Insight</p>
+  <h2>The power grid is a <em>clock</em> inside every recording made near mains.</h2>
+  <div class="cols c21 grow" style="align-items:stretch">
+    <div class="card" style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;font:500 15px var(--mono);color:var(--muted);margin-bottom:8px"><span id="tr-title">Real GB grid frequency (NESO)</span><span>deviation from 50 Hz, mHz</span></div>
+      <svg id="trace" viewBox="0 0 860 380" preserveAspectRatio="none" style="width:100%;flex:1;min-height:0;display:block" role="img" aria-label="Two hours of real GB grid frequency"></svg>
+      <div id="tr-axis" style="display:flex;justify-content:space-between;font:400 14px var(--mono);color:var(--muted);margin-top:8px"><span></span><span></span></div>
+    </div>
+    <ul class="pts" style="font-size:22px">
+      <li><b>Frequency wanders every second</b> as supply and demand shift, identically across a synchronous grid.</li>
+      <li><b>Microphones near mains pick up the hum</b> at 50 or 60 Hz and its harmonics.</li>
+      <li><b>Operators publish the drift.</b> NESO releases GB 1-second frequency openly back to 2020.</li>
+      <li><b>Match the hum to the record</b> and you get the time. A break in the match reveals a cut.</li>
+      <li>Known science: peer-reviewed since 2005, used in Met Police casework since about 2005.</li>
+    </ul>
+  </div>
+  <div class="foot">
+    <a href="https://www.neso.energy/data-portal/system-frequency-data">NESO system frequency data</a>
+    <a href="https://api.equinoxpub.com/articles/525">Grigoras 2005</a>
+    <a href="https://gwern.net/doc/www/www.bbc.co.uk/b6836196ca269a542d2f4077be2e82aa4ac0cb26.html">BBC 2012 (archived)</a>
+    <a href="https://www.swgde.org/wp-content/uploads/2023/11/2018-09-20-SWGDE-Best-Practices-for-Digital-Aud.pdf">SWGDE</a>
+    <span class="sp">Trace drawn live from data/gb-2026-09-slice.bin</span>
+  </div>
+</div></section>
+
+<!-- 4. Product -->
+<section class="frame" aria-label="Product"><div class="slide">
+  <p class="kicker"><span class="n">04</span> Product</p>
+  <h2>Drop in a file. Get a time, a confidence, and <em>the cuts.</em></h2>
+  <div class="cols c2 grow" style="align-items:start">
+    <div class="mock" aria-label="Illustration of the app's result view">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="verdict">Match<span>2026-10-15 06:56:07 UTC</span></div>
+      <div class="row"><div>agreement<b>72.3%</b></div><div>rival<b>33.2%</b></div><div>sigma<b>11.2</b></div></div>
+      <svg viewBox="0 0 600 120" style="width:100%;height:120px;background:var(--paper);border-radius:12px" aria-hidden="true"><polyline fill="none" stroke="var(--muted)" stroke-width="2" points="0,70 40,62 80,74 120,50 160,58 200,40 240,66 280,80 320,60 360,52 400,70 440,44 480,58 520,72 560,60 600,64"/><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5" points="0,72 40,60 80,76 120,52 160,56 200,42 240,64 280,82 320,58 360,54 400,72 440,42 480,60 520,70 560,62 600,62"/></svg>
+      <p class="small" style="margin:0">Illustrative example only: the time and scores show the layout of a result, and are not a reproducible benchmark figure. Measured results are on the Proof slide.</p>
+    </div>
+    <div>
+      <ul class="pts">
+        <li><b>Runs entirely in the browser.</b> Files never leave the device, so evidence never reaches us.</li>
+        <li><b>Court-style report:</b> exhibit SHA-256, verdict, cut table, figures, method, limitations, reproducibility block and signature lines.</li>
+        <li><b>Refuses rather than guesses.</b> Weak results are shown as "not asserted". No hum never means "fake".</li>
+        <li><b>CLI</b> for labs: PCM/float WAV, any rate, JSON output.</li>
+        <li><b>Live Grid Station</b> page: measures your own mains frequency through the mic and exports a reference file.</li>
+      </ul>
+      <div style="display:flex;gap:14px;margin-top:22px;flex-wrap:wrap">
+        <a class="btn" href="index.html#app">Open the live app</a>
+        <a class="btn ghost" href="station.html">Live Grid Station</a>
+      </div>
+      <p class="small" style="margin-top:14px">Live today: one grid (GB), one month (October 2026).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Links open the working app in this site.</span><span class="sp">Station mic path not yet tested on real phones or laptops.</span></div>
+</div></section>
+
+<!-- 5. How it works -->
+<section class="frame" aria-label="How it works"><div class="slide">
+  <p class="kicker"><span class="n">05</span> How it works</p>
+  <h2>Four steps, all <em>dependency-free</em> JavaScript.</h2>
+  <div class="flow grow">
+    <div class="card"><div class="n">01 · extract</div>
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0 55 C20 15,40 15,60 55 S100 95,120 55 S160 15,200 55" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M0 55h200" stroke="var(--line)"/></svg>
+      <h3>Hear the hum</h3><p>Track 50/60 Hz and harmonics second by second, weighting the cleanest harmonics.</p></div>
+    <div class="card"><div class="n">02 · match</div>
+      <svg viewBox="0 0 200 110" aria-hidden="true"><polyline fill="none" stroke="var(--muted)" stroke-width="2" points="0,60 25,50 50,66 75,40 100,52 125,30 150,58 175,48 200,62"/><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" points="0,62 25,48 50,68 75,42 100,50 125,32 150,60 175,46 200,64"/></svg>
+      <h3>Slide along the grid record</h3><p>Search every second of the reference month, correcting for device clock error.</p></div>
+    <div class="card"><div class="n">03 · decide</div>
+      <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="10" y="70" width="22" height="30" fill="var(--line)"/><rect x="42" y="62" width="22" height="38" fill="var(--line)"/><rect x="74" y="12" width="22" height="88" fill="var(--accent)"/><rect x="106" y="66" width="22" height="34" fill="var(--line)"/><rect x="138" y="72" width="22" height="28" fill="var(--line)"/><rect x="170" y="60" width="22" height="40" fill="var(--line)"/></svg>
+      <h3>Best vs the rival</h3><p>Agreement, rival margin and sigma set match, likely, weak or none. Thresholds are published.</p></div>
+    <div class="card"><div class="n">04 · continuity</div>
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M10 80 L90 40" stroke="var(--ink)" stroke-width="3"/><path d="M110 70 L190 30" stroke="var(--ink)" stroke-width="3"/><path d="M100 10v95" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 5"/></svg>
+      <h3>Find the cut</h3><p>Segments that line up with different grid times reveal removed audio and how much.</p></div>
+  </div>
+  <div class="foot"><span>Engine: engine/enf.js · methods: docs/methodology.md (13 cited references)</span><span class="sp">Absence of hum is common in genuine recordings and is never reported as evidence of editing.</span></div>
+</div></section>
+
+<!-- 6. Proof -->
+<section class="frame" aria-label="Proof"><div class="slide">
+  <p class="kicker"><span class="n">06</span> Proof</p>
+  <h2>Measured, published, <em>including the misses.</em></h2>
+  <div class="cols c2 grow" style="gap:36px">
+    <div class="card" style="display:flex;flex-direction:column;gap:18px">
+      <div><span class="tag ok">Real recordings</span> <span class="small">ENF-WHU dataset, Wuhan, 50 Hz · internal test, not independent</span></div>
+      <div class="cols c3" style="gap:18px">
+        <div class="stat"><div class="big" id="w-dated">…</div><div class="lbl">recordings with hum dated with a confident verdict</div></div>
+        <div class="stat"><div class="big acc" id="w-wrong">…</div><div class="lbl">confidently wrong dates</div></div>
+        <div class="stat"><div class="big" id="w-nohum">…</div><div class="lbl">no-hum recordings given a date</div></div>
+      </div>
+      <p class="body" id="w-detail" style="font-size:19px;margin:0">Loading…</p>
+      <p class="small" style="margin:0">Search space about 3 days of reference, not a month. No real edited recordings tested yet.</p>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <div><span class="tag">Synthetic</span> <span class="small">blind benchmark: real GB grid paths, simulated recordings and interference</span></div>
+      <div class="bars" id="b-bars"><div class="small">Loading…</div></div>
+      <p class="body" id="b-detail" style="font-size:19px;margin:0"></p>
+      <p class="small" style="margin:0">Short clips are the weak spot: 2-minute files are mostly declined, by design.</p>
+    </div>
+  </div>
+  <div class="foot"><a href="https://arxiv.org/pdf/2011.03414">ENF-WHU, Hua et al.</a><span>Numbers load at runtime from ./whu.json and ./bench.json</span><span class="sp">Sigma is an empirical score, not a probability.</span></div>
+</div></section>
+
+<!-- 7. Video flicker -->
+<section class="frame" aria-label="Video flicker R&amp;D"><div class="slide dense">
+  <p class="kicker"><span class="n">07</span> R&amp;D · video</p>
+  <h2>The same clock hides in <em>light flicker</em> on video.</h2>
+  <div class="cols c2 grow" style="gap:36px">
+    <ul class="pts">
+      <li><b>Mains lights flicker at 100/120 Hz.</b> Rolling-shutter phone cameras read rows at different instants, so the flicker becomes faint bands across each frame.</li>
+      <li><b>Prototype built:</b> removes the scene, rebuilds a 600 Hz signal from row means, estimates the camera's read-out blind, then dates against the grid.</li>
+      <li><b>Browser decoder</b> smoke-tested on desktop Chromium only.</li>
+      <li><b>Known blockers:</b> phones often pick 1/100 s exposure in 50 Hz countries (no flicker left), daylight and DC LEDs, stabilisation and re-timing.</li>
+      <li>Prior art: University of Maryland (Su et al., ICIP 2014). Freedom-to-operate review is on the roadmap.</li>
+    </ul>
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <div><span class="tag">Synthetic only</span> <span class="small">simulated row means, flicker phase from real NESO Oct 2026 data</span></div>
+      <table>
+        <tr><th>Trial set</th><th>Result</th></tr>
+        <tr><td>Clips with flicker, month-wide search</td><td class="num">24/27 dated, 0 wrong</td></tr>
+        <tr><td>300 s and 600 s clips</td><td class="num">18/18</td></tr>
+        <tr><td>120 s clips</td><td class="num">6/9</td></tr>
+        <tr><td>No flicker (must not date)</td><td class="num">0/6 claimed</td></tr>
+        <tr><td>Exposure exactly 1/100 s</td><td class="num">0/3 claimed</td></tr>
+        <tr><td>Out-of-reference impostors</td><td class="num">0/4 false</td></tr>
+      </table>
+      <p class="small" style="margin:0">Synthetic line contrast is far higher than real footage. These numbers show the pipeline works, not field accuracy. Labelled experimental until real-camera validation.</p>
+      <p class="small" style="margin:0">The 0/6 depends on a fit gate: one flicker-free clip would have been accepted by the base verdict; the 2 mHz fit gate (set on a synthetic calibration set) stopped it.</p>
+    </div>
+  </div>
+  <div class="foot"><a href="https://www.mast.umd.edu/files/paper_ENF/conf_paper11_ICIP14.pdf">Su, Hajj-Ahmad, Garg, Wu, ICIP 2014</a><a href="https://arxiv.org/abs/1903.09889">Vatansever et al., TIFS 2019</a><span class="sp">bench/video-results.json</span></div>
+</div></section>
+
+<!-- 8. Station network -->
+<section class="frame" aria-label="Station network"><div class="slide dense">
+  <p class="kicker"><span class="n">08</span> Moat</p>
+  <h2>The algorithm can be copied. <em>The reference data</em> can't.</h2>
+  <div class="cols c21 grow" style="gap:36px">
+    <div>
+      <table>
+        <tr><th>Grid</th><th>Packed reference</th><th>Status</th></tr>
+        <tr><td><b>Great Britain</b></td><td>NESO, every second, Oct 2026</td><td><span class="tag ok">live</span></td></tr>
+        <tr><td><b>Nordic · Continental Europe</b></td><td>Fingrid Sep 2026 · Energy-Charts Oct 2026</td><td><span class="tag ok">ready</span></td></tr>
+        <tr><td><b>Australia · India</b></td><td>AEMO 4 s data · PMU dataset 2022</td><td><span class="tag grey">provisional</span></td></tr>
+        <tr><td><b>US Eastern, Western, ERCOT</b></td><td>KIT academic samples, 6–19 days, 2019/2023</td><td><span class="tag grey">historical</span></td></tr>
+        <tr><td><b>US, continuous</b></td><td>No open, continuous per-second archive; only short academic campaigns (KIT OSF)</td><td><span class="tag">gap</span></td></tr>
+      </table>
+      <p class="small" style="margin-top:14px">9 reference files in the registry. All parse in the engine. Cross-check on real data: Karlsruhe vs Lisbon instruments agree at r = 0.994, 1.9 mHz RMS.</p>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;gap:12px">
+      <h3>Gridprint Station Network</h3>
+      <p>Low-cost, time-stamped mains-frequency loggers hosted by partners, filling the grids nobody publishes. Built on the founder's embedded and sensor background.</p>
+      <table style="font-size:18px">
+        <tr><td>Phone or laptop (station.html)</td><td class="num">free</td></tr>
+        <tr><td>AC transformer + USB sound card, NTP</td><td class="num">~$15–20</td></tr>
+        <tr><td>ESP32/RP2040 + GPS PPS</td><td class="num">~$20–30</td></tr>
+      </table>
+      <p>US first: about 6 stations, under $200 of hardware. A grid window counts as ready only with two independent stations.</p>
+      <p class="small">Prices are retail estimates, not quotes. Hardware tiers are not built yet: their accuracy is expected, untested. Station estimator accuracy is synthetic so far (median 1.7–1.8 mHz at −30 dB hum; 0 false locks in 2,160 s of noise).</p>
+    </div>
+  </div>
+  <div class="foot"><a href="https://fnetgrideye.utk.edu/">FNET/GridEye</a><a href="https://arxiv.org/pdf/2006.01771">KIT open frequency database</a><a href="https://www.npmjs.org/package/openenf">Open ENF (no public NA data)</a><span class="sp">docs/data-sources.md · data/registry.json</span></div>
+</div></section>
+
+<!-- 9. Market -->
+<section class="frame" aria-label="Market"><div class="slide">
+  <p class="kicker"><span class="n">09</span> Market</p>
+  <h2>An honest bottom-up niche, with <em>three ways</em> to grow it.</h2>
+  <div class="cols c21 grow" style="gap:36px">
+    <div>
+      <table>
+        <tr><th>Segment</th><th>Units</th><th>Yr-3 serviceable</th></tr>
+        <tr><td><b>Fact-checkers, OSINT</b></td><td>437 projects (Duke 2026) + ~50 desks*</td><td class="num">≈ $0.1M</td></tr>
+        <tr><td><b>Forensic experts, litigation</b></td><td>~1,000 US+UK experts*</td><td class="num">≈ $0.3M</td></tr>
+        <tr><td><b>Law-enforcement DME units</b></td><td>~500 units*, of 17,541 US agencies</td><td class="num">≈ $0.6M</td></tr>
+        <tr><td><b>Insurer SIUs</b></td><td>~200 carriers*</td><td class="num">≈ $0.4M</td></tr>
+        <tr><td><b>Detection-platform API</b></td><td>~15 funded vendors*, 2 deals</td><td class="num">≈ $0.15M</td></tr>
+        <tr><td><b>Total</b></td><td></td><td class="num"><b>≈ $1.5M ARR</b></td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">* Assumption. Penetration and contract values are also assumptions. Planning hypotheses, not forecasts.</p>
+    </div>
+    <div class="card tint" style="display:flex;flex-direction:column;gap:14px">
+      <h3>Standalone, it is small. Venture scale needs one of:</h3>
+      <ul class="pts" style="font-size:21px">
+        <li><b>Multi-grid reference data</b> as the default ENF source for labs, vendors and platforms.</li>
+        <li><b>Video flicker</b> that works on real footage.</li>
+        <li><b>Bundling</b> into detection platforms as an extra signal.</li>
+      </ul>
+      <p class="small">Context, not our addressable market: the deepfake-AI market was estimated at about $0.85B in 2025. Call-recording compliance is a poor fit: phone and VoIP audio usually lacks the hum.</p>
+    </div>
+  </div>
+  <div class="foot"><a href="https://reporterslab.org/latest-news/">Duke Reporters' Lab</a><a href="https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables">BJS CSLLEA 2018</a><a href="https://www.marketsandmarkets.com/market-reports/deepfake-ai-market-256823035.html">MarketsandMarkets</a><span class="sp">docs/market.md §3</span></div>
+</div></section>
+
+<!-- 10. Business model -->
+<section class="frame" aria-label="Business model"><div class="slide">
+  <p class="kicker"><span class="n">10</span> Business model</p>
+  <h2>Free for reach. Paid where it <em>goes to court.</em></h2>
+  <table style="font-size:21px">
+    <tr><th>Offer</th><th>Who</th><th>Price hypothesis</th><th>Anchor</th></tr>
+    <tr><td><b>Web</b></td><td>OSINT, journalists, public</td><td class="num">Free</td><td>Must beat free open-source tools</td></tr>
+    <tr><td><b>Pro report</b></td><td>Forensic experts, newsroom desks</td><td class="num">$150–$400 / report</td><td>Human fees: $3,500 / recording; $175–$450 / hour</td></tr>
+    <tr><td><b>API</b></td><td>Detection vendors, insurer systems</td><td class="num">$0.50–$2.00 / min</td><td>Resemble Detect ≈ $0.90–$2.10 / min (public)</td></tr>
+    <tr><td><b>On-prem</b></td><td>Police units, accredited labs</td><td class="num">$15k–$60k / yr</td><td>Forensic suites are quote-only</td></tr>
+    <tr><td><b>Reference data</b></td><td>Labs, vendors</td><td class="num">$5k–$25k / grid / yr</td><td>No public benchmark found</td></tr>
+  </table>
+  <div class="cols c3" style="margin-top:30px;gap:22px">
+    <div class="card tint"><p><b>Privacy by design.</b> The API takes an extracted ENF trace, not raw audio.</p></div>
+    <div class="card tint"><p><b>To be tested</b> with design partners: Van Westendorp survey and paid real-case reports.</p></div>
+    <div class="card tint"><p><b>Revenue today: $0.</b> All prices are hypotheses.</p></div>
+  </div>
+  <div class="foot"><a href="https://www.creativeforensic.com/agreement.html">Creative Forensic</a><a href="https://expertinstitute.com/expert-witness/audio-forensics">Expert Institute</a><a href="https://www.resemble.ai/pricing/">Resemble pricing</a><a href="https://www.g2.com/products/amped-authenticate/pricing">Amped on G2</a><span class="sp">docs/business-plan.md §3</span></div>
+</div></section>
+
+<!-- 11. Competition -->
+<section class="frame" aria-label="Competition"><div class="slide dense">
+  <p class="kicker"><span class="n">11</span> Competition</p>
+  <h2>The science isn't new. <em>Access and packaging</em> are.</h2>
+  <table style="font-size:17.5px">
+    <tr><th></th><th>Dates real recordings</th><th>Reference data supplied</th><th>Published error rates</th><th>Court-style report</th><th>In browser, file stays local</th></tr>
+    <tr><td><b>Gridprint</b></td><td class="yes">Yes</td><td class="yes">GB live; 8 more packed</td><td class="yes">Yes, incl. misses</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    <tr><td><b>ENF-EXPERT</b> (OT-CONTACT)</td><td>Yes</td><td class="no">Buyer deploys vendor hardware</td><td class="no">Not found</td><td>Desktop + dongle</td><td class="no">No</td></tr>
+    <tr><td><b>gridradar</b> (DE)</td><td>Yes</td><td>Continental Europe network</td><td class="no">Not found</td><td class="no">Not found</td><td class="no">No</td></tr>
+    <tr><td><b>Open source</b> (Open ENF, libhum, hum_catcher)</td><td>Yes</td><td class="no">Partial</td><td class="no">No</td><td class="no">No</td><td class="no">CLI</td></tr>
+    <tr><td><b>Deepfake detectors</b></td><td class="no">No: "is it synthetic?"</td><td class="no">n/a</td><td class="no">Varies</td><td>Some</td><td class="no">No</td></tr>
+    <tr><td><b>C2PA provenance</b></td><td class="no">Only if signed at capture</td><td class="no">n/a</td><td class="no">n/a</td><td class="no">n/a</td><td class="no">n/a</td></tr>
+  </table>
+  <p class="body" style="margin-top:24px;font-size:21px">Detectors and C2PA are <b>complements</b>: likely API partners, and a Gridprint result could be emitted as a C2PA assertion. Police labs such as the Met run ENF in-house and are potential data customers.</p>
+  <div class="foot"><a href="https://ot-contact.com/en/product/enf-expert/">ENF-EXPERT</a><a href="https://gridradar.net/en/blog/post/electric-network-frequency-analysis-20">gridradar</a><a href="https://c2pa.org/specifications/specifications/2.0/specs/C2PA_Specification.html">C2PA spec</a><span class="sp">docs/competitors.md · neither rival publishes prices</span></div>
+</div></section>
+
+<!-- 12. Roadmap -->
+<section class="frame" aria-label="Roadmap"><div class="slide">
+  <p class="kicker"><span class="n">12</span> Roadmap · Dec 2026 – Nov 2027</p>
+  <h2>Twelve months to <em>evidence</em>, then a decision.</h2>
+  <div class="road grow">
+    <div class="card"><div class="q">Q1 · Dec–Feb</div><ul><li>Publish ENF-WHU validation; repeat with month-scale search and real edits</li><li>GB archive 2020 to present</li><li>Pro report v1</li></ul><div class="exit">Exit: public validation page, 3 signed partners</div></div>
+    <div class="card"><div class="q">Q2 · Mar–May</div><ul><li>Continental Europe reference</li><li>Approach FNET/GridEye</li><li>5-logger station prototype</li><li>API beta</li></ul><div class="exit">Exit: 2+ grids live, 6 partners, first paid pilot</div></div>
+    <div class="card"><div class="q">Q3 · Jun–Aug</div><ul><li>US Eastern reference</li><li>Video flicker on real footage, FTO review</li><li>On-prem build</li><li>Validation paper submitted</li></ul><div class="exit">Exit: 10 partners, paper submitted</div></div>
+    <div class="card"><div class="q">Q4 · Sep–Nov</div><ul><li>ISO/IEC 17025 validation pack for labs</li><li>Cut floor below 15 s</li><li>First enterprise contract</li></ul><div class="exit">Gate: data-infrastructure vs niche-tool path</div></div>
+  </div>
+  <div class="foot"><span>Accreditation applies to labs, not software: we make Gridprint easy for accredited labs to validate.</span><span class="sp">docs/business-plan.md §5</span></div>
+</div></section>
+
+<!-- 13. Team -->
+<section class="frame" aria-label="Team"><div class="slide">
+  <p class="kicker"><span class="n">13</span> Team</p>
+  <h2>A builder's background, and a plan for <em>the credibility gap.</em></h2>
+  <div class="cols c2 grow" style="gap:36px">
+    <div class="card tint">
+      <div class="n">Founder</div>
+      <h3>Embedded systems · sensors · computer vision</h3>
+      <ul class="pts" style="font-size:21px;margin-top:16px">
+        <li><b>Embedded and sensors</b> map to the GPS-timed station network.</li>
+        <li><b>Signal processing</b> maps to hum extraction.</li>
+        <li><b>Computer vision</b> maps to video flicker.</li>
+        <li>Engine, web app, report builder, CLI and station page are built.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>When</th><th>Hire</th></tr>
+        <tr><td class="num">First</td><td><b>Forensic audio scientist / validation lead</b>, ideally with expert-witness experience. The biggest gap today.</td></tr>
+        <tr><td class="num">Months 3–6</td><td><b>Full-stack / data engineer</b>: ingestion, API, on-prem</td></tr>
+        <tr><td class="num">Months 6–9</td><td><b>Founding GTM</b> from forensics or insurance</td></tr>
+        <tr><td class="num">Advisors</td><td>To recruit: media-forensics academic, UK FSR Code practitioner, US Daubert litigator, power-systems / PMU expert</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>No advisors or hires are signed yet.</span><span class="sp">docs/business-plan.md §6</span></div>
+</div></section>
+
+<!-- 14. Ask -->
+<section class="frame" aria-label="Ask and contact"><div class="slide">
+  <p class="kicker"><span class="n">14</span> The ask</p>
+  <h2>Pre-seed, or <em>non-dilutive first.</em></h2>
+  <div class="cols c3 grow" style="gap:28px">
+    <div class="card">
+      <div class="n">Amount</div>
+      <p style="font-size:22px">Sized to the hires. We will set a figure after the first 3 design-partner conversations. Rough working range <b>$0.75M–$1.5M</b>, an assumption to be refined. No valuation proposed.</p>
+      <p class="small" style="margin-top:14px">Grant routes to check: NIJ research grants, NSF SBIR/STTR, Innovate UK.</p>
+    </div>
+    <div class="card">
+      <div class="n">Use of funds · ~18 months</div>
+      <div class="bars" style="margin-top:6px">
+        <div class="r" style="grid-template-columns:1fr 56px"><span>Forensic scientist + engineer</span><span class="v">60%</span></div><div class="t"><div class="f" style="width:60%"></div></div>
+        <div class="r" style="grid-template-columns:1fr 56px"><span>Reference data, stations</span><span class="v">15%</span></div><div class="t"><div class="f" style="width:15%"></div></div>
+        <div class="r" style="grid-template-columns:1fr 56px"><span>Validation, legal, events</span><span class="v">15%</span></div><div class="t"><div class="f" style="width:15%"></div></div>
+        <div class="r" style="grid-template-columns:1fr 56px"><span>Contingency</span><span class="v">10%</span></div><div class="t"><div class="f" style="width:10%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="n">What it buys</div>
+      <ul class="pts" style="font-size:20px">
+        <li>Published real-world validation</li>
+        <li>3+ grids live</li>
+        <li>10 design partners</li>
+        <li>First enterprise contract</li>
+        <li>The data vs niche decision, made with evidence</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:30px">
+    <div>
+      <p class="small" style="margin:0 0 6px">Also looking for design partners and station hosts</p>
+      <a href="mailto:hsalman@email.sc.edu" style="font:400 64px/1 var(--serif);text-decoration:none;color:var(--accent)">hsalman@email.sc.edu</a>
+    </div>
+    <a class="btn" href="index.html">Try Gridprint</a>
+  </div>
+  <div class="foot"><span>Pre-revenue · no customers · no traction claimed</span><span class="sp">docs/business-plan.md §9</span></div>
+</div></section>
+
+</main>
+<div class="hud" id="hud">
+  <button class="nav" id="prev" aria-label="Previous slide">←</button>
+  <span class="count" id="count">1 / 14</span>
+  <button class="nav" id="next" aria-label="Next slide">→</button>
+  <button id="theme" aria-label="Toggle dark mode">◐</button>
+  <button id="print" aria-label="Print or save as PDF">PDF</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+  var N = frames.length, cur = 0;
+  var countEl = document.getElementById('count'), prog = document.getElementById('prog'), hud = document.getElementById('hud');
+
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var stack = w < 760 && h > w;
+    document.body.classList.toggle('stack', stack);
+    var s = stack ? (w - 16) / 1600 : Math.min(w / 1600, (h - 56) / 900);
+    document.documentElement.style.setProperty('--s', String(Math.max(0.1, s)));
+  }
+  function go(i, push) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    frames.forEach(function (f, k) { f.classList.toggle('active', k === cur); f.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    countEl.textContent = (cur + 1) + ' / ' + N;
+    prog.style.width = ((cur + 1) / N * 100) + '%';
+    if (push !== false) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { /* ignore */ } }
+  }
+  function fromHash() { var n = parseInt((location.hash || '').slice(1), 10); return isFinite(n) ? n - 1 : 0; }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { go(0); } else if (k === 'End') { go(N - 1); }
+    else if (k === 'f' && document.documentElement.requestFullscreen) { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (k === 'd') { toggleTheme(); }
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null || document.body.classList.contains('stack')) { tx = null; return; }
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  document.getElementById('print').onclick = function () { window.print(); };
+  function toggleTheme() {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('gp-deck-theme', root.dataset.theme); } catch (e) { /* ignore */ }
+  }
+  document.getElementById('theme').onclick = toggleTheme;
+  try { var t = localStorage.getItem('gp-deck-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  var idle;
+  function wake() { hud.classList.remove('hide'); clearTimeout(idle); idle = setTimeout(function () { hud.classList.add('hide'); }, 3000); }
+  document.addEventListener('mousemove', wake); document.addEventListener('keydown', wake);
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { go(fromHash(), false); });
+  fit(); go(fromHash(), false); wake();
+
+  /* ---------- data ---------- */
+  function getJSON(paths) {
+    var i = 0;
+    return new Promise(function (resolve) {
+      (function next() {
+        if (i >= paths.length) return resolve(null);
+        fetch(paths[i++], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(resolve, next);
+      })();
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+
+  getJSON(['./whu.json', '../bench/whu-results.json']).then(function (j) {
+    var s = j && j.summary;
+    if (!s || !num(s.recordings)) {
+      $('w-dated').innerHTML = '<span style="font-size:48px">pending</span>';
+      $('w-wrong').textContent = '–'; $('w-nohum').textContent = '–';
+      $('w-detail').textContent = 'Real-world validation results are pending (whu.json not found).';
+      return;
+    }
+    $('w-dated').innerHTML = esc(s.datedCorrectly) + '<small>/' + esc(s.recordings) + '</small>';
+    $('w-wrong').textContent = String(s.confidentWrong);
+    $('w-nohum').innerHTML = esc(s.noHumWronglyDated) + '<small>/' + esc(s.noHumRecordings) + '</small>';
+    var med = '', mx = '';
+    if (Array.isArray(j.rows)) {
+      var o = j.rows.filter(function (r) { return (r.level === 'match' || r.level === 'likely') && num(r.off); }).map(function (r) { return Math.abs(r.off); }).sort(function (a, b) { return a - b; });
+      if (o.length) { med = o[Math.floor(o.length / 2)]; mx = o[o.length - 1]; }
+    }
+    var parts = [];
+    parts.push(esc(s.declined) + ' declined as weak (best guess still right in ' + esc(s.bestGuessCorrectEvenWhenDeclined) + '/' + esc(s.recordings) + ').');
+    if (med !== '') parts.push('Timing error of confident dates: median ' + med + ' s, max ' + mx + ' s.');
+    parts.push(esc(s.exactSecond) + ' exact to the second; ' + esc(s.within3s) + ' within ±3 s. False edit flags: ' + esc(s.falseEditFlags) + '.');
+    $('w-detail').innerHTML = parts.join(' ');
+  });
+
+  getJSON(['./bench.json', '../bench/results.json']).then(function (j) {
+    var s = j && j.summary;
+    if (!s || !s.dating) {
+      $('b-bars').innerHTML = '<div class="big" style="font-size:48px">pending</div>';
+      $('b-detail').textContent = 'Synthetic benchmark results are pending (bench.json not found).';
+      return;
+    }
+    var by = {};
+    Object.keys(s.dating).forEach(function (k) {
+      var d = k.split(' ')[0], v = s.dating[k];
+      by[d] = by[d] || { n: 0, c: 0, w: 0 };
+      by[d].n += v.n || 0; by[d].c += v.correct || 0; by[d].w += v.wrongClaims || 0;
+    });
+    var keys = Object.keys(by).sort(function (a, b) { return parseFloat(a) - parseFloat(b); });
+    var html = '';
+    keys.forEach(function (k) {
+      var b = by[k], p = b.n ? b.c / b.n * 100 : 0;
+      html += '<div class="r"><span>' + esc(k) + ' clips</span><div class="t"><div class="f" style="width:' + p.toFixed(1) + '%"></div></div><span class="v">' + b.c + '/' + b.n + '</span></div>';
+    });
+    $('b-bars').innerHTML = html;
+    var t = s.datingTotal || {}, im = s.impostor || {}, cu = s.cuts || {}, te = s.timingErrorSeconds || {};
+    var parts = [];
+    if (num(t.n)) parts.push(t.correct + '/' + t.n + ' dated, ' + t.wrongClaims + ' confidently wrong.');
+    if (num(im.n)) parts.push(((im.falseMatches || 0) + (im.falseLikely || 0)) + '/' + im.n + ' impostors falsely matched.');
+    if (num(cu.n)) parts.push('Cuts: ' + cu.detected + '/' + cu.n + ' detected.');
+    if (Array.isArray(j.dating)) parts.push('False edit flags on clean files: ' + j.dating.filter(function (r) { return r.edited; }).length + '/' + j.dating.length + '.');
+    if (num(te.median)) parts.push('Timing error median ' + te.median + ' s, p90 ' + te.p90 + ' s, max ' + te.max + ' s.');
+    $('b-detail').textContent = parts.join(' ');
+  });
+
+  /* real GB trace from the packed NESO slice */
+  fetch('data/gb-2026-09-slice.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (buf) {
+    var dv = new DataView(buf);
+    var magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+    if (magic !== 'GPRF') throw 0;
+    var start = dv.getFloat64(8, true), count = dv.getUint32(16, true), nominal = dv.getUint32(20, true);
+    var W = 860, H = 380, pad = 16, vals = [], last = 0, i;
+    for (i = 0; i < count; i++) { var v = dv.getInt16(24 + 2 * i, true); if (v !== -32768) last = v; vals.push(last); }
+    var mn = Infinity, mx = -Infinity;
+    vals.forEach(function (v) { if (v < mn) mn = v; if (v > mx) mx = v; });
+    var lim = Math.max(Math.abs(mn), Math.abs(mx), 50);
+    var step = Math.max(1, Math.floor(count / 1200)), pts = [];
+    for (i = 0; i < count; i += step) { pts.push((i / (count - 1) * W).toFixed(1) + ',' + (H / 2 - vals[i] / lim * (H / 2 - pad)).toFixed(1)); }
+    var svg = $('trace');
+    svg.innerHTML = '<line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="var(--line)" stroke-width="1.5"/>' +
+      '<text x="4" y="' + (pad + 12) + '" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--muted)">+' + lim + '</text>' +
+      '<text x="4" y="' + (H - pad - 2) + '" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--muted)">−' + lim + '</text>' +
+      '<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" points="' + pts.join(' ') + '"/>';
+    var d0 = new Date(start * 1000), d1 = new Date((start + count) * 1000);
+    function fmt(d) { return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+    $('tr-title').textContent = 'Real GB grid frequency (NESO), ' + Math.round(count / 60) + ' min, every second';
+    var ax = $('tr-axis').children; ax[0].textContent = fmt(d0); ax[1].textContent = fmt(d1);
+    void nominal;
+  }).catch(function () {
+    $('trace').innerHTML = '<text x="20" y="190" font-family="JetBrains Mono,monospace" font-size="18" fill="var(--muted)">Grid trace unavailable (data file not found)</text>';
+  });
+})();
+</script>
+</body>
+</html>

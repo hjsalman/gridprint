@@ -1,0 +1,152 @@
+50Hz fs=48000 hum=-15dB full/white -> grid 50 lock@5.0s cov 98% med 0.61 p95 1.83 rmse 0.91 bias -0.02 sigma 0.41 mHz  x30 realtime
+50Hz fs=48000 hum=-15dB full/babble -> grid 50 lock@5.0s cov 98% med 0.57 p95 1.97 rmse 0.92 bias 0.01 sigma 0.54 mHz  x23 realtime
+50Hz fs=48000 hum=-15dB phone/white -> grid 50 lock@5.0s cov 98% med 0.69 p95 2.10 rmse 1.23 bias -0.00 sigma 0.31 mHz  x30 realtime
+50Hz fs=48000 hum=-15dB phone/babble -> grid 50 lock@5.0s cov 98% med 0.63 p95 2.61 rmse 1.30 bias 0.01 sigma 0.47 mHz  x24 realtime
+50Hz fs=48000 hum=-15dB odd/white -> grid 50 lock@5.0s cov 98% med 0.80 p95 2.23 rmse 1.14 bias 0.03 sigma 0.32 mHz  x30 realtime
+50Hz fs=48000 hum=-15dB odd/babble -> grid 50 lock@5.0s cov 98% med 0.65 p95 2.41 rmse 1.17 bias 0.01 sigma 0.47 mHz  x24 realtime
+50Hz fs=48000 hum=-25dB full/white -> grid 50 lock@5.0s cov 98% med 1.07 p95 3.02 rmse 1.58 bias -0.02 sigma 1.29 mHz  x30 realtime
+50Hz fs=48000 hum=-25dB full/babble -> grid 50 lock@5.0s cov 98% med 1.34 p95 3.71 rmse 1.93 bias -0.01 sigma 1.70 mHz  x24 realtime
+50Hz fs=48000 hum=-25dB phone/white -> grid 50 lock@5.0s cov 98% med 0.69 p95 2.12 rmse 1.08 bias -0.03 sigma 0.98 mHz  x30 realtime
+50Hz fs=48000 hum=-25dB phone/babble -> grid 50 lock@5.0s cov 98% med 0.90 p95 2.85 rmse 1.49 bias 0.07 sigma 1.46 mHz  x23 realtime
+50Hz fs=48000 hum=-25dB odd/white -> grid 50 lock@5.0s cov 98% med 0.80 p95 2.06 rmse 1.07 bias -0.04 sigma 1.01 mHz  x30 realtime
+50Hz fs=48000 hum=-25dB odd/babble -> grid 50 lock@5.0s cov 98% med 1.27 p95 3.67 rmse 1.86 bias -0.00 sigma 1.48 mHz  x23 realtime
+50Hz fs=48000 hum=-30dB full/white -> grid 50 lock@5.0s cov 98% med 1.78 p95 5.18 rmse 2.56 bias -0.19 sigma 2.20 mHz  x29 realtime
+50Hz fs=48000 hum=-30dB full/babble -> grid 50 lock@5.0s cov 98% med 2.33 p95 7.34 rmse 3.63 bias -0.23 sigma 2.93 mHz  x23 realtime
+50Hz fs=48000 hum=-30dB phone/white -> grid 50 lock@5.0s cov 98% med 1.39 p95 4.27 rmse 2.08 bias -0.04 sigma 1.71 mHz  x30 realtime
+50Hz fs=48000 hum=-30dB phone/babble -> grid 50 lock@5.3s cov 98% med 1.86 p95 5.33 rmse 2.67 bias -0.15 sigma 2.51 mHz  x23 realtime
+50Hz fs=48000 hum=-30dB odd/white -> grid 50 lock@5.0s cov 98% med 1.27 p95 3.79 rmse 1.80 bias -0.00 sigma 1.76 mHz  x30 realtime
+50Hz fs=48000 hum=-30dB odd/babble -> grid 50 lock@5.3s cov 98% med 1.69 p95 5.05 rmse 2.67 bias -0.02 sigma 2.63 mHz  x23 realtime
+50Hz fs=48000 hum=-35dB full/white -> grid 50 lock@5.5s cov 98% med 3.74 p95 11.30 rmse 5.71 bias -0.25 sigma 4.28 mHz  x30 realtime
+50Hz fs=48000 hum=-35dB full/babble -> grid 50 lock@5.3s cov 98% med 3.95 p95 13.17 rmse 6.42 bias 0.13 sigma 5.48 mHz  x23 realtime
+50Hz fs=48000 hum=-35dB phone/white -> grid 50 lock@5.5s cov 98% med 2.09 p95 5.41 rmse 2.93 bias 0.01 sigma 3.06 mHz  x30 realtime
+50Hz fs=48000 hum=-35dB phone/babble -> grid 50 lock@11.0s cov 82% med 2.93 p95 9.10 rmse 4.45 bias -0.23 sigma 4.34 mHz  x24 realtime
+50Hz fs=48000 hum=-35dB odd/white -> grid 50 lock@5.3s cov 98% med 2.36 p95 7.45 rmse 3.51 bias -0.06 sigma 3.08 mHz  x30 realtime
+50Hz fs=48000 hum=-35dB odd/babble -> grid 50 lock@5.8s cov 90% med 3.16 p95 8.69 rmse 4.35 bias 0.26 sigma 4.59 mHz  x24 realtime
+50Hz fs=48000 hum=-40dB full/white -> grid 50 lock@18.3s cov 30% med 7.19 p95 20.59 rmse 11.15 bias 1.70 sigma 6.48 mHz  x29 realtime
+50Hz fs=48000 hum=-40dB full/babble -> grid 50 lock@8.8s cov 68% med 8.81 p95 27.58 rmse 13.66 bias -1.39 sigma 8.93 mHz  x23 realtime
+50Hz fs=48000 hum=-40dB phone/white -> grid 50 lock@11.3s cov 2% med 7.54 p95 7.72 rmse 5.84 bias 0.36 sigma 3.80 mHz  x29 realtime
+50Hz fs=48000 hum=-40dB phone/babble -> grid 50 lock@39.3s cov 1% med 4.90 p95 4.90 rmse 3.50 bias 2.79 sigma 6.00 mHz  x24 realtime
+50Hz fs=48000 hum=-40dB odd/white -> grid 50 lock@11.0s cov 51% med 3.93 p95 10.03 rmse 5.05 bias -0.66 sigma 4.76 mHz  x30 realtime
+50Hz fs=48000 hum=-40dB odd/babble -> grid 50 lock@70.5s cov 3% med 4.82 p95 6.08 rmse 4.68 bias -2.16 sigma 4.84 mHz  x24 realtime
+50Hz fs=44100 hum=-15dB full/white -> grid 50 lock@5.0s cov 98% med 0.92 p95 2.70 rmse 1.32 bias -0.02 sigma 0.43 mHz  x31 realtime
+50Hz fs=44100 hum=-15dB full/babble -> grid 50 lock@5.0s cov 98% med 0.98 p95 3.32 rmse 1.56 bias 0.04 sigma 0.54 mHz  x25 realtime
+50Hz fs=44100 hum=-15dB phone/white -> grid 50 lock@5.0s cov 98% med 0.78 p95 3.28 rmse 1.65 bias 0.00 sigma 0.33 mHz  x31 realtime
+50Hz fs=44100 hum=-15dB phone/babble -> grid 50 lock@5.0s cov 98% med 0.98 p95 2.40 rmse 1.35 bias -0.01 sigma 0.47 mHz  x24 realtime
+50Hz fs=44100 hum=-15dB odd/white -> grid 50 lock@5.0s cov 98% med 0.62 p95 2.07 rmse 1.00 bias -0.01 sigma 0.34 mHz  x31 realtime
+50Hz fs=44100 hum=-15dB odd/babble -> grid 50 lock@5.0s cov 98% med 0.81 p95 2.09 rmse 1.08 bias -0.03 sigma 0.48 mHz  x24 realtime
+50Hz fs=44100 hum=-25dB full/white -> grid 50 lock@5.0s cov 98% med 1.12 p95 3.35 rmse 1.62 bias 0.05 sigma 1.36 mHz  x30 realtime
+50Hz fs=44100 hum=-25dB full/babble -> grid 50 lock@5.0s cov 98% med 1.61 p95 4.43 rmse 2.17 bias 0.05 sigma 1.68 mHz  x25 realtime
+50Hz fs=44100 hum=-25dB phone/white -> grid 50 lock@5.0s cov 98% med 0.98 p95 2.99 rmse 1.45 bias 0.00 sigma 1.02 mHz  x33 realtime
+50Hz fs=44100 hum=-25dB phone/babble -> grid 50 lock@5.0s cov 98% med 1.11 p95 3.77 rmse 1.86 bias -0.01 sigma 1.47 mHz  x22 realtime
+50Hz fs=44100 hum=-25dB odd/white -> grid 50 lock@5.0s cov 98% med 0.78 p95 2.11 rmse 1.18 bias 0.01 sigma 1.05 mHz  x32 realtime
+50Hz fs=44100 hum=-25dB odd/babble -> grid 50 lock@5.0s cov 98% med 1.09 p95 3.15 rmse 1.73 bias 0.04 sigma 1.50 mHz  x23 realtime
+50Hz fs=44100 hum=-30dB full/white -> grid 50 lock@5.0s cov 98% med 1.51 p95 5.04 rmse 2.40 bias -0.03 sigma 2.35 mHz  x28 realtime
+50Hz fs=44100 hum=-30dB full/babble -> grid 50 lock@5.0s cov 98% med 1.94 p95 6.11 rmse 3.06 bias 0.05 sigma 3.02 mHz  x24 realtime
+50Hz fs=44100 hum=-30dB phone/white -> grid 50 lock@5.0s cov 98% med 1.74 p95 4.25 rmse 2.52 bias 0.07 sigma 1.81 mHz  x31 realtime
+50Hz fs=44100 hum=-30dB phone/babble -> grid 50 lock@5.0s cov 98% med 1.90 p95 5.84 rmse 2.94 bias -0.20 sigma 2.58 mHz  x24 realtime
+50Hz fs=44100 hum=-30dB odd/white -> grid 50 lock@5.0s cov 98% med 1.27 p95 3.50 rmse 1.85 bias 0.03 sigma 1.85 mHz  x32 realtime
+50Hz fs=44100 hum=-30dB odd/babble -> grid 50 lock@5.3s cov 98% med 1.91 p95 5.21 rmse 2.64 bias -0.08 sigma 2.54 mHz  x24 realtime
+50Hz fs=44100 hum=-35dB full/white -> grid 50 lock@5.5s cov 95% med 3.28 p95 11.01 rmse 6.10 bias 0.83 sigma 4.22 mHz  x30 realtime
+50Hz fs=44100 hum=-35dB full/babble -> grid 50 lock@5.3s cov 98% med 4.50 p95 12.54 rmse 6.78 bias 0.66 sigma 6.12 mHz  x25 realtime
+50Hz fs=44100 hum=-35dB phone/white -> grid 50 lock@5.5s cov 96% med 2.40 p95 6.88 rmse 3.59 bias 0.26 sigma 3.12 mHz  x31 realtime
+50Hz fs=44100 hum=-35dB phone/babble -> grid 50 lock@11.8s cov 84% med 3.52 p95 11.72 rmse 5.46 bias -1.11 sigma 4.31 mHz  x24 realtime
+50Hz fs=44100 hum=-35dB odd/white -> grid 50 lock@5.8s cov 98% med 2.23 p95 6.79 rmse 3.41 bias 0.16 sigma 3.38 mHz  x30 realtime
+50Hz fs=44100 hum=-35dB odd/babble -> grid 50 lock@5.8s cov 89% med 3.88 p95 11.73 rmse 5.53 bias -0.06 sigma 4.74 mHz  x25 realtime
+50Hz fs=44100 hum=-40dB full/white -> grid 50 lock@36.3s cov 20% med 5.03 p95 24.79 rmse 10.98 bias 2.36 sigma 6.40 mHz  x31 realtime
+50Hz fs=44100 hum=-40dB full/babble -> grid 50 lock@8.8s cov 70% med 7.14 p95 23.51 rmse 11.79 bias -1.30 sigma 9.93 mHz  x25 realtime
+50Hz fs=44100 hum=-40dB phone/white -> grid 50 lock@6.0s cov 12% med 3.75 p95 12.42 rmse 6.62 bias -3.40 sigma 4.00 mHz  x31 realtime
+50Hz fs=44100 hum=-40dB phone/babble -> grid 50 lock@48.3s cov 2% med 3.05 p95 11.44 rmse 6.87 bias 5.24 sigma 5.98 mHz  x24 realtime
+50Hz fs=44100 hum=-40dB odd/white -> grid 50 lock@10.3s cov 21% med 4.15 p95 11.56 rmse 5.90 bias 0.01 sigma 4.14 mHz  x31 realtime
+50Hz fs=44100 hum=-40dB odd/babble -> grid 50 lock@131.3s cov 4% med 4.01 p95 18.96 rmse 9.47 bias -4.22 sigma 4.46 mHz  x24 realtime
+60Hz fs=48000 hum=-15dB full/white -> grid 60 lock@5.0s cov 98% med 0.83 p95 2.36 rmse 1.17 bias -0.02 sigma 0.41 mHz  x29 realtime
+60Hz fs=48000 hum=-15dB full/babble -> grid 60 lock@5.0s cov 98% med 0.73 p95 1.90 rmse 1.01 bias 0.01 sigma 0.60 mHz  x23 realtime
+60Hz fs=48000 hum=-15dB phone/white -> grid 60 lock@5.0s cov 98% med 0.71 p95 2.00 rmse 1.07 bias -0.01 sigma 0.31 mHz  x30 realtime
+60Hz fs=48000 hum=-15dB phone/babble -> grid 60 lock@5.0s cov 98% med 0.83 p95 2.06 rmse 1.18 bias 0.02 sigma 0.51 mHz  x24 realtime
+60Hz fs=48000 hum=-15dB odd/white -> grid 60 lock@5.0s cov 98% med 0.74 p95 2.07 rmse 1.08 bias 0.00 sigma 0.32 mHz  x31 realtime
+60Hz fs=48000 hum=-15dB odd/babble -> grid 60 lock@5.0s cov 98% med 0.68 p95 2.25 rmse 1.05 bias -0.00 sigma 0.52 mHz  x23 realtime
+60Hz fs=48000 hum=-25dB full/white -> grid 60 lock@5.0s cov 98% med 0.95 p95 2.68 rmse 1.38 bias -0.02 sigma 1.31 mHz  x30 realtime
+60Hz fs=48000 hum=-25dB full/babble -> grid 60 lock@5.0s cov 98% med 1.13 p95 3.86 rmse 1.89 bias -0.09 sigma 1.83 mHz  x23 realtime
+60Hz fs=48000 hum=-25dB phone/white -> grid 60 lock@5.0s cov 98% med 0.98 p95 2.83 rmse 1.47 bias 0.00 sigma 0.97 mHz  x30 realtime
+60Hz fs=48000 hum=-25dB phone/babble -> grid 60 lock@5.0s cov 98% med 1.25 p95 3.18 rmse 1.66 bias -0.05 sigma 1.61 mHz  x23 realtime
+60Hz fs=48000 hum=-25dB odd/white -> grid 60 lock@5.0s cov 98% med 0.95 p95 2.67 rmse 1.42 bias 0.00 sigma 1.00 mHz  x31 realtime
+60Hz fs=48000 hum=-25dB odd/babble -> grid 60 lock@5.0s cov 98% med 1.16 p95 3.35 rmse 1.80 bias 0.02 sigma 1.62 mHz  x23 realtime
+60Hz fs=48000 hum=-30dB full/white -> grid 60 lock@5.0s cov 98% med 1.37 p95 4.36 rmse 2.07 bias -0.01 sigma 2.25 mHz  x29 realtime
+60Hz fs=48000 hum=-30dB full/babble -> grid 60 lock@5.0s cov 98% med 2.21 p95 6.98 rmse 3.50 bias 0.29 sigma 3.37 mHz  x23 realtime
+60Hz fs=48000 hum=-30dB phone/white -> grid 60 lock@5.0s cov 98% med 1.31 p95 3.93 rmse 1.95 bias 0.03 sigma 1.67 mHz  x29 realtime
+60Hz fs=48000 hum=-30dB phone/babble -> grid 60 lock@5.3s cov 98% med 1.73 p95 5.91 rmse 2.86 bias 0.05 sigma 2.69 mHz  x23 realtime
+60Hz fs=48000 hum=-30dB odd/white -> grid 60 lock@5.0s cov 98% med 1.26 p95 3.00 rmse 1.62 bias 0.02 sigma 1.80 mHz  x29 realtime
+60Hz fs=48000 hum=-30dB odd/babble -> grid 60 lock@5.3s cov 98% med 1.83 p95 5.16 rmse 2.69 bias -0.07 sigma 2.84 mHz  x23 realtime
+60Hz fs=48000 hum=-35dB full/white -> grid 60 lock@5.3s cov 98% med 3.39 p95 10.48 rmse 5.20 bias 0.10 sigma 4.16 mHz  x29 realtime
+60Hz fs=48000 hum=-35dB full/babble -> grid 60 lock@5.3s cov 98% med 3.77 p95 12.40 rmse 6.59 bias 0.04 sigma 6.18 mHz  x23 realtime
+60Hz fs=48000 hum=-35dB phone/white -> grid 60 lock@5.3s cov 98% med 1.55 p95 6.08 rmse 2.86 bias -0.28 sigma 2.98 mHz  x29 realtime
+60Hz fs=48000 hum=-35dB phone/babble -> grid 60 lock@15.5s cov 71% med 3.53 p95 8.69 rmse 4.73 bias -0.27 sigma 4.45 mHz  x23 realtime
+60Hz fs=48000 hum=-35dB odd/white -> grid 60 lock@5.5s cov 98% med 2.00 p95 6.48 rmse 3.29 bias 0.29 sigma 3.03 mHz  x29 realtime
+60Hz fs=48000 hum=-35dB odd/babble -> grid 60 lock@6.8s cov 71% med 3.18 p95 8.75 rmse 4.93 bias -0.45 sigma 5.13 mHz  x23 realtime
+60Hz fs=48000 hum=-40dB full/white -> grid 60 lock@9.8s cov 31% med 5.07 p95 27.58 rmse 9.94 bias 1.23 sigma 5.47 mHz  x29 realtime
+60Hz fs=48000 hum=-40dB full/babble -> grid 60 lock@17.8s cov 45% med 8.34 p95 28.96 rmse 16.41 bias -1.50 sigma 11.17 mHz  x23 realtime
+60Hz fs=48000 hum=-40dB phone/white -> grid 60 lock@45.3s cov 16% med 5.54 p95 17.78 rmse 7.56 bias -0.51 sigma 4.07 mHz  x31 realtime
+60Hz fs=48000 hum=-40dB phone/babble -> grid 60 lock@121.5s cov 2% med 7.51 p95 14.87 rmse 9.70 bias 6.73 sigma 4.24 mHz  x24 realtime
+60Hz fs=48000 hum=-40dB odd/white -> grid 60 lock@88.8s cov 12% med 2.29 p95 15.28 rmse 5.51 bias -1.06 sigma 4.06 mHz  x30 realtime
+60Hz fs=48000 hum=-40dB odd/babble -> grid 60 lock@61.3s cov 1% med 3.04 p95 3.04 rmse 2.78 bias 2.76 sigma 5.20 mHz  x23 realtime
+60Hz fs=44100 hum=-15dB full/white -> grid 60 lock@5.0s cov 98% med 0.57 p95 2.09 rmse 0.94 bias 0.02 sigma 0.43 mHz  x30 realtime
+60Hz fs=44100 hum=-15dB full/babble -> grid 60 lock@5.0s cov 98% med 0.81 p95 2.21 rmse 1.12 bias 0.00 sigma 0.61 mHz  x24 realtime
+60Hz fs=44100 hum=-15dB phone/white -> grid 60 lock@5.0s cov 98% med 0.70 p95 1.88 rmse 1.01 bias -0.02 sigma 0.32 mHz  x31 realtime
+60Hz fs=44100 hum=-15dB phone/babble -> grid 60 lock@5.0s cov 98% med 0.73 p95 2.05 rmse 1.04 bias -0.00 sigma 0.51 mHz  x25 realtime
+60Hz fs=44100 hum=-15dB odd/white -> grid 60 lock@5.0s cov 98% med 0.77 p95 2.13 rmse 1.09 bias 0.00 sigma 0.33 mHz  x31 realtime
+60Hz fs=44100 hum=-15dB odd/babble -> grid 60 lock@5.0s cov 98% med 0.73 p95 2.27 rmse 1.13 bias 0.00 sigma 0.52 mHz  x24 realtime
+60Hz fs=44100 hum=-25dB full/white -> grid 60 lock@5.0s cov 98% med 1.14 p95 3.12 rmse 1.61 bias 0.01 sigma 1.34 mHz  x31 realtime
+60Hz fs=44100 hum=-25dB full/babble -> grid 60 lock@5.0s cov 98% med 1.24 p95 3.77 rmse 1.88 bias -0.03 sigma 1.84 mHz  x24 realtime
+60Hz fs=44100 hum=-25dB phone/white -> grid 60 lock@5.0s cov 98% med 0.93 p95 2.58 rmse 1.36 bias -0.02 sigma 1.01 mHz  x30 realtime
+60Hz fs=44100 hum=-25dB phone/babble -> grid 60 lock@5.0s cov 98% med 1.35 p95 4.20 rmse 2.11 bias 0.08 sigma 1.60 mHz  x25 realtime
+60Hz fs=44100 hum=-25dB odd/white -> grid 60 lock@5.0s cov 98% med 0.90 p95 2.92 rmse 1.47 bias 0.01 sigma 1.05 mHz  x31 realtime
+60Hz fs=44100 hum=-25dB odd/babble -> grid 60 lock@5.0s cov 98% med 1.29 p95 3.36 rmse 1.77 bias -0.02 sigma 1.62 mHz  x24 realtime
+60Hz fs=44100 hum=-30dB full/white -> grid 60 lock@5.0s cov 98% med 1.48 p95 4.17 rmse 2.08 bias -0.13 sigma 2.31 mHz  x30 realtime
+60Hz fs=44100 hum=-30dB full/babble -> grid 60 lock@5.0s cov 98% med 2.15 p95 7.55 rmse 3.71 bias 0.33 sigma 3.44 mHz  x25 realtime
+60Hz fs=44100 hum=-30dB phone/white -> grid 60 lock@5.0s cov 98% med 1.25 p95 3.79 rmse 1.92 bias 0.06 sigma 1.75 mHz  x31 realtime
+60Hz fs=44100 hum=-30dB phone/babble -> grid 60 lock@5.5s cov 98% med 2.39 p95 6.55 rmse 3.24 bias 0.32 sigma 2.72 mHz  x24 realtime
+60Hz fs=44100 hum=-30dB odd/white -> grid 60 lock@5.0s cov 98% med 1.37 p95 3.98 rmse 2.00 bias -0.06 sigma 1.84 mHz  x30 realtime
+60Hz fs=44100 hum=-30dB odd/babble -> grid 60 lock@5.3s cov 98% med 1.77 p95 5.34 rmse 2.67 bias 0.06 sigma 2.78 mHz  x24 realtime
+60Hz fs=44100 hum=-35dB full/white -> grid 60 lock@5.5s cov 96% med 3.27 p95 11.92 rmse 5.99 bias 0.08 sigma 4.44 mHz  x30 realtime
+60Hz fs=44100 hum=-35dB full/babble -> grid 60 lock@5.3s cov 98% med 5.61 p95 21.67 rmse 9.44 bias -0.99 sigma 6.74 mHz  x24 realtime
+60Hz fs=44100 hum=-35dB phone/white -> grid 60 lock@5.3s cov 96% med 2.28 p95 8.14 rmse 3.87 bias 0.15 sigma 3.11 mHz  x31 realtime
+60Hz fs=44100 hum=-35dB phone/babble -> grid 60 lock@5.5s cov 66% med 4.00 p95 12.17 rmse 5.86 bias 0.89 sigma 4.53 mHz  x24 realtime
+60Hz fs=44100 hum=-35dB odd/white -> grid 60 lock@5.5s cov 98% med 2.17 p95 6.98 rmse 3.36 bias 0.08 sigma 3.22 mHz  x31 realtime
+60Hz fs=44100 hum=-35dB odd/babble -> grid 60 lock@10.3s cov 66% med 4.23 p95 11.54 rmse 5.77 bias 0.12 sigma 5.49 mHz  x24 realtime
+60Hz fs=44100 hum=-40dB full/white -> grid 60 lock@18.0s cov 16% med 5.62 p95 21.88 rmse 9.87 bias -0.16 sigma 6.11 mHz  x31 realtime
+60Hz fs=44100 hum=-40dB full/babble -> grid 60 lock@49.5s cov 24% med 7.64 p95 17.72 rmse 9.89 bias -0.61 sigma 9.29 mHz  x24 realtime
+60Hz fs=44100 hum=-40dB phone/white -> grid 60 lock@30.0s cov 14% med 3.56 p95 13.18 rmse 6.41 bias -2.74 sigma 4.01 mHz  x31 realtime
+60Hz fs=44100 hum=-40dB phone/babble -> grid 60 lock@158.0s cov 2% med 6.67 p95 8.98 rmse 7.05 bias -6.86 sigma 4.43 mHz  x24 realtime
+60Hz fs=44100 hum=-40dB odd/white -> grid 60 lock@14.0s cov 24% med 3.09 p95 9.45 rmse 5.16 bias 1.91 sigma 5.76 mHz  x31 realtime
+60Hz fs=44100 hum=-40dB odd/babble -> grid 60 lock@15.0s cov 1% med 8.36 p95 8.36 rmse 6.89 bias -6.68 sigma 4.14 mHz  x24 realtime
+50Hz fs=48000 hum=-25dB phone/white ppm=40 -> grid 50 lock@5.0s cov 98% med 2.02 p95 4.11 rmse 2.44 bias -1.98 sigma 0.98 mHz  x29 realtime
+60Hz fs=48000 hum=-25dB phone/white ppm=40 -> grid 60 lock@5.0s cov 98% med 2.40 p95 4.45 rmse 2.70 bias -2.40 sigma 0.97 mHz  x36 realtime
+50Hz fs=44100 hum=nonedB full/white -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x65 realtime
+60Hz fs=48000 hum=nonedB full/babble -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x50 realtime
+50Hz fs=48000 hum=nonedB full/white -> grid 50 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x63 realtime
+60Hz fs=44100 hum=nonedB full/babble -> grid 50 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x53 realtime
+50Hz fs=48000 hum=nonedB full/white -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x64 realtime
+60Hz fs=48000 hum=nonedB full/babble -> grid 50 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x51 realtime
+50Hz fs=44100 hum=nonedB full/white -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x66 realtime
+60Hz fs=48000 hum=nonedB full/babble -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x51 realtime
+50Hz fs=48000 hum=nonedB full/white -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x63 realtime
+60Hz fs=44100 hum=nonedB full/babble -> grid 60 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x54 realtime
+50Hz fs=48000 hum=nonedB full/white -> grid 50 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x63 realtime
+60Hz fs=48000 hum=nonedB full/babble -> grid 50 lock@  -  s cov 0% med   -   p95   -   rmse   -   bias   -   sigma   -   mHz  x51 realtime
+
+SUMMARY (synthetic):
+┌────────────┬──────┬─────────────┬──────────────┬──────────────────────────┬────────────────────┬────────────────────────────┬─────────────────────────┐
+│ (index)    │ runs │ gridCorrect │ meanCoverage │ medianOfMedianAbsErr_mHz │ medianRmse_mHz     │ medianRmseVsWindowMean_mHz │ rmseWOverPredictedSigma │
+├────────────┼──────┼─────────────┼──────────────┼──────────────────────────┼────────────────────┼────────────────────────────┼─────────────────────────┤
+│ 50Hz -15dB │ 12   │ '12/12'     │ 0.976        │ 0.7751861070630639       │ 1.226386604746431  │ 0.39957026701424475        │ 0.9325221944168829      │
+│ 50Hz -25dB │ 12   │ '12/12'     │ 0.976        │ 1.0880369839512127       │ 1.6158041868497086 │ 1.2140897892637637         │ 0.8783173342738845      │
+│ 50Hz -30dB │ 12   │ '12/12'     │ 0.976        │ 1.7828302924201012       │ 2.64182393616376   │ 2.412896178203815          │ 0.9714911315639351      │
+│ 50Hz -35dB │ 12   │ '12/12'     │ 0.936        │ 3.275550963572016        │ 5.461327524767974  │ 5.425348921672385          │ 1.1285554198506598      │
+│ 50Hz -40dB │ 12   │ '12/12'     │ 0.237        │ 4.904287270647956        │ 6.874180574171425  │ 6.449568276972219          │ 1.507756037836335       │
+│ 60Hz -15dB │ 12   │ '12/12'     │ 0.976        │ 0.733691448765228        │ 1.0828774658633828 │ 0.4441888821956632         │ 0.8743941067859876      │
+│ 60Hz -25dB │ 12   │ '12/12'     │ 0.976        │ 1.1406055465030818       │ 1.6633237061783466 │ 1.3857076843983132         │ 0.9104649419817515      │
+│ 60Hz -30dB │ 12   │ '12/12'     │ 0.976        │ 1.7304167596563502       │ 2.6664181088066825 │ 2.4148368581521544         │ 0.9581653774523131      │
+│ 60Hz -35dB │ 12   │ '12/12'     │ 0.877        │ 3.390567339010886        │ 5.1955761927374615 │ 5.054909719384288          │ 1.054237723266387       │
+│ 60Hz -40dB │ 12   │ '12/12'     │ 0.156        │ 5.622412629456619        │ 7.557878641770976  │ 7.5457698482861            │ 1.5409442731463856      │
+└────────────┴──────┴─────────────┴──────────────┴──────────────────────────┴────────────────────┴────────────────────────────┴─────────────────────────┘
+noise-only false locks: { runs: 12, runsWithAnyLock: 0, lockedSeconds: 0, totalSeconds: 2160 } 
+GPRF round trip: true  CSV format: true

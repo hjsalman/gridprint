@@ -2,7 +2,7 @@
 // find when it was recorded by matching against a grid frequency reference.
 // Pure JS, no dependencies. Runs in browsers (module or worker) and Node.
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.2.1';
 
 // Longer analysis windows average out noise; pick the longest the clip can afford.
 export function windowFor(seconds) { return seconds >= 240 ? 48 : seconds >= 150 ? 32 : 24; }
@@ -398,18 +398,29 @@ export function timeline(rs, q, kGlobal, opts = {}) {
 export const MIN_CUT = 15;
 export function segments(tl, chunk = 60) {
   const good = tl.filter(c => c.agreement >= 0.45 && c.agreement - c.second >= 0.2);
-  const segs = [];
+  const med = (a) => { const s = a.slice().sort((x, y) => x - y); return s[s.length >> 1]; };
+  let segs = [];
   for (const c of good) {
     const last = segs[segs.length - 1];
-    if (last && Math.abs(last.delta - c.delta) < MIN_CUT) { last.end = c.s + chunk; last.n++; }
-    else segs.push({ start: c.s, end: c.s + chunk, delta: c.delta, n: 1 });
+    if (last && Math.abs(med(last.d) - c.delta) < MIN_CUT) { last.end = c.s + chunk; last.d.push(c.delta); }
+    else segs.push({ start: c.s, end: c.s + chunk, d: [c.delta] });
   }
-  return segs.filter(s => s.n >= 2 || segs.length === 1);
+  // merge neighbours whose typical offsets are closer than the smallest reportable cut
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let i = 1; i < segs.length; i++) if (Math.abs(med(segs[i].d) - med(segs[i - 1].d)) < MIN_CUT) { segs[i - 1].end = segs[i].end; segs[i - 1].d.push(...segs[i].d); segs.splice(i, 1); changed = true; break; }
+  }
+  segs = segs.map(s => ({ start: s.start, end: s.end, delta: med(s.d), n: s.d.length }));
+  const solid = segs.filter(s => s.n >= 2 || segs.length === 1);
+  // drop segments that only reappear after merging noise
+  for (let i = 1; i < solid.length; i++) if (Math.abs(solid[i].delta - solid[i - 1].delta) < MIN_CUT) { solid[i - 1].end = solid[i].end; solid[i - 1].n += solid[i].n; solid.splice(i--, 1); }
+  return solid;
 }
 
 // Plain-language verdict thresholds (calibrated by bench/bench.mjs).
 export function verdict(res) {
   if (!res.ok) return { level: 'none' };
+  if (res.conflict) return { level: 'weak', edited: false, conflict: true };
   const gap = res.agreement - res.runnerUp;
   const level = res.sigma >= 8 && gap >= 0.15 ? 'match' : res.sigma >= 5 && gap >= 0.08 ? 'likely' : 'weak';
   return { level, edited: res.segments.length > 1 };
@@ -469,22 +480,38 @@ export function synthesize(hz, pieces, fs, o = {}) {
 // dates that don't join up mean a cut (or splice), and the gap measures what was removed.
 export function analyzeAuto(P, ext, opts = {}) {
   const whole = analyze(P, ext, opts);
-  if (verdict(whole).level !== 'weak' || ext.freq.length < 300) return whole;
+  if (ext.freq.length < 300) return whole;
   const L = ext.freq.length, h = Math.floor(L / 2), part = (s, e) => ({ ...ext, t0: ext.t0 + s, freq: ext.freq.subarray(s, e), conf: ext.conf.subarray(s, e) });
   const a = analyze(P, part(0, h), opts), b = analyze(P, part(h, L), opts);
-  const va = verdict(a).level, vb = verdict(b).level;
-  if (va === 'weak' || vb === 'weak') return whole;
+  const vw = verdict(whole).level, va = verdict(a).level, vb = verdict(b).level;
+  const wholeEdited = whole.ok && whole.segments && whole.segments.length > 1;
+  // the file's opening half confidently belongs somewhere else than the whole-file match: the
+  // whole-file answer describes a later part, so it must not be reported as the start time
+  const startConflict = vw !== 'weak' && va !== 'weak' && Math.abs(a.k - whole.k) > 10 && !wholeEdited;
+  if (va === 'weak' || vb === 'weak') return startConflict ? { ...whole, conflict: true } : whole;
   const RS = P.rsFull || P.rs, kA = a.k, gap = b.k - (kA + h);
-  if (Math.abs(gap) < MIN_CUT) return whole;
+  if (Math.abs(gap) < MIN_CUT || (vw !== 'weak' && wholeEdited)) return startConflict ? { ...whole, conflict: true } : whole;
   const { m, med } = lockMask(ext.freq);
-  const tl = timeline(RS, med, kA, { radius: Math.max(1800, Math.abs(gap) + 300), maxBias: opts.maxBias ?? 0.0025, tol: opts.tol ?? 0.003 });
+  // scan each chunk near the two known alignments only (a wide radius would be very slow for far-apart splices)
+  const to = { radius: 1800, maxBias: opts.maxBias ?? 0.0025, tol: opts.tol ?? 0.003 };
+  const tA = timeline(RS, med, kA, to), tB = timeline(RS, med, kA + gap, to);
+  const tl = tA.map((c, i) => { const d = tB[i]; return d && d.agreement > c.agreement ? { ...d, delta: d.delta + gap } : c; });
   let segs = segments(tl);
   if (segs.length < 2) segs = [{ start: 0, end: h, delta: 0, n: 1 }, { start: h, end: L, delta: gap, n: 1 }];
-  return finishSegments({
+  const res = finishSegments({
     ...a, length: L, usable: a.usable + b.usable, q: med, timeline: tl, segments: segs, piecewise: true,
     agreement: Math.min(a.agreement, b.agreement), runnerUp: Math.max(a.runnerUp, b.runnerUp), sigma: Math.min(a.sigma, b.sigma),
-    rmseMilliHz: rmseAt(RS, med, m, kA, 0.0025).rmse * 1000,
   }, RS);
+  res.rmseMilliHz = alignedRmse(med, m, res.gridAligned, res.clockPpm * 50e-6) * 1000;
+  return res;
+}
+
+// RMS error against the grid as each segment experienced it (meaningful for edited files).
+export function alignedRmse(q, m, al, bias = 0) {
+  if (!al) return NaN;
+  let se = 0, n = 0;
+  for (let i = 0; i < q.length; i++) if (m[i] && Number.isFinite(al[i])) { const e = q[i] - bias - al[i]; se += e * e; n++; }
+  return n ? Math.sqrt(se / n) : NaN;
 }
 
 // Re-base a result on the file's first segment, and pin each cut to the second where the

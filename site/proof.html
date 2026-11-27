@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridprint Proof</title>
+<meta name="description" content="How Gridprint has been tested: a real-world validation on the public ENF-WHU recordings and a synthetic blind benchmark on the real GB grid, with protocols, limits and what has not been tested.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=8">
+<style>
+.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.src{font:400 12.5px var(--mono);padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.src.ok::before{content:"● ";color:var(--ok)}
+.src.miss::before{content:"○ ";color:var(--accent-ink)}
+.block-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.block-head .kicker{margin:0}
+.proto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:760px){.proto{grid-template-columns:1fr}}
+.proto .card h3{margin-bottom:10px}
+.proto ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.proto li{margin-bottom:7px}
+.chart-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-top:18px}
+@media (max-width:860px){.chart-row{grid-template-columns:1fr}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:0;font-size:14.5px}
+.kv div{padding:10px 0;border-bottom:1px solid var(--line)}
+.kv div:nth-last-child(-n+2){border-bottom:0}
+.kv div:nth-child(even){text-align:right;font-family:var(--mono)}
+.table-wrap table.matrix{min-width:0}
+.matrix td.cell{text-align:center;font-family:var(--mono)}
+.matrix td.cell span{display:inline-block;min-width:64px;padding:6px 8px;border-radius:8px}
+.matrix th.c{text-align:center}
+#whu-hist rect.bar:hover,#whu-hist rect.bar:focus{opacity:.75}
+.reproduce pre{margin:0;font:400 13px/1.7 var(--mono);background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:var(--ink)}
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.gaps{grid-template-columns:1fr}}
+.gaps div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.gaps b{display:block;margin-bottom:4px}
+.gaps span{color:var(--ink-2);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gridprint home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Gridprint
+    </a>
+    <ul><li><a href="science.html">Science</a></li><li><a href="proof.html" aria-current="page">Proof</a></li><li><a href="flicker.html">Flicker</a></li><li><a href="station.html">Station</a></li><li><a href="company.html">Company</a></li></ul>
+    <a class="btn btn-ink" href="index.html#app">Try it</a>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <div class="wrap">
+    <div class="eyebrow">Validation</div>
+    <h1>Proof, with the <em>conditions</em> attached.</h1>
+    <p class="lede">An error rate means nothing without the test behind it. Here are both of ours: real recordings from a public research dataset, and a synthetic blind benchmark built on the real GB grid. Every number on this page is read at load time from the result files the benchmark scripts wrote. If a file is missing, the page says “pending”.</p>
+    <div class="sources" id="sources" aria-label="Result files"></div>
+  </div>
+</header>
+
+<section id="real">
+  <div class="wrap">
+    <div class="block-head"><p class="kicker">1 · Real-world validation</p><span class="tag real">Real recordings</span></div>
+    <h2 id="whu-title">ENF-WHU: real recordings, searched blind.</h2>
+    <p class="sub">The ENF-WHU dataset (<a href="https://doi.org/10.1109/TIFS.2020.3009579">Hua et al., IEEE TIFS 2021</a>; <a href="https://github.com/ghua-ac/ENF-WHU-Dataset">dataset</a>) holds real recordings made around Wuhan University on China’s 50 Hz grid, with simultaneous mains references. Some contain hum; some, by design, do not.</p>
+    <div class="tiles">
+      <div><b id="w-dated" class="pending">…</b><span>recordings with hum dated to ±10 s with a confident verdict</span></div>
+      <div><b id="w-wrong" class="pending">…</b><span>confident wrong dates</span></div>
+      <div><b id="w-declined" class="pending">…</b><span>declined as “weak” (no time asserted)</span></div>
+      <div><b id="w-h0" class="pending">…</b><span>recordings without hum that were given a date</span></div>
+    </div>
+    <div class="chart-row">
+      <figure class="fig">
+        <div id="whu-hist" role="img" aria-label="Histogram of timing error for the real recordings"><p class="pending">pending</p></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Dated (match or likely)</span><span><i style="background:var(--muted);opacity:.45"></i>Declined: best guess shown, not asserted</span></div>
+        <figcaption><b>Timing error, real recordings with hum.</b> Engine start time minus ground truth, in seconds, for every recording. Hover a bar for counts.</figcaption>
+      </figure>
+      <div class="card">
+        <h3>Error and verdicts</h3>
+        <div class="kv" id="whu-kv"><div>Status</div><div class="pending">pending</div></div>
+      </div>
+    </div>
+    <div class="proto">
+      <div class="card"><h3>Protocol</h3><ul>
+        <li>Each recording with hum (the dataset’s H1 set) was searched across <span id="w-space">three whole days</span> of mains reference joined end to end. The dataset’s own protocol uses one day, so this is harder.</li>
+        <li>Ground truth is where each recording’s own clean mains reference sits inside the day reference.</li>
+        <li>A date counts as correct if the verdict is Match or Likely and the start is within ±10 s.</li>
+        <li>Recordings without hum (H0) must not be given a date. Thresholds were fixed beforehand on the synthetic benchmark and not retuned.</li>
+      </ul></div>
+      <div class="card"><h3>What it does not show</h3><ul>
+        <li>It is our own test, run by us, not an independent validation.</li>
+        <li>It is a Chinese grid and the dataset’s equipment, not GB casework.</li>
+        <li>The search space is days, not the month the live app searches.</li>
+        <li>No edits: cut detection on real edited recordings has not been tested.</li>
+        <li>Errors lean slightly negative; the cause has not been established.</li>
+        <li>No-hum files came back “weak”, not “none”: the tracker follows noise smoothly, so locked seconds do not prove hum is present.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="synthetic">
+  <div class="wrap">
+    <div class="block-head"><p class="kicker">2 · Blind benchmark</p><span class="tag synthetic">Synthetic recordings</span></div>
+    <h2>Real grid, simulated recordings, the whole month searched.</h2>
+    <p class="sub">Each test recording is synthesised: the hum follows the <b>real</b> GB grid at a random second of October 2026; speech-like sound, pink noise, phone-style filtering and recorder clock error are simulated. The engine then searches all 2,678,400 seconds without knowing the answer.</p>
+    <div class="tiles">
+      <div><b id="s-dated" class="pending">…</b><span>recordings dated to ±10 s</span></div>
+      <div><b id="s-wrong" class="pending">…</b><span>confident wrong dates</span></div>
+      <div><b id="s-imp" class="pending">…</b><span>out-of-database recordings refused</span></div>
+      <div><b id="s-cuts" class="pending">…</b><span>hidden cuts found</span></div>
+    </div>
+    <div class="chart-row">
+      <div class="table-wrap"><table class="matrix" id="s-matrix"><tbody><tr><td class="pending">pending</td></tr></tbody></table></div>
+      <div class="card">
+        <h3>Other measurements</h3>
+        <div class="kv" id="s-kv"><div>Status</div><div class="pending">pending</div></div>
+      </div>
+    </div>
+    <p class="fine">Cells show recordings dated correctly out of those tested at that clip length and hum level. Hum level is hum power relative to everything else in the recording. When the engine is unsure it declines, and declined recordings count as not dated.</p>
+    <div class="proto">
+      <div class="card"><h3>Protocol</h3><ul>
+        <li>Clip lengths 120, 300 and 600 s; hum 25, 30 and 35 dB below the program material; half with a 100 Hz first-order high-pass (about 7 dB down at 50 Hz) to imitate a phone. Real phone filters are usually steeper, so this is optimistic.</li>
+        <li>Impostors are built the same way from September 2026 grid data, which is not in the reference. They must be refused.</li>
+        <li>Cut tests join two 300 s pieces with real time removed between them.</li>
+      </ul></div>
+      <div class="card"><h3>What it does not show</h3><ul>
+        <li>Synthetic interference is cleaner and more regular than real rooms, codecs and devices.</li>
+        <li>The thresholds were set on this benchmark, so it is not an out-of-sample test of them.</li>
+        <li>Two-minute clips are mostly declined. That is by design, and it is a real limitation.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap split">
+    <div>
+      <div class="block-head"><p class="kicker">3 · Video</p><span class="tag synthetic">Synthetic</span></div>
+      <h2>Light flicker in video.</h2>
+    </div>
+    <div class="prose">
+      <p>Our video track dates footage from mains light flicker captured by rolling-shutter cameras. On simulated row data driven by the real GB grid, <b id="v-dated" class="pending">…</b> clips were dated with <b id="v-wrong" class="pending">…</b> wrong claims. It has not been tested on real camera footage, so it is a research preview and none of its numbers describe field accuracy.</p>
+      <p>No flicker-free clip was given a date, but that zero depends on a fit gate: one flicker-free 120 s clip reached sigma 11 at a wrong offset, and the engine’s base verdict would have accepted it. The 2 mHz RMS fit gate stopped it (its fit was 26.7 mHz). That gate was set on a separate synthetic calibration set, not on real footage.</p>
+      <p><a href="flicker.html">The flicker R&amp;D page →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="wrap">
+    <p class="kicker">4 · Not yet validated</p>
+    <h2>What we have not tested.</h2>
+    <p class="sub">These are the gaps that matter most before anyone relies on Gridprint in casework. We will publish the results here as they come in, including failures.</p>
+    <div class="gaps">
+      <div><b>Real GB recordings against the NESO reference</b><span>The most important gap. Every GB number above is synthetic.</span></div>
+      <div><b>Real edits</b><span>Cut detection has only been tested on synthetic splices.</span></div>
+      <div><b>Compressed and transcoded audio</b><span>MP3, AAC, Opus and messaging-app re-encodes. The browser decodes them, but accuracy on them is unmeasured.</span></div>
+      <div><b>Independent replication</b><span>All tests so far were run by us. We are looking for an academic partner to repeat them.</span></div>
+      <div><b>Month-scale real search</b><span>The real-world test searched about three days of reference, not a month.</span></div>
+      <div><b>False-match rate at scale</b><span>Zero false dates in small sets does not mean a zero rate. Hundreds more no-hum recordings are needed to bound it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reproduce">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Reproduce</p>
+      <h2>Run it yourself.</h2>
+    </div>
+    <div class="prose">
+      <p>The engine is deterministic JavaScript with no dependencies; the same input gives the same output in Node and in the browser. From the repository root:</p>
+<pre>node bench/bench.mjs &lt;out-of-period.bin&gt;   # synthetic → bench/results.json
+node bench/cut.mjs 300                       # synthetic cuts → bench/cuts.json
+node bench/whu.mjs &lt;ENF-WHU-dir&gt;             # real → bench/whu-results.json
+node tools/gridprint-cli.mjs file.wav --json # one file</pre>
+      <p>This page reads copies of those files: <code>bench.json</code>, <code>cuts.json</code>, <code>whu.json</code> and <code>video.json</code>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
+      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live station</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="company.html">Company</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Gridprint</span><span>GB grid data: National Energy System Operator, System Frequency, NESO Open Data Licence.</span></div>
+  </div>
+</footer>
+
+<script type="module">
+// Every number below is read from the benchmark result files at load time. Nothing is hand-typed.
+const $ = (s) => document.querySelector(s);
+const FILES = { bench: 'bench.json', cuts: 'cuts.json', whu: 'whu.json', video: 'video.json' };
+const get = (u) => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const set = (id, text) => { const el = document.getElementById(id); if (!el) return; el.textContent = text; el.classList.remove('pending'); };
+const pend = (...ids) => ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = 'pending'; el.classList.add('pending'); } });
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = (q, a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+const kv = (el, rows) => { el.innerHTML = rows.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join(''); };
+const claimed = (l) => l === 'match' || l === 'likely';
+
+const data = Object.fromEntries(await Promise.all(Object.entries(FILES).map(async ([k, u]) => [k, await get(u)])));
+$('#sources').innerHTML = Object.entries(FILES).map(([k, u]) => `<span class="src ${data[k] ? 'ok' : 'miss'}">${u} · ${data[k] ? 'loaded' : 'pending'}</span>`).join('');
+
+// ---------- real-world: ENF-WHU ----------
+const W = data.whu;
+if (W && W.summary && Array.isArray(W.rows)) {
+  const s = W.summary, rows = W.rows, h0 = W.h0 || [];
+  set('w-dated', `${s.datedCorrectly}/${s.recordings}`);
+  set('w-wrong', String(s.confidentWrong));
+  set('w-declined', `${s.declined}/${s.recordings}`);
+  set('w-h0', `${s.noHumWronglyDated}/${s.noHumRecordings}`);
+  $('#whu-title').textContent = `ENF-WHU: ${s.recordings + (s.noHumRecordings || 0)} real recordings, searched blind.`;
+  if (s.searchSpaceSeconds) $('#w-space').textContent = `${s.searchSpaceSeconds.toLocaleString('en-GB')} seconds (about ${(s.searchSpaceSeconds / 86400).toFixed(1)} days)`;
+  const dated = rows.filter(r => claimed(r.level) && Number.isFinite(r.off));
+  const abs = dated.map(r => Math.abs(r.off)), mean = dated.reduce((a, r) => a + r.off, 0) / (dated.length || 1);
+  const lv = (l) => rows.filter(r => r.level === l).length;
+  const dur = rows.map(r => r.seconds).filter(Number.isFinite);
+  kv($('#whu-kv'), [
+    ['Match / Likely / Weak', `${lv('match')} / ${lv('likely')} / ${lv('weak')}`],
+    ['Exact to the second', `${s.exactSecond}`],
+    ['Within ±3 s', `${s.within3s}`],
+    ['Median |error|', `${pct(0.5, abs)} s`],
+    ['90th percentile |error|', `${pct(0.9, abs)} s`],
+    ['Largest |error|', `${Math.max(...abs)} s`],
+    ['Mean signed error', `${mean >= 0 ? '+' : ''}${mean.toFixed(1)} s`],
+    ['Best guess right, declined too', `${s.bestGuessCorrectEvenWhenDeclined}/${s.recordings}`],
+    ['False edit flags', `${s.falseEditFlags}`],
+    ['No-hum verdicts', Object.entries(h0.reduce((a, r) => (a[r.level] = (a[r.level] || 0) + 1, a), {})).map(([k, v]) => `${v} ${k}`).join(', ') || '–'],
+    ['Recording length', dur.length ? `${Math.min(...dur)}–${Math.max(...dur)} s` : '–'],
+  ]);
+  hist($('#whu-hist'), rows);
+} else { pend('w-dated', 'w-wrong', 'w-declined', 'w-h0'); }
+
+function hist(el, rows) {
+  const offs = rows.filter(r => Number.isFinite(r.off));
+  const lo = Math.min(-8, ...offs.map(r => r.off)), hi = Math.max(8, ...offs.map(r => r.off));
+  const bins = []; for (let x = lo; x <= hi; x++) bins.push({ x, a: 0, d: 0 });
+  for (const r of offs) { const b = bins[r.off - lo]; if (claimed(r.level)) b.a++; else b.d++; }
+  const max = Math.max(...bins.map(b => b.a + b.d)), Wd = 640, H = 240, ml = 30, mb = 30, mt = 12, bw = (Wd - ml - 6) / bins.length;
+  const Y = (v) => H - mb - v / max * (H - mb - mt);
+  let g = '';
+  for (let t = 0; t <= max; t += Math.max(1, Math.ceil(max / 4))) g += `<line x1="${ml}" x2="${Wd}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${t}</text>`;
+  g += `<line x1="${ml + (0 - lo + 0.5) * bw}" x2="${ml + (0 - lo + 0.5) * bw}" y1="${mt}" y2="${H - mb}" stroke="var(--accent)" stroke-dasharray="3 4"/>`;
+  bins.forEach((b, i) => {
+    const x = ml + i * bw + 2, w = Math.max(2, bw - 4);
+    const tip = `${b.x > 0 ? '+' : ''}${b.x} s: ${b.a} dated, ${b.d} declined`;
+    if (b.a) g += `<rect class="bar" tabindex="0" x="${x}" y="${Y(b.a)}" width="${w}" height="${H - mb - Y(b.a)}" rx="3" fill="var(--ink)"><title>${tip}</title></rect>`;
+    if (b.d) g += `<rect class="bar" tabindex="0" x="${x}" y="${Y(b.a + b.d)}" width="${w}" height="${Y(b.a) - Y(b.a + b.d) - (b.a ? 2 : 0)}" rx="3" fill="var(--muted)" opacity=".45"><title>${tip}</title></rect>`;
+    if (b.x % 2 === 0) g += `<text x="${x + w / 2}" y="${H - mb + 16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${b.x > 0 ? '+' : ''}${b.x}</text>`;
+  });
+  g += `<text x="${Wd}" y="${H - 2}" text-anchor="end" font-size="11" fill="var(--muted)">seconds early (−) or late (+)</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${g}</svg>`;
+}
+
+// ---------- synthetic benchmark ----------
+const B = data.bench;
+if (B && B.summary && B.summary.datingTotal) {
+  const s = B.summary, t = s.datingTotal, imp = s.impostor, cuts = s.cuts;
+  set('s-dated', `${t.correct}/${t.n}`);
+  set('s-wrong', `${t.wrongClaims + imp.falseMatches + imp.falseLikely}`);
+  set('s-imp', `${imp.n - imp.falseMatches - imp.falseLikely}/${imp.n}`);
+  set('s-cuts', `${cuts.detected}/${cuts.n}`);
+  // matrix: clip length x hum level
+  const keys = Object.keys(s.dating), lens = [...new Set(keys.map(k => k.split(' ')[0]))], lvls = [...new Set(keys.map(k => k.split(' ')[1]))];
+  const cell = (v) => { if (!v) return '<td class="cell">–</td>'; const f = v.correct / v.n; return `<td class="cell"><span style="background:color-mix(in srgb,var(--ok) ${Math.round(f * 28)}%,transparent)" title="${v.correct} of ${v.n} dated, ${v.claimed} claimed, ${v.wrongClaims} wrong">${v.correct}/${v.n}</span></td>`; };
+  $('#s-matrix').innerHTML = `<thead><tr><th>Clip · hum level</th>${lvls.map(l => `<th class="c">${esc(l.replace('dB', ' dB'))}</th>`).join('')}</tr></thead><tbody>${lens.map(L => `<tr><td>${esc(L.replace('s', ' s'))}</td>${lvls.map(l => cell(s.dating[`${L} ${l}`])).join('')}</tr>`).join('')}</tbody>`;
+  const te = s.timingErrorSeconds || {}, C = data.cuts;
+  kv($('#s-kv'), [
+    ['Median timing error', te.median !== undefined ? `${te.median} s` : '–'],
+    ['90th percentile', te.p90 !== undefined ? `${te.p90} s` : '–'],
+    ['Largest error', te.max !== undefined ? `${te.max} s` : '–'],
+    ['Impostors falsely matched', `${imp.falseMatches + imp.falseLikely}/${imp.n}`],
+    ['Cuts found (main benchmark)', `${cuts.detected}/${cuts.n}`],
+    ['False edit flags on clean files', cuts.falseEditsOnCleanFiles !== undefined ? `${cuts.falseEditsOnCleanFiles}` : '–'],
+    ['Cuts found (phone-filtered set)', C ? `${C.detected}/${C.n}` : 'pending'],
+  ]);
+} else { pend('s-dated', 's-wrong', 's-imp', 's-cuts'); }
+
+// ---------- video (synthetic) ----------
+const V = data.video && data.video.summary;
+if (V && V.dated) { set('v-dated', `${V.dated.correct} of ${V.dated.n}`); set('v-wrong', String(V.dated.wrongClaims)); }
+else pend('v-dated', 'v-wrong');
+</script>
+</body>
+</html>

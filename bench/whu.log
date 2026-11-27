@@ -1,0 +1,87 @@
+day 043-059: 86366 s, freq range 49.539-50.402 Hz
+day 089-107: 82921 s, freq range 49.641-50.285 Hz
+day 116-130: 86365 s, freq range 49.741-50.445 Hz
+H1 043 607s  match  off 0  agree 1.00  sigma 22.3
+H1 044 607s  match  off -7  agree 0.89  sigma 13.8
+H1 045 607s  match  off 1  agree 0.79  sigma 24.1
+H1 046 603s  match  off -2  agree 0.96  sigma 14.6
+H1 047 456s  match  off -1  agree 0.81  sigma 9.8
+H1 048 696s  match  off -2  agree 0.94  sigma 22.5
+H1 049 624s  match  off -3  agree 0.91  sigma 29.9
+H1 050 604s  match  off 0  agree 0.94  sigma 20.2
+H1 051 628s  match  off 4  agree 0.99  sigma 11.2
+H1 052 590s  weak   off -3  agree 1.00  sigma 4.8
+H1 053 440s  likely off -3  agree 0.83  sigma 7.6
+H1 054 676s  match  off -1  agree 0.95  sigma 19.2
+H1 055 624s  match  off 1  agree 0.92  sigma 20.8
+H1 056 609s  match  off -5  agree 0.89  sigma 27.5
+H1 057 598s  match  off -1  agree 0.89  sigma 23.0
+H1 058 603s  match  off -2  agree 0.85  sigma 16.4
+H1 059 567s  match  off -5  agree 0.93  sigma 16.5
+H1 089 419s  match  off -4  agree 0.99  sigma 10.8
+H1 090 604s  weak   off -4  agree 0.94  sigma 2.7
+H1 091 596s  weak   off 0  agree 1.00  sigma 2.7
+H1 092 268s  match  off -1  agree 1.00  sigma 10.6
+H1 093 599s  match  off 1  agree 0.95  sigma 27.4
+H1 094 609s  match  off 1  agree 0.91  sigma 26.0
+H1 095 599s  match  off 0  agree 1.00  sigma 10.1
+H1 096 604s  match  off 0  agree 0.99  sigma 27.2
+H1 097 595s  match  off -1  agree 0.91  sigma 19.6
+H1 098 660s  match  off -1  agree 0.83  sigma 25.0
+H1 099 594s  match  off -2  agree 0.85  sigma 16.3
+H1 100 602s  match  off 0  agree 0.93  sigma 20.5
+H1 101 602s  match  off -3  agree 0.94  sigma 15.1
+H1 102 602s  match  off 0  agree 0.93  sigma 18.1
+H1 103 610s  match  off -3  agree 0.76  sigma 18.3
+H1 104 577s  match  off -3  agree 0.88  sigma 14.9
+H1 105 552s  match  off 0  agree 0.93  sigma 15.0
+H1 106 594s  match  off -4  agree 0.96  sigma 10.3
+H1 107 462s  weak   off -4  agree 0.97  sigma 4.2
+H1 117 352s  match  off -1  agree 0.86  sigma 15.4
+H1 118 618s  match  off -4  agree 0.97  sigma 26.8
+H1 119 618s  match  off 1  agree 0.93  sigma 19.1
+H1 120 593s  match  off -4  agree 0.85  sigma 11.2
+H1 121 580s  match  off -3  agree 0.88  sigma 24.7
+H1 122 593s  match  off 0  agree 0.88  sigma 24.4
+H1 123 517s  match  off -3  agree 0.89  sigma 16.3
+H1 124 593s  match  off 0  agree 0.94  sigma 29.2
+H1 125 593s  weak   off -2  agree 0.95  sigma 4.7
+H1 126 567s  match  off 0  agree 0.78  sigma 8.1
+H1 127 567s  match  off 2  agree 0.88  sigma 10.4
+H1 128 580s  likely off -5  agree 0.92  sigma 6.1
+H1 129 618s  match  off -2  agree 0.88  sigma 11.5
+H1 130 656s  match  off -4  agree 0.77  sigma 12.0
+H0 01.wav 480s weak
+H0 02.wav 480s weak
+H0 03.wav 480s weak
+H0 04.wav 480s weak
+H0 05.wav 480s weak
+H0 06.wav 480s weak
+H0 07.wav 480s weak
+H0 08.wav 480s weak
+H0 09.wav 480s weak
+H0 10.wav 480s weak
+H0 11.wav 480s weak
+H0 12.wav 480s weak
+H0 13.wav 480s weak
+H0 14.wav 480s weak
+H0 15.wav 480s weak
+H0 16.wav 480s weak
+H0 17.wav 480s weak
+H0 18.wav 480s weak
+H0 19.wav 480s weak
+H0 20.wav 480s weak
+{
+ "engineVersion": "0.2.1",
+ "searchSpaceSeconds": 257452,
+ "recordings": 50,
+ "datedCorrectly": 45,
+ "confidentWrong": 0,
+ "declined": 5,
+ "bestGuessCorrectEvenWhenDeclined": 50,
+ "exactSecond": 10,
+ "within3s": 35,
+ "falseEditFlags": 0,
+ "noHumRecordings": 20,
+ "noHumWronglyDated": 0
+}

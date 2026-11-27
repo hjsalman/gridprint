@@ -1,6 +1,6 @@
 # Gridprint
 
-Gridprint dates an audio or video recording to the second, and finds hidden cuts, using the hum of the electricity grid.
+Gridprint dates audio recordings that carry electricity-grid hum, typically to within a few seconds, and finds hidden cuts. Video dating from light flicker is a synthetic-only research preview.
 
 ## How it works
 

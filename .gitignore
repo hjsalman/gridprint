@@ -1,3 +1,4 @@
 bench/run.log
 node_modules/
 .DS_Store
+data/au-nem-2026-10.bin

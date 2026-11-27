@@ -35,7 +35,7 @@ for (let t = 0; t < 12; t++) {
 let falseEdits = 0;
 for (const r of out.dating) if (r.edited) falseEdits++;
 const acc = (rows) => { const ok = rows.filter(r => r.off !== null && Math.abs(r.off) <= 10 && r.level !== 'weak').length, claimed = rows.filter(r => r.level !== 'weak').length, wrong = rows.filter(r => r.level !== 'weak' && !(r.off !== null && Math.abs(r.off) <= 10)).length; return { n: rows.length, correct: ok, claimed, wrongClaims: wrong }; };
-const summary = { dating: {}, impostor: { n: out.impostor.length, falseMatches: out.impostor.filter(r => r.level === 'match').length, falseLikely: out.impostor.filter(r => r.level === 'likely').length }, cuts: { n: out.cuts.length, detected: out.cuts.filter(c => c.detected).length, falseEditsOnCleanFiles: falseEdits } };
+const summary = { engineVersion: E.VERSION, dating: {}, impostor: { n: out.impostor.length, falseMatches: out.impostor.filter(r => r.level === 'match').length, falseLikely: out.impostor.filter(r => r.level === 'likely').length }, cuts: { n: out.cuts.length, detected: out.cuts.filter(c => c.detected).length, falseEditsOnCleanFiles: falseEdits } };
 for (const dur of [120, 300, 600]) for (const db of [-25, -30, -35]) summary.dating[`${dur}s ${db}dB`] = acc(out.dating.filter(r => r.dur === dur && r.db === db));
 summary.datingTotal = acc(out.dating);
 const offs = out.dating.filter(r => r.level !== 'weak').map(r => Math.abs(r.off)).sort((a, b) => a - b);
