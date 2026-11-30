@@ -254,8 +254,6 @@ export function buildReport({ fileName, fileSize, sha256, result, verdict, engin
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fff;--ink:#111;--muted:#5d5d5d;--line:#e3e3e3;--soft:#f5f5f5;--accent:#111111;--ok:#111111;--mid:#a86400;--low:#6b6b6b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c;--soft:#1b1b1b;--ok:#e6e6e6;--mid:#e0a243;--low:#9a9a9a}}
-:root[data-theme="dark"]{--paper:#121212;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c;--soft:#1b1b1b;--ok:#e6e6e6;--mid:#e0a243;--low:#9a9a9a}
 @page{size:A4;margin:16mm 15mm 18mm;@bottom-left{content:"Gridprint Examination Report ${esc(reportId)}";font:8pt "IBM Plex Sans", system-ui,sans-serif;color:#777}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "IBM Plex Sans", system-ui,sans-serif;color:#777}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:10.5pt/1.5 "IBM Plex Sans", system-ui,system-ui,sans-serif}
