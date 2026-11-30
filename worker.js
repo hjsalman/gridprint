@@ -1,5 +1,5 @@
 // Runs the Gridprint engine off the main thread.
-import * as E from './enf.js?v=11';
+import * as E from './enf.js?v=12';
 
 let REF = null, OTHER = null, READY = false;
 const PC = {};

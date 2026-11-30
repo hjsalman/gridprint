@@ -314,7 +314,7 @@ function initStation() {
     let node;
     try {
       if (!ctx.audioWorklet) throw new Error('no worklet');
-      await ctx.audioWorklet.addModule('station-worker.js?v=11');
+      await ctx.audioWorklet.addModule('station-worker.js?v=12');
       node = new AudioWorkletNode(ctx, 'gridprint-tap', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1], channelCount: 1, channelCountMode: 'explicit' });
       node.port.onmessage = (ev) => feed(ev.data.x, Date.now() / 1000 - (ctx.baseLatency || 0));
     } catch {
@@ -351,7 +351,7 @@ function initStation() {
     setPill('demo', 'Loading demo…');
     let ref;
     try {
-      const { parseReference } = await import('./enf.js?v=11');
+      const { parseReference } = await import('./enf.js?v=12');
       const r = await fetch('data/gb-2026-09-slice.bin'); if (!r.ok) throw new Error(r.status);
       ref = parseReference(await r.arrayBuffer());
     } catch { fail('Could not load the demo data.'); return; }
