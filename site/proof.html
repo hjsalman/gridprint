@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 <style>
 .sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .src{font:400 12.5px var(--mono);padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
@@ -291,6 +291,6 @@ const V = data.video && data.video.summary;
 if (V && V.dated) { set('v-dated', `${V.dated.correct} of ${V.dated.n}`); set('v-wrong', String(V.dated.wrongClaims)); }
 else pend('v-dated', 'v-wrong');
 </script>
-<script src="fx.js?v=13" defer></script>
+<script src="fx.js?v=14" defer></script>
 </body>
 </html>

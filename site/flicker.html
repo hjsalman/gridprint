@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 <style>
 .banner{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--warn-bg);font-size:15px;color:var(--ink);margin-top:8px;max-width:820px}
 .banner b{color:var(--warn)}
@@ -388,6 +388,6 @@ input.addEventListener('change', () => handle(input.files[0]));
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
 </script>
-<script src="fx.js?v=13" defer></script>
+<script src="fx.js?v=14" defer></script>
 </body>
 </html>

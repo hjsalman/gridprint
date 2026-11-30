@@ -1,7 +1,6 @@
-// Shared motion: scroll reveal, pointer light and tilt on glass, scroll progress, counting numbers.
+// Shared motion: gentle fade-in on scroll and counting numbers.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hover = matchMedia('(hover: hover)').matches;
 
   const GLASS = '.card, .fig, .step, .tiles>div, .ev, .use, .next a, .panel, .table-wrap, .chart, .verdict, .report-bar, .stats>div, .samples button, .q, .tier, .product, .trace-card';
   const TILT = '.card, .step, .tiles>div, .ev, .use, .next a, .samples button, .q, .tier, .product';
@@ -39,27 +38,5 @@
     }
   }
 
-  // scroll progress line
-  const bar = document.createElement('div'); bar.id = 'progress'; document.body.append(bar);
-  let ticking = false;
-  const upd = () => { ticking = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0); };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
 
-  if (!hover) return;
-  // light that follows the pointer, and a gentle 3D tilt on smaller cards
-  addEventListener('pointermove', (ev) => {
-    const el = ev.target.closest && ev.target.closest('.glow');
-    if (!el) return;
-    const r = el.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-    el.style.setProperty('--mx', `${x}px`); el.style.setProperty('--my', `${y}px`);
-    if (el.matches(TILT) && (!el.classList.contains('rv') || el.classList.contains('in'))) {
-      el.classList.add('tilt');
-      el.style.setProperty('--ry', `${((x / r.width) - 0.5) * 7}deg`);
-      el.style.setProperty('--rx', `${(0.5 - (y / r.height)) * 7}deg`);
-    }
-  }, { passive: true });
-  addEventListener('pointerout', (ev) => {
-    const el = ev.target.closest && ev.target.closest('.tilt');
-    if (el && !el.contains(ev.relatedTarget)) { el.classList.remove('tilt'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
-  }, { passive: true });
 })();
