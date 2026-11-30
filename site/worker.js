@@ -1,5 +1,5 @@
 // Runs the Gridprint engine off the main thread.
-import * as E from './enf.js?v=13';
+import * as E from './enf.js?v=16';
 
 let REF = null, OTHER = null, READY = false;
 const PC = {};
@@ -17,7 +17,16 @@ async function init() {
   post('stage', { stage: 'ref', label: 'Loading 2,678,400 seconds of grid data' });
   REF = await load('data/gb-2026-10.bin');
   READY = true;
-  post('ready', { start: REF.start, count: REF.count, overview: overview(REF.hz, 1400) });
+  post('ready', { start: REF.start, count: REF.count, overview: overview(REF.hz, 1400), live: liveSlice() });
+}
+
+// One hour of the real October record that matches today's day of month and time of day (UTC),
+// for the replay ticker on the home page.
+function liveSlice() {
+  const now = new Date(), H = 3600;
+  let i = (now.getUTCDate() - 1) * 86400 + now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+  i = Math.max(0, Math.min(REF.count - H, i - 60)); // start a minute back so the sparkline is full at once
+  return { index: i, startMs: (REF.start + i) * 1000, values: Float32Array.from(REF.hz.subarray(i, i + H)) };
 }
 
 // min/max envelope of the month for drawing
