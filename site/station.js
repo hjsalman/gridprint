@@ -314,7 +314,7 @@ function initStation() {
     let node;
     try {
       if (!ctx.audioWorklet) throw new Error('no worklet');
-      await ctx.audioWorklet.addModule('station-worker.js?v=8');
+      await ctx.audioWorklet.addModule('station-worker.js?v=10');
       node = new AudioWorkletNode(ctx, 'gridprint-tap', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1], channelCount: 1, channelCountMode: 'explicit' });
       node.port.onmessage = (ev) => feed(ev.data.x, Date.now() / 1000 - (ctx.baseLatency || 0));
     } catch {
@@ -351,7 +351,7 @@ function initStation() {
     setPill('demo', 'Loading demo…');
     let ref;
     try {
-      const { parseReference } = await import('./enf.js?v=8');
+      const { parseReference } = await import('./enf.js?v=10');
       const r = await fetch('data/gb-2026-09-slice.bin'); if (!r.ok) throw new Error(r.status);
       ref = parseReference(await r.arrayBuffer());
     } catch { fail('Could not load the demo data.'); return; }
@@ -516,7 +516,7 @@ function initStation() {
     const mid = (lo + hi) / 2, half = Math.max(0.01, (hi - lo) / 2 * 1.2);
     lo = mid - half; hi = mid + half;
     const padL = 0, padR = 64, top = 10, bot = h - 10, X = (t) => padL + (t - t0) / S.span * (w - padL - padR), Y = (v) => bot - (v - lo) / (hi - lo) * (bot - top);
-    g.font = '11px "JetBrains Mono", ui-monospace, monospace'; g.textBaseline = 'middle';
+    g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.textBaseline = 'middle';
     for (let i = 0; i <= 4; i++) {
       const v = lo + (hi - lo) * i / 4, y = Y(v);
       g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(w - padR + 6, y); g.stroke();

@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gridprint Investor Deck</title>
 <meta name="description" content="Gridprint pre-seed deck: dating recordings that carry electricity-grid hum, typically to within a few seconds. Pre-revenue; synthetic results labelled as synthetic.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#ffffff; --paper-2:#f6f5f2; --ink:#111111; --ink-2:#3b3b3b; --muted:#76736d; --line:#e7e4de;
-  --accent:#ff4d1a; --accent-ink:#c2340a; --ok:#137a3f; --ok-bg:#eaf6ef; --warn-bg:#fff1ec;
-  --serif:"Instrument Serif", Georgia, serif; --sans:Inter, system-ui, -apple-system, Segoe UI, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --paper:#ffffff; --paper-2:#f1f6f4; --ink:#0e1a17; --ink-2:#3a4a45; --muted:#64756f; --line:#d9e3df;
+  --accent:#0e9f6e; --accent-ink:#087a54; --ok:#0e8a5f; --ok-bg:#e3f5ec; --warn-bg:#fdf1dc;
+  --serif:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; --warn:#b45309;
   --r:18px; --s:1;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0e0e0d;--paper-2:#171715;--ink:#f3f1ec;--ink-2:#cfccc5;--muted:#93908a;--line:#2a2926;--accent:#ff6a3d;--accent-ink:#ff8a63;--ok:#5fd393;--ok-bg:#12261a;--warn-bg:#2a160f}}
-:root[data-theme="dark"]{--paper:#0e0e0d;--paper-2:#171715;--ink:#f3f1ec;--ink-2:#cfccc5;--muted:#93908a;--line:#2a2926;--accent:#ff6a3d;--accent-ink:#ff8a63;--ok:#5fd393;--ok-bg:#12261a;--warn-bg:#2a160f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#060a09;--paper-2:#111a17;--ink:#eaf3ef;--ink-2:#b4c4bd;--muted:#7d8f88;--line:#1c2925;--accent:#3ee6a8;--accent-ink:#74efc2;--ok:#5fe0a6;--ok-bg:#0f2a1f;--warn-bg:#2b2110}}
+:root[data-theme="dark"]{--paper:#060a09;--paper-2:#111a17;--ink:#eaf3ef;--ink-2:#b4c4bd;--muted:#7d8f88;--line:#1c2925;--accent:#3ee6a8;--accent-ink:#74efc2;--ok:#5fe0a6;--ok-bg:#0f2a1f;--warn-bg:#2b2110}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--paper-2);color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -32,11 +32,11 @@ body.stack .frame{position:relative;display:block;inset:auto;height:calc(900px *
 body.stack .slide{left:0;top:0;transform:scale(var(--s));transform-origin:top left}
 
 /* type */
-.kicker{font:500 20px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.kicker{font:600 20px var(--sans);color:var(--accent-ink);margin:0 0 22px;display:flex;align-items:center;gap:14px}
 .kicker .n{color:var(--muted)}
-h1{font:400 150px/.94 var(--serif);letter-spacing:-.025em;margin:0}
-h2{font:400 66px/1.0 var(--serif);letter-spacing:-.02em;margin:0 0 22px;max-width:26ch}
-h1 em,h2 em{font-style:italic;color:var(--accent)}
+h1{font:700 150px/.94 var(--serif);letter-spacing:-.025em;margin:0}
+h2{font:700 66px/1.0 var(--serif);letter-spacing:-.02em;margin:0 0 22px;max-width:26ch}
+h1 em,h2 em{font-style:normal;color:var(--accent)}
 h3{font:600 26px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 10px}
 p{margin:0 0 14px}
 .lede{font-size:28px;line-height:1.4;color:var(--ink-2);max-width:56ch}
@@ -50,7 +50,7 @@ ul.pts b{color:var(--ink);font-weight:600}
 .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font:400 14px/1.5 var(--mono);color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 .foot a{color:var(--muted)}
 .foot .sp{margin-left:auto}
-.tag{display:inline-block;font:500 15px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--warn-bg);color:var(--accent-ink);vertical-align:middle}
+.tag{display:inline-block;font:600 15px var(--sans);padding:5px 11px;border-radius:6px;background:var(--warn-bg);color:var(--accent-ink);vertical-align:middle}
 .tag.ok{background:var(--ok-bg);color:var(--ok)}
 .dense ul.pts{font-size:20px}.dense ul.pts li{margin-bottom:10px}.dense table{font-size:17px}.dense .card p{font-size:18px}
 .tag.grey{background:var(--paper-2);color:var(--muted)}
@@ -62,13 +62,13 @@ ul.pts b{color:var(--ink);font-weight:600}
 .card{border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;background:var(--paper)}
 .card.tint{background:var(--paper-2);border-color:transparent}
 .card p{font-size:20px;color:var(--ink-2);margin:0}
-.card .n{font:500 16px var(--mono);color:var(--muted);margin-bottom:10px}
-.big{font:400 92px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
-.big small{font:400 40px var(--serif);color:var(--muted)}
+.card .n{font:600 16px var(--sans);color:var(--muted);margin-bottom:10px}
+.big{font:700 92px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.big small{font:700 40px var(--serif);color:var(--muted)}
 .big.acc{color:var(--accent)}
 .stat .lbl{font-size:19px;color:var(--ink-2);margin-top:8px;line-height:1.35}
 table{border-collapse:collapse;width:100%;font-size:19px}
-th{text-align:left;font:500 14px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0 14px 12px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font:600 14px var(--sans);color:var(--muted);padding:0 14px 12px 0;border-bottom:1px solid var(--line)}
 td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.35}
 td b{color:var(--ink)}
 td.num{font-family:var(--mono);white-space:nowrap;color:var(--ink)}
@@ -84,10 +84,10 @@ td.num{font-family:var(--mono);white-space:nowrap;color:var(--ink)}
 .mock{border:1px solid var(--line);border-radius:22px;background:var(--paper-2);padding:26px;display:flex;flex-direction:column;gap:16px}
 .mock .bar{display:flex;gap:8px}.mock .bar i{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .mock .verdict{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:18px 22px;font:600 24px var(--sans)}
-.mock .verdict span{display:block;font:500 30px var(--mono);color:var(--ink);margin-top:6px}
-.mock .row{display:flex;gap:12px}.mock .row div{flex:1;background:var(--paper);border-radius:12px;padding:12px 14px;font:500 15px var(--mono);color:var(--muted)}
-.mock .row b{display:block;font:500 22px var(--mono);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 21px var(--sans);padding:14px 24px;border-radius:999px;text-decoration:none;background:var(--ink);color:var(--paper)}
+.mock .verdict span{display:block;font:600 30px var(--sans);color:var(--ink);margin-top:6px}
+.mock .row{display:flex;gap:12px}.mock .row div{flex:1;background:var(--paper);border-radius:12px;padding:12px 14px;font:600 15px var(--sans);color:var(--muted)}
+.mock .row b{display:block;font:600 22px var(--sans);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 21px var(--sans);padding:14px 24px;border-radius:6px;text-decoration:none;background:var(--ink);color:var(--paper)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 
 /* flow */
@@ -97,7 +97,7 @@ td.num{font-family:var(--mono);white-space:nowrap;color:var(--ink)}
 
 /* bars */
 .bars{display:flex;flex-direction:column;gap:16px}
-.bars .r{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:16px;font:500 18px var(--mono);color:var(--ink-2)}
+.bars .r{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:16px;font:600 18px var(--sans);color:var(--ink-2)}
 .bars .t{height:26px;border-radius:6px;background:var(--paper-2);overflow:hidden}
 .bars .f{height:100%;background:var(--accent);border-radius:6px}
 .bars .v{text-align:right;color:var(--ink)}
@@ -105,15 +105,15 @@ td.num{font-family:var(--mono);white-space:nowrap;color:var(--ink)}
 /* roadmap */
 .road{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .road .card{padding:24px 24px}
-.road .q{font:500 18px var(--mono);color:var(--accent-ink);margin-bottom:10px}
+.road .q{font:600 18px var(--sans);color:var(--accent-ink);margin-bottom:10px}
 .road ul{margin:0;padding-left:20px;font-size:18px;color:var(--ink-2);line-height:1.4}
 .road li{margin-bottom:8px}
 .road .exit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px;color:var(--muted)}
 
 /* chrome */
 .hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:10;pointer-events:none}
-.hud button{pointer-events:auto;border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;font:500 14px var(--mono);padding:8px 14px;cursor:pointer}
-.hud .count{pointer-events:auto;font:500 14px var(--mono);color:var(--muted);background:var(--paper);padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);min-width:72px;text-align:center}
+.hud button{pointer-events:auto;border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;font:600 14px var(--sans);padding:8px 14px;cursor:pointer}
+.hud .count{pointer-events:auto;font:600 14px var(--sans);color:var(--muted);background:var(--paper);padding:8px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);min-width:72px;text-align:center}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:11;transition:width .25s}
 body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
 .hud.hide{opacity:0;transition:opacity .4s}
@@ -136,7 +136,7 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
 <!-- 1. Title -->
 <section class="frame" aria-label="Title"><div class="slide s-title">
   <div class="brandrow">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6fbe0"/><stop offset=".55" stop-color="#3ee6a8"/><stop offset="1" stop-color="#14b8a6"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17251f"/><stop offset="1" stop-color="#040907"/></linearGradient><radialGradient id="gpg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#gpt)"/><rect width="32" height="32" rx="9" fill="url(#gpg)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M23.5 9.5A10 10 0 1 0 26 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path d="M20.6 11.6A6.4 6.4 0 1 0 22.4 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path class="lw" d="M12 16c1.3 0 1.7-2.6 3-2.6s1.7 5.2 3 5.2 1.7-2.6 3-2.6h5" stroke="url(#gpw)" stroke-width="2.4"/></g><circle class="ld" cx="26" cy="16" r="2" fill="#effff8"/></svg>
     Gridprint
   </div>
   <div style="position:relative;z-index:1">
@@ -187,7 +187,7 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
   <h2>The power grid is a <em>clock</em> inside every recording made near mains.</h2>
   <div class="cols c21 grow" style="align-items:stretch">
     <div class="card" style="display:flex;flex-direction:column">
-      <div style="display:flex;justify-content:space-between;font:500 15px var(--mono);color:var(--muted);margin-bottom:8px"><span id="tr-title">Real GB grid frequency (NESO)</span><span>deviation from 50 Hz, mHz</span></div>
+      <div style="display:flex;justify-content:space-between;font:600 15px var(--sans);color:var(--muted);margin-bottom:8px"><span id="tr-title">Real GB grid frequency (NESO)</span><span>deviation from 50 Hz, mHz</span></div>
       <svg id="trace" viewBox="0 0 860 380" preserveAspectRatio="none" style="width:100%;flex:1;min-height:0;display:block" role="img" aria-label="Two hours of real GB grid frequency"></svg>
       <div id="tr-axis" style="display:flex;justify-content:space-between;font:400 14px var(--mono);color:var(--muted);margin-top:8px"><span></span><span></span></div>
     </div>
@@ -486,7 +486,7 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:30px">
     <div>
       <p class="small" style="margin:0 0 6px">Also looking for design partners and station hosts</p>
-      <a href="mailto:hsalman@email.sc.edu" style="font:400 64px/1 var(--serif);text-decoration:none;color:var(--accent)">hsalman@email.sc.edu</a>
+      <a href="mailto:hsalman@email.sc.edu" style="font:700 64px/1 var(--serif);text-decoration:none;color:var(--accent)">hsalman@email.sc.edu</a>
     </div>
     <a class="btn" href="index.html">Try Gridprint</a>
   </div>
@@ -640,8 +640,8 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
     for (i = 0; i < count; i += step) { pts.push((i / (count - 1) * W).toFixed(1) + ',' + (H / 2 - vals[i] / lim * (H / 2 - pad)).toFixed(1)); }
     var svg = $('trace');
     svg.innerHTML = '<line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="var(--line)" stroke-width="1.5"/>' +
-      '<text x="4" y="' + (pad + 12) + '" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--muted)">+' + lim + '</text>' +
-      '<text x="4" y="' + (H - pad - 2) + '" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--muted)">−' + lim + '</text>' +
+      '<text x="4" y="' + (pad + 12) + '" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--muted)">+' + lim + '</text>' +
+      '<text x="4" y="' + (H - pad - 2) + '" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--muted)">−' + lim + '</text>' +
       '<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" points="' + pts.join(' ') + '"/>';
     var d0 = new Date(start * 1000), d1 = new Date((start + count) * 1000);
     function fmt(d) { return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
@@ -649,7 +649,7 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
     var ax = $('tr-axis').children; ax[0].textContent = fmt(d0); ax[1].textContent = fmt(d1);
     void nominal;
   }).catch(function () {
-    $('trace').innerHTML = '<text x="20" y="190" font-family="JetBrains Mono,monospace" font-size="18" fill="var(--muted)">Grid trace unavailable (data file not found)</text>';
+    $('trace').innerHTML = '<text x="20" y="190" font-family="IBM Plex Mono,monospace" font-size="18" fill="var(--muted)">Grid trace unavailable (data file not found)</text>';
   });
 })();
 </script>
