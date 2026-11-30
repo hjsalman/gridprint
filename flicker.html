@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=16">
 <style>
 .banner{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--warn-bg);font-size:15px;color:var(--ink);margin-top:8px;max-width:820px}
 .banner b{color:var(--warn)}
@@ -209,7 +209,7 @@
 </footer>
 
 <script type="module">
-import { videoToRows } from './flicker.js?v=13';
+import { videoToRows } from './flicker.js?v=16';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -260,8 +260,8 @@ fetch('video.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).cat
 // ---------- analysis worker (module worker built from a blob so it can import the engine) ----------
 const BASE = new URL('./', location.href).href;
 const WORKER_SRC = `
-import * as E from '${BASE}enf.js?v=13';
-import { videoENF, analyzeVideo, videoVerdict } from '${BASE}video.js?v=13';
+import * as E from '${BASE}enf.js?v=16';
+import { videoENF, analyzeVideo, videoVerdict } from '${BASE}video.js?v=16';
 let REF = null; const PC = {};
 const post = (type, d = {}) => self.postMessage({ type, ...d });
 async function ref() { if (!REF) { post('status', { text: 'Loading 2,678,400 seconds of GB grid data…' }); const r = await fetch('${BASE}data/gb-2026-10.bin'); if (!r.ok) throw new Error('grid reference not available'); REF = E.parseReference(await r.arrayBuffer()); } return REF; }
@@ -388,6 +388,6 @@ input.addEventListener('change', () => handle(input.files[0]));
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
 </script>
-<script src="fx.js?v=14" defer></script>
+<script src="fx.js?v=16" defer></script>
 </body>
 </html>

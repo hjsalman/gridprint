@@ -15,7 +15,7 @@
 // flicker line's contrast) -> extractENF at nominal 2*f0 -> divide deviation by 2.
 // Pure JS, no dependencies. Do not import anything but enf.js.
 
-import { extractENF, fft, analyzeAuto, verdict } from './enf.js?v=13';
+import { extractENF, fft, analyzeAuto, verdict } from './enf.js?v=16';
 
 export const VIDEO_VERSION = '0.1.0';
 const median = (a) => { const s = Float64Array.from(a).sort(); return s.length ? s[s.length >> 1] : 0; };

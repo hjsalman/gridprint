@@ -1,8 +1,8 @@
 // Gridprint web app: UI, decoding and charts. Heavy maths runs in worker.js.
-import { buildReport, sha256Hex } from './report.js?v=13';
-import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=13';
+import { buildReport, sha256Hex } from './report.js?v=16';
+import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=16';
 const $ = (s, r = document) => r.querySelector(s);
-const worker = new Worker('worker.js?v=13', { type: 'module' });
+const worker = new Worker('worker.js?v=16', { type: 'module' });
 let REF = null, busy = false, lastSampleUrl = null;
 // What the current result was computed from, for the examination report.
 let SOURCE = null, LAST = null, reportUrl = null, refHashP = null;
@@ -258,11 +258,50 @@ function drawSpec(d) {
 }
 function hex(c) { c = c.replace('#', ''); if (c.length === 3) c = [...c].map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }
 
+
+// ---------- live grid replay ticker ----------
+function startLive(live) {
+  const box = $("#live"); if (!box || !live) return;
+  const v = live.values, n = v.length, hzEl = $("#live-hz"), when = $("#live-when"), sp = $("#live-spark");
+  let k = 60;
+  const fmtT = (ms) => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC" });
+  const tick = () => {
+    const x = v[k % n];
+    hzEl.textContent = (50 + x).toFixed(3);
+    when.textContent = "the real GB grid at " + fmtT(live.startMs + (k % n) * 1000) + " UTC";
+    const { g, w, h } = canvas(sp), a = [];
+    for (let j = k - 59; j <= k; j++) a.push(v[((j % n) + n) % n]);
+    const lo = Math.min(...a) - 0.002, hi = Math.max(...a) + 0.002;
+    line(g, a.map((y, i) => [i / 59 * w, h - 2 - (y - lo) / (hi - lo) * (h - 4)]), css("--accent"), 1.4);
+    k++;
+  };
+  box.hidden = false; tick(); setInterval(tick, 1000);
+}
+
+// ---------- hover readout on the month chart ----------
+function startScrub() {
+  const el = $("#hero-trace"), sc = $("#scrub"), lab = $("#scrub-lab"); if (!el || !sc || !REF) return;
+  const ov = REF.overview, bins = ov.length / 2;
+  const show = (clientX) => {
+    const r = el.getBoundingClientRect(), f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const b = Math.min(bins - 1, Math.floor(f * bins)), t = (REF.start + f * REF.count) * 1000;
+    const d = new Date(t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+    lab.textContent = d + " UTC · " + (50 + ov[b * 2]).toFixed(3) + "–" + (50 + ov[b * 2 + 1]).toFixed(3) + " Hz";
+    sc.style.left = (f * 100) + "%"; sc.hidden = false;
+    const lw = lab.offsetWidth / 2, px = f * r.width, shift = Math.min(r.width - lw, Math.max(lw, px)) - px;
+    lab.style.transform = `translate(calc(-50% + ${shift}px), -100%)`;
+  };
+  el.addEventListener("pointermove", (e) => show(e.clientX));
+  el.addEventListener("pointerdown", (e) => show(e.clientX));
+  el.addEventListener("pointerleave", () => { sc.hidden = true; });
+  el.style.cursor = "crosshair"; el.style.touchAction = "pan-y";
+}
+
 // ---------- worker wiring ----------
 worker.onerror = () => { busy = false; const st = $('#status'); if (st) st.textContent = 'This browser can’t run the analysis engine. It needs Safari 15+, Chrome 80+ or Firefox 114+.'; };
 worker.onmessage = (e) => {
   const d = e.data;
-  if (d.type === 'ready') { REF = d; drawHero(0); animateHero(); $('#status').textContent = `Database ready · Great Britain grid · ${REF.count.toLocaleString()} seconds of October 2026`; }
+  if (d.type === 'ready') { REF = d; drawHero(0); animateHero(); startLive(d.live); startScrub(); $('#status').textContent = `Database ready · Great Britain grid · ${REF.count.toLocaleString()} seconds of October 2026`; }
   else if (d.type === 'stage') stage(d.stage, d.label);
   else if (d.type === 'sample') {
     if (lastSampleUrl) URL.revokeObjectURL(lastSampleUrl);

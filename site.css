@@ -133,6 +133,24 @@ footer.site .legal{margin-top:30px;padding-top:18px;border-top:1px solid var(--l
 .note{background:var(--paper-2);border-color:var(--line)}
 #progress{display:none}
 
+/* graph paper: the grid in Gridprint */
+body{background-color:#fff;background-image:linear-gradient(rgba(22,22,22,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,22,.045) 1px,transparent 1px),linear-gradient(rgba(22,22,22,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,22,.035) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+section,footer.site{background:rgba(255,255,255,.55)!important}
+
+/* red line accents */
+.kicker,.eyebrow{display:flex;align-items:center;gap:10px}
+.kicker::before,.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);flex:none;transform-origin:0 50%;animation:grow .9s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.card,.step,.ev,.use,.next a,.tier,.q,.product,.tiles>div,.samples button{position:relative;overflow:hidden}
+.card::before,.step::before,.ev::before,.use::before,.next a::before,.tier::before,.q::before,.product::before,.tiles>div::before,.samples button::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover::before,.step:hover::before,.ev:hover::before,.use:hover::before,.next a:hover::before,.tier:hover::before,.q:hover::before,.product:hover::before,.tiles>div:hover::before,.samples button:hover::before{transform:scaleX(1)}
+.card:hover,.step:hover,.ev:hover,.use:hover,.tier:hover,.q:hover,.tiles>div:hover{box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+nav.site ul a{position:relative}
+nav.site ul a::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+nav.site ul a:hover::after,nav.site ul a[aria-current]::after{transform:scaleX(1)}
+.brand:hover svg{animation:wiggle .6s ease}
+@keyframes wiggle{25%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+
 /* scroll reveal (fx.js adds .rv, then .in) */
 .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
 .rv.in{opacity:1;transform:none}

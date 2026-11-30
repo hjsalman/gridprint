@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=16">
 <style>
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .toc a{font:600 13px var(--sans);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink-2)}
@@ -272,7 +272,7 @@
 </footer>
 
 <script type="module">
-import { parseReference } from './enf.js?v=13';
+import { parseReference } from './enf.js?v=16';
 // Schematic of the matching figure: a pseudo-random reference with the fingerprint cut from it.
 let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const N = 240, ref = []; let v = 0; for (let i = 0; i < N; i++) { v = 0.92 * v + (rnd() - 0.5) * 0.9; ref.push(v); }
@@ -300,6 +300,6 @@ try {
   document.getElementById('live-when').textContent = new Date(R.start * 1000).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 } catch (e) { document.getElementById('live-trace').innerHTML = '<p class="fine">The sample grid data could not be loaded.</p>'; }
 </script>
-<script src="fx.js?v=14" defer></script>
+<script src="fx.js?v=16" defer></script>
 </body>
 </html>
