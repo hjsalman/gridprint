@@ -251,25 +251,25 @@ export function buildReport({ fileName, fileSize, sha256, result, verdict, engin
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gridprint Examination Report ${esc(reportId)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#fff;--ink:#111;--muted:#5d5d5d;--line:#e3e3e3;--soft:#f6f5f2;--accent:#ff4d1a;--ok:#127a3a;--mid:#a86400;--low:#6b6b6b}
+:root{--paper:#fff;--ink:#111;--muted:#5d5d5d;--line:#e3e3e3;--soft:#f1f6f4;--accent:#0e9f6e;--ok:#127a3a;--mid:#a86400;--low:#6b6b6b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c;--soft:#1b1b1b;--ok:#4cc27a;--mid:#e0a243;--low:#9a9a9a}}
 :root[data-theme="dark"]{--paper:#121212;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c;--soft:#1b1b1b;--ok:#4cc27a;--mid:#e0a243;--low:#9a9a9a}
-@page{size:A4;margin:16mm 15mm 18mm;@bottom-left{content:"Gridprint Examination Report ${esc(reportId)}";font:8pt Inter,sans-serif;color:#777}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Inter,sans-serif;color:#777}}
+@page{size:A4;margin:16mm 15mm 18mm;@bottom-left{content:"Gridprint Examination Report ${esc(reportId)}";font:8pt "IBM Plex Sans", system-ui,sans-serif;color:#777}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "IBM Plex Sans", system-ui,sans-serif;color:#777}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:10.5pt/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:10.5pt/1.5 "IBM Plex Sans", system-ui,system-ui,sans-serif}
 main{max-width:190mm;margin:0 auto;padding:24px 16px 48px}
-h1{font:400 30pt/1.05 'Instrument Serif',Georgia,serif;margin:6px 0 4px}
-h2{font:400 17pt/1.2 'Instrument Serif',Georgia,serif;margin:26px 0 8px;padding-top:8px;border-top:1px solid var(--line);break-after:avoid}
-p{margin:6px 0}.small,.note{font-size:8.6pt;color:var(--muted)}.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9pt}
-.eyebrow{font:600 8pt Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 30pt/1.05 'IBM Plex Sans',Georgia,serif;margin:6px 0 4px}
+h2{font:400 17pt/1.2 'IBM Plex Sans',Georgia,serif;margin:26px 0 8px;padding-top:8px;border-top:1px solid var(--line);break-after:avoid}
+p{margin:6px 0}.small,.note{font-size:8.6pt;color:var(--muted)}.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9pt}
+.eyebrow{font:600 8pt "IBM Plex Sans", system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;margin:12px 0;font-size:8.8pt}
 .meta div b{display:block;font-weight:600;color:var(--muted);font-size:7.6pt;text-transform:uppercase;letter-spacing:.06em}
 .verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;background:var(--soft);border-left:4px solid var(--accent);padding:14px 16px;margin:14px 0;break-inside:avoid}
-.pill{display:inline-block;font:600 9pt Inter,sans-serif;padding:3px 10px;border-radius:99px;border:1.5px solid currentColor}
+.pill{display:inline-block;font:600 9pt "IBM Plex Sans", system-ui,sans-serif;padding:3px 10px;border-radius:99px;border:1.5px solid currentColor}
 .ok{color:var(--ok)}.mid{color:var(--mid)}.low{color:var(--low)}
-.verdict h3{font:400 18pt/1.15 'Instrument Serif',Georgia,serif;margin:8px 0 0}
+.verdict h3{font:400 18pt/1.15 'IBM Plex Sans',Georgia,serif;margin:8px 0 0}
 .big{font-size:13pt;font-weight:600}.when .mono.big{font-size:12.5pt}
 table{border-collapse:collapse;width:100%;margin:8px 0}
 th,td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}
@@ -278,14 +278,14 @@ th,td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-bottom:1px
 figure{margin:12px 0;break-inside:avoid}figcaption{font-size:8.6pt;color:var(--muted);margin-bottom:4px}
 .chart{width:100%;height:auto;display:block}
 .chart .grid{stroke:var(--line);stroke-width:1}.chart .axis{stroke:var(--muted);stroke-width:1}
-.chart .tick{font:9px 'JetBrains Mono',monospace;fill:var(--muted)}.chart .lab{font:9.5px Inter,sans-serif;fill:var(--muted)}
+.chart .tick{font:9px 'IBM Plex Mono',monospace;fill:var(--muted)}.chart .lab{font:9.5px "IBM Plex Sans", system-ui,sans-serif;fill:var(--muted)}
 .chart .hum{fill:none;stroke:var(--accent);stroke-width:1.6}.chart .ref{fill:none;stroke:var(--muted);stroke-width:2.6;opacity:.45}
 .chart .res{fill:none;stroke:var(--ink);stroke-width:1}.chart .band{fill:var(--ok);opacity:.12}
-.chart .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}.chart .cutlab{font:600 9px Inter,sans-serif;fill:var(--accent)}
+.chart .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}.chart .cutlab{font:600 9px "IBM Plex Sans", system-ui,sans-serif;fill:var(--accent)}
 .chart .dot{fill:var(--ink)}.chart .dot.weak{fill:none;stroke:var(--muted);stroke-width:1}
 .k-hum{color:var(--accent)}.k-ref{color:var(--muted)}
 ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
-pre{background:var(--soft);padding:8px 10px;font:8pt/1.45 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+pre{background:var(--soft);padding:8px 10px;font:8pt/1.45 'IBM Plex Mono',monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0}
 .sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px}.sign div{border-top:1px solid var(--ink);padding-top:4px;font-size:8.4pt;color:var(--muted)}
 @media (max-width:640px){.verdict{grid-template-columns:1fr}.sign{grid-template-columns:1fr}.stats th{width:auto}}
 @media print{body{background:#fff;color:#111}main{padding:0;max-width:none}h2{break-after:avoid}.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

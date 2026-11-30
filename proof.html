@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gridprint Proof</title>
 <meta name="description" content="How Gridprint has been tested: a real-world validation on the public ENF-WHU recordings and a synthetic blind benchmark on the real GB grid, with protocols, limits and what has not been tested.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 6v20' stroke='%23ff4d1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=10">
 <style>
 .sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .src{font:400 12.5px var(--mono);padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
@@ -46,10 +46,10 @@
 <nav class="site" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Gridprint home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6fbe0"/><stop offset=".55" stop-color="#3ee6a8"/><stop offset="1" stop-color="#14b8a6"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17251f"/><stop offset="1" stop-color="#040907"/></linearGradient><radialGradient id="gpg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#gpt)"/><rect width="32" height="32" rx="9" fill="url(#gpg)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M23.5 9.5A10 10 0 1 0 26 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path d="M20.6 11.6A6.4 6.4 0 1 0 22.4 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path class="lw" d="M12 16c1.3 0 1.7-2.6 3-2.6s1.7 5.2 3 5.2 1.7-2.6 3-2.6h5" stroke="url(#gpw)" stroke-width="2.4"/></g><circle class="ld" cx="26" cy="16" r="2" fill="#effff8"/></svg>
       Gridprint
     </a>
-    <ul><li><a href="science.html">Science</a></li><li><a href="proof.html" aria-current="page">Proof</a></li><li><a href="flicker.html">Flicker</a></li><li><a href="station.html">Station</a></li><li><a href="company.html">Company</a></li></ul>
+    <ul><li><a href="science.html">How it works</a></li><li><a href="proof.html" aria-current="page">Results</a></li><li><a href="station.html">Live grid</a></li><li><a href="company.html">About</a></li></ul>
     <a class="btn btn-ink" href="index.html#app">Try it</a>
   </div>
 </nav>
@@ -188,9 +188,9 @@ node tools/gridprint-cli.mjs file.wav --json # one file</pre>
 <footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M5 16c2.5-7 5-7 7.5 0s5 7 7.5 0 5-7 7 0" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6v20" stroke="#ff4d1a" stroke-width="2.4" stroke-linecap="round"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
-      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live station</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="science.html">Science</a></li><li><a href="proof.html">Proof</a></li><li><a href="company.html">Company</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6fbe0"/><stop offset=".55" stop-color="#3ee6a8"/><stop offset="1" stop-color="#14b8a6"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17251f"/><stop offset="1" stop-color="#040907"/></linearGradient><radialGradient id="gpg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#gpt)"/><rect width="32" height="32" rx="9" fill="url(#gpg)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M23.5 9.5A10 10 0 1 0 26 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path d="M20.6 11.6A6.4 6.4 0 1 0 22.4 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path class="lw" d="M12 16c1.3 0 1.7-2.6 3-2.6s1.7 5.2 3 5.2 1.7-2.6 3-2.6h5" stroke="url(#gpw)" stroke-width="2.4"/></g><circle class="ld" cx="26" cy="16" r="2" fill="#effff8"/></svg>Gridprint</a><p>Dating recordings from the hum of the power grid. Analysis runs on your device; files are not uploaded.</p></div>
+      <div><h4>Product</h4><ul><li><a href="index.html#app">Date a recording</a></li><li><a href="station.html">Live grid</a></li><li><a href="flicker.html">Video flicker (research)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="science.html">How it works</a></li><li><a href="proof.html">Results</a></li><li><a href="company.html">About</a></li><li><a href="mailto:hsalman@email.sc.edu">Contact</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Gridprint</span><span>GB grid data: National Energy System Operator, System Frequency, NESO Open Data Licence.</span></div>
   </div>
@@ -249,14 +249,14 @@ function hist(el, rows) {
   const max = Math.max(...bins.map(b => b.a + b.d)), Wd = 640, H = 240, ml = 30, mb = 30, mt = 12, bw = (Wd - ml - 6) / bins.length;
   const Y = (v) => H - mb - v / max * (H - mb - mt);
   let g = '';
-  for (let t = 0; t <= max; t += Math.max(1, Math.ceil(max / 4))) g += `<line x1="${ml}" x2="${Wd}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${t}</text>`;
+  for (let t = 0; t <= max; t += Math.max(1, Math.ceil(max / 4))) g += `<line x1="${ml}" x2="${Wd}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${t}</text>`;
   g += `<line x1="${ml + (0 - lo + 0.5) * bw}" x2="${ml + (0 - lo + 0.5) * bw}" y1="${mt}" y2="${H - mb}" stroke="var(--accent)" stroke-dasharray="3 4"/>`;
   bins.forEach((b, i) => {
     const x = ml + i * bw + 2, w = Math.max(2, bw - 4);
     const tip = `${b.x > 0 ? '+' : ''}${b.x} s: ${b.a} dated, ${b.d} declined`;
     if (b.a) g += `<rect class="bar" tabindex="0" x="${x}" y="${Y(b.a)}" width="${w}" height="${H - mb - Y(b.a)}" rx="3" fill="var(--ink)"><title>${tip}</title></rect>`;
     if (b.d) g += `<rect class="bar" tabindex="0" x="${x}" y="${Y(b.a + b.d)}" width="${w}" height="${Y(b.a) - Y(b.a + b.d) - (b.a ? 2 : 0)}" rx="3" fill="var(--muted)" opacity=".45"><title>${tip}</title></rect>`;
-    if (b.x % 2 === 0) g += `<text x="${x + w / 2}" y="${H - mb + 16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${b.x > 0 ? '+' : ''}${b.x}</text>`;
+    if (b.x % 2 === 0) g += `<text x="${x + w / 2}" y="${H - mb + 16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${b.x > 0 ? '+' : ''}${b.x}</text>`;
   });
   g += `<text x="${Wd}" y="${H - 2}" text-anchor="end" font-size="11" fill="var(--muted)">seconds early (−) or late (+)</text>`;
   el.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${g}</svg>`;
@@ -291,5 +291,6 @@ const V = data.video && data.video.summary;
 if (V && V.dated) { set('v-dated', `${V.dated.correct} of ${V.dated.n}`); set('v-wrong', String(V.dated.wrongClaims)); }
 else pend('v-dated', 'v-wrong');
 </script>
+<script src="fx.js?v=10" defer></script>
 </body>
 </html>

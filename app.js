@@ -1,8 +1,8 @@
 // Gridprint web app: UI, decoding and charts. Heavy maths runs in worker.js.
-import { buildReport, sha256Hex } from './report.js?v=8';
-import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=8';
+import { buildReport, sha256Hex } from './report.js?v=10';
+import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=10';
 const $ = (s, r = document) => r.querySelector(s);
-const worker = new Worker('worker.js?v=8', { type: 'module' });
+const worker = new Worker('worker.js?v=10', { type: 'module' });
 let REF = null, busy = false, lastSampleUrl = null;
 // What the current result was computed from, for the examination report.
 let SOURCE = null, LAST = null, reportUrl = null, refHashP = null;
@@ -38,7 +38,7 @@ function drawHero(progress = 1) {
   const ov = REF.overview, bins = ov.length / 2, lim = 0.28;
   const Y = (v) => h / 2 - v / lim * (h / 2 - 14);
   const upto = Math.floor(bins * progress);
-  g.fillStyle = ink; g.globalAlpha = 0.85;
+  { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, accent); gr.addColorStop(0.6, "#14b8a6"); gr.addColorStop(1, accent); g.fillStyle = gr; } g.globalAlpha = 0.9;
   for (let b = 0; b < upto; b++) {
     const x = b / bins * w, y1 = Y(ov[b * 2 + 1]), y2 = Y(ov[b * 2]);
     g.fillRect(x, y1, Math.max(0.6, w / bins), Math.max(0.8, y2 - y1));
@@ -189,11 +189,11 @@ function drawTrack(d) {
     const al = d.gridAligned; let seg = [];
     for (let i = 0; i < al.length; i++) { if (Number.isFinite(al[i]) && !(d.cuts || []).includes(i)) seg.push([X(i), Y(al[i])]); else { if (seg.length) line(g, seg, css('--ink'), 2.4); seg = Number.isFinite(al[i]) ? [[X(i), Y(al[i])]] : []; } }
     if (seg.length) line(g, seg, css('--ink'), 2.4);
-    for (const c of d.cuts || []) { g.fillStyle = css('--accent'); g.fillRect(X(c) - 1, 0, 2, h); g.font = '600 11px Inter, sans-serif'; g.fillText('CUT', Math.min(w - 30, X(c) + 6), 14); }
+    for (const c of d.cuts || []) { g.fillStyle = css('--accent'); g.fillRect(X(c) - 1, 0, 2, h); g.font = '600 11px "IBM Plex Sans", system-ui, sans-serif'; g.fillText('CUT', Math.min(w - 30, X(c) + 6), 14); }
   } else line(g, Array.from(gr, (v, i) => [X(i), Y(v)]), css('--ink'), 2.4);
   const pts = []; for (let i = 0; i < q.length; i++) pts.push([X(i), Y(q[i] - bias)]);
   g.globalAlpha = 0.9; line(g, pts, css('--accent'), 1.2); g.globalAlpha = 1;
-  g.fillStyle = css('--muted'); g.font = '11px "JetBrains Mono", monospace';
+  g.fillStyle = css('--muted'); g.font = '11px "IBM Plex Mono", monospace';
   g.fillText(`${(50 + hi).toFixed(3)} Hz`, 6, 14); g.fillText(`${(50 + lo).toFixed(3)} Hz`, 6, h - 12);
 }
 function drawTrackOnly(d, el) {
@@ -217,7 +217,7 @@ function drawLand(d) {
     g.fillStyle = top ? css('--accent') : css('--ink'); g.globalAlpha = top ? 1 : 0.32;
     g.fillRect(x * w - (top ? 1.5 : 1), h - bh, top ? 3 : 2, bh);
   }
-  g.globalAlpha = 1; g.fillStyle = css('--muted'); g.font = '11px "JetBrains Mono", monospace';
+  g.globalAlpha = 1; g.fillStyle = css('--muted'); g.font = '11px "IBM Plex Mono", monospace';
   g.fillText('100% agreement', 6, 14);
   if (C.length && !weak) { const [x, s] = C[best]; const label = `${Math.round(s * 100)}%`; g.fillStyle = css('--accent'); g.fillText(label, Math.min(w - 40, Math.max(4, x * w + 6)), h - s * (h - 14) + 12); }
 }
@@ -234,7 +234,7 @@ function drawTimeline(d) {
     g.fillStyle = good ? (Math.abs(c.delta) > 2 ? css('--accent') : css('--ink')) : css('--line');
     g.beginPath(); g.arc(X(c.s + 30), good ? Y(c.delta) : h - 6, good ? 4 : 2.5, 0, Math.PI * 2); g.fill();
   }
-  g.fillStyle = css('--muted'); g.font = '11px "JetBrains Mono", monospace';
+  g.fillStyle = css('--muted'); g.font = '11px "IBM Plex Mono", monospace';
   if (hi - lo > 80) { g.fillText(`+${Math.round(hi)} s`, 6, 14); g.fillText(`${Math.round(lo)} s`, 6, h - 14); }
 }
 
