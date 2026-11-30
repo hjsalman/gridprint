@@ -1,8 +1,8 @@
 // Gridprint web app: UI, decoding and charts. Heavy maths runs in worker.js.
-import { buildReport, sha256Hex } from './report.js?v=10';
-import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=10';
+import { buildReport, sha256Hex } from './report.js?v=11';
+import { VERSION as ENGINE_VERSION, windowFor } from './enf.js?v=11';
 const $ = (s, r = document) => r.querySelector(s);
-const worker = new Worker('worker.js?v=10', { type: 'module' });
+const worker = new Worker('worker.js?v=11', { type: 'module' });
 let REF = null, busy = false, lastSampleUrl = null;
 // What the current result was computed from, for the examination report.
 let SOURCE = null, LAST = null, reportUrl = null, refHashP = null;
@@ -38,7 +38,7 @@ function drawHero(progress = 1) {
   const ov = REF.overview, bins = ov.length / 2, lim = 0.28;
   const Y = (v) => h / 2 - v / lim * (h / 2 - 14);
   const upto = Math.floor(bins * progress);
-  { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, accent); gr.addColorStop(0.6, "#14b8a6"); gr.addColorStop(1, accent); g.fillStyle = gr; } g.globalAlpha = 0.9;
+  { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, accent); gr.addColorStop(0.6, "#67e8f9"); gr.addColorStop(1, accent); g.fillStyle = gr; } g.globalAlpha = 0.9;
   for (let b = 0; b < upto; b++) {
     const x = b / bins * w, y1 = Y(ov[b * 2 + 1]), y2 = Y(ov[b * 2]);
     g.fillRect(x, y1, Math.max(0.6, w / bins), Math.max(0.8, y2 - y1));

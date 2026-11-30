@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#ffffff; --paper-2:#f1f6f4; --ink:#0e1a17; --ink-2:#3a4a45; --muted:#64756f; --line:#d9e3df;
-  --accent:#0e9f6e; --accent-ink:#087a54; --ok:#0e8a5f; --ok-bg:#e3f5ec; --warn-bg:#fdf1dc;
+  --paper:#ffffff; --paper-2:#f5f4fa; --ink:#16151d; --ink-2:#45434f; --muted:#75727f; --line:#e3e1ea;
+  --accent:#6d5ae6; --accent-ink:#5541d1; --ok:#0f8a5f; --ok-bg:#e4f5ed; --warn-bg:#fdf1dc;
   --serif:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; --warn:#b45309;
   --r:18px; --s:1;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#060a09;--paper-2:#111a17;--ink:#eaf3ef;--ink-2:#b4c4bd;--muted:#7d8f88;--line:#1c2925;--accent:#3ee6a8;--accent-ink:#74efc2;--ok:#5fe0a6;--ok-bg:#0f2a1f;--warn-bg:#2b2110}}
-:root[data-theme="dark"]{--paper:#060a09;--paper-2:#111a17;--ink:#eaf3ef;--ink-2:#b4c4bd;--muted:#7d8f88;--line:#1c2925;--accent:#3ee6a8;--accent-ink:#74efc2;--ok:#5fe0a6;--ok-bg:#0f2a1f;--warn-bg:#2b2110}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#060608;--paper-2:#14141b;--ink:#f4f3f8;--ink-2:#c3c1cf;--muted:#8d8a9c;--line:#23222c;--accent:#c4b5fd;--accent-ink:#ddd3ff;--ok:#7ee2b8;--ok-bg:#12261f;--warn-bg:#2a2214}}
+:root[data-theme="dark"]{--paper:#060608;--paper-2:#14141b;--ink:#f4f3f8;--ink-2:#c3c1cf;--muted:#8d8a9c;--line:#23222c;--accent:#c4b5fd;--accent-ink:#ddd3ff;--ok:#7ee2b8;--ok-bg:#12261f;--warn-bg:#2a2214}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--paper-2);color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -136,7 +136,7 @@ body.stack .hud .nav,body.stack .hud .count,body.stack .prog{display:none}
 <!-- 1. Title -->
 <section class="frame" aria-label="Title"><div class="slide s-title">
   <div class="brandrow">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6fbe0"/><stop offset=".55" stop-color="#3ee6a8"/><stop offset="1" stop-color="#14b8a6"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17251f"/><stop offset="1" stop-color="#040907"/></linearGradient><radialGradient id="gpg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#gpt)"/><rect width="32" height="32" rx="9" fill="url(#gpg)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M23.5 9.5A10 10 0 1 0 26 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path d="M20.6 11.6A6.4 6.4 0 1 0 22.4 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path class="lw" d="M12 16c1.3 0 1.7-2.6 3-2.6s1.7 5.2 3 5.2 1.7-2.6 3-2.6h5" stroke="url(#gpw)" stroke-width="2.4"/></g><circle class="ld" cx="26" cy="16" r="2" fill="#effff8"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbcfe8"/><stop offset=".55" stop-color="#c4b5fd"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1b26"/><stop offset="1" stop-color="#060609"/></linearGradient><radialGradient id="gpg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#gpt)"/><rect width="32" height="32" rx="9" fill="url(#gpg)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M23.5 9.5A10 10 0 1 0 26 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path d="M20.6 11.6A6.4 6.4 0 1 0 22.4 16" stroke="#fff" stroke-opacity=".34" stroke-width="1.7"/><path class="lw" d="M12 16c1.3 0 1.7-2.6 3-2.6s1.7 5.2 3 5.2 1.7-2.6 3-2.6h5" stroke="url(#gpw)" stroke-width="2.4"/></g><circle class="ld" cx="26" cy="16" r="2" fill="#ffffff"/></svg>
     Gridprint
   </div>
   <div style="position:relative;z-index:1">
